@@ -1,0 +1,2543 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>チャンク文構築スタジオ | S・V・O・C 英語・中国語・スペイン語学習</title>
+  <meta name="description" content="S・V・O・Cの一句ずつクリック＆日本語自動翻訳・会話モードで自然なフレーズを作成する語学学習アプリ" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="チャンクスタジオ" />
+  <link id="dynamic-manifest" rel="manifest" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.18s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-16">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-sm">
+          ⊞
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">チャンク文構築スタジオ</h1>
+          <p class="text-[11px] text-slate-500">S・V・O・C チャンク構築＆制限時間付き会話モード</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- App Mode Switch: Builder vs Conversation -->
+        <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
+          <button id="mode-builder" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-xs">
+            🛠 文構築モード
+          </button>
+          <button id="mode-conversation" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            🗣️ 会話モード
+          </button>
+        </div>
+
+        <!-- Language Switch -->
+        <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
+          <button id="lang-en" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-700 shadow-xs">
+            🇺🇸 英語 (EN)
+          </button>
+          <button id="lang-zh" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            🇨🇳 中国語 (ZH)
+          </button>
+          <button id="lang-es" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            🇪🇸 スペイン語 (ES)
+          </button>
+        </div>
+
+        <button id="open-phrasebook-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 flex items-center gap-1.5 transition">
+          <span>🔖 保存帳</span>
+          <span id="saved-badge" class="px-1.5 py-0.2 bg-amber-200/80 rounded-full text-[11px]">0</span>
+        </button>
+
+        <button id="open-api-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white flex items-center gap-1.5 transition">
+          <span id="api-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span>API設定</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 space-y-5">
+
+    <!-- ========================================== -->
+    <!-- CONVERSATION MODE PANEL                    -->
+    <!-- ========================================== -->
+    <section id="conversation-section" class="hidden space-y-4 animate-fade-in">
+      <!-- Settings Bar: ① First/Second, ② Max Turns, ③ Time Limit -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">🗣️ 会話モード設定</span>
+            <span class="text-xs text-slate-500">AI翻訳は使用不可。下のチャンク選択または直接入力で返答してください</span>
+          </div>
+          <div id="conv-status-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+            待機中
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <!-- ① 先攻・後攻 -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-700">① 順番（先攻 / 後攻）</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="order-first" type="button" class="py-2 px-2.5 rounded-lg font-bold border transition bg-blue-600 text-white border-blue-600">
+                先攻（自分から）
+              </button>
+              <button id="order-second" type="button" class="py-2 px-2.5 rounded-lg font-bold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">
+                後攻（AIから）
+              </button>
+            </div>
+          </div>
+
+          <!-- ② ターン数 -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label for="conv-max-turns" class="block font-bold text-slate-700">② 会話のターン数（1〜10ターン）</label>
+            <div class="flex items-center gap-2">
+              <input
+                id="conv-max-turns"
+                type="number"
+                min="1"
+                max="10"
+                value="4"
+                class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <span class="text-slate-500 font-semibold shrink-0">ターン</span>
+            </div>
+          </div>
+
+          <!-- ③ 返答制限時間（秒） -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label for="conv-time-limit" class="block font-bold text-slate-700">③ 返答制限時間（秒）</label>
+            <div class="flex items-center gap-2">
+              <input
+                id="conv-time-limit"
+                type="number"
+                min="5"
+                max="300"
+                value="30"
+                class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <span class="text-slate-500 font-semibold shrink-0">秒</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex-1 min-w-[200px] space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span id="conv-turn-label" class="text-slate-700">ターン進行：0 / 4</span>
+              <span id="conv-timer-display" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs">残り -- 秒</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div id="conv-progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="conv-start-btn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition">
+              ▶ 会話を開始
+            </button>
+            <button id="conv-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+              ↺ リセット
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conversation Dialogue Log -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">💬 会話ログ</h3>
+          <span class="text-[11px] text-slate-400">🔊 で各セリフを再生できます</span>
+        </div>
+        <div id="conv-log" class="min-h-[160px] max-h-[380px] overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs"></div>
+        <div id="conv-summary-box" class="hidden animate-fade-in"></div>
+      </div>
+    </section>
+
+    <!-- ① 組み立てた文 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">1</span>
+          <h2 class="text-sm font-bold text-slate-800">組み立てた文 <span class="text-xs font-normal text-slate-400">（クリックで削除・前後入れ替え）</span></h2>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="undo-chunk-btn" type="button" class="px-2.5 py-1 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">↩ 1つ戻す</button>
+          <button id="clear-sentence-btn" type="button" class="px-2.5 py-1 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition">🗑 クリア</button>
+          <button id="copy-sentence-btn" type="button" class="px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">📋 コピー</button>
+        </div>
+      </div>
+
+      <div id="sentence-board" class="min-h-[76px] p-3.5 rounded-xl bg-slate-50/80 border border-dashed border-slate-300 flex flex-wrap items-center gap-2"></div>
+
+      <!-- Direct Manual Input for Conversation Mode (No AI Translation) -->
+      <div id="conv-manual-input-wrap" class="hidden space-y-2 pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+          <label for="conv-direct-input" class="font-bold text-slate-800">✍️ 自分の返答を直接入力（AI翻訳なし・チャンク併用可）</label>
+          <span id="conv-timeout-notice" class="text-rose-600 font-bold hidden">⏰ 制限時間になりました！入力またはチャンク選択を完了して送信してください。</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="conv-direct-input"
+            type="text"
+            placeholder="チャンクで組んだ文が自動反映されます。直接タイピングして編集・入力も可能です"
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <button
+            id="conv-send-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs sm:text-sm font-bold shadow-xs transition shrink-0"
+          >
+            📤 返答を送信
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-[11px] font-semibold text-slate-400">完成プレビュー＆日本語訳</div>
+          <div id="preview-text" class="text-lg sm:text-xl font-bold text-slate-400">下のブロックをクリックして文を作ってみましょう</div>
+          <div id="preview-sub" class="text-xs text-slate-500">🇯🇵 ここに日本語の意味が表示されます</div>
+        </div>
+
+        <div id="builder-action-buttons" class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="speak-normal-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            🔊 読み上げ
+          </button>
+          <button id="speak-slow-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+            ゆっくり
+          </button>
+          <button id="ai-check-btn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition">
+            ✨ AI自然さ添削
+          </button>
+          <button id="ai-reply-btn" type="button" class="px-3.5 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 text-xs font-bold flex items-center gap-1.5 transition" title="この文に対して承諾・拒否・再提案の3種類の返事を作成します">
+            💬 返事を作成
+          </button>
+          <button id="svoc-decompose-btn" type="button" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-2xs" title="完成した文をAIでS・V・O・Cに分解し、下の各列へ自動追加します">
+            🧩 SVOC分解して登録
+          </button>
+          <button id="save-phrase-btn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold flex items-center gap-1 transition shadow-2xs">
+            ★ 保存
+          </button>
+        </div>
+      </div>
+
+      <div id="ai-feedback-box" class="hidden animate-fade-in"></div>
+      <div id="ai-reply-box" class="hidden animate-fade-in"></div>
+      <div id="svoc-decompose-box" class="hidden animate-fade-in"></div>
+
+      <!-- 〇〇 自由入力スロット (Builder Mode Only) -->
+      <div id="jp-translation-slot" class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3.5 sm:p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[11px]">〇〇 自由入力スロット</span>
+            <span class="font-bold text-emerald-950">言いたい日本語を入力 → 文脈に合う表現へAI変換して追加</span>
+          </div>
+          <span class="text-[11px] text-emerald-700 hidden sm:inline">例：「ラーメンを食べる」「東京に行く」「コーヒーを飲む」「新しい靴を買う」などを日本語で入力</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="jp-slot-input"
+            type="text"
+            placeholder="例：昨日は夜にカレーを食べました"
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-emerald-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <button
+            id="translate-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs sm:text-sm font-bold shadow-xs transition shrink-0"
+          >
+            ✨ 翻訳して追加
+          </button>
+        </div>
+
+        <div id="quick-translate-list" class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="text-emerald-800 font-semibold mr-1">⚡ ワンクリック候補:</span>
+        </div>
+
+        <div id="translate-error" class="text-xs text-rose-600 font-semibold hidden"></div>
+      </div>
+
+      <div id="conv-no-ai-notice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 font-medium">
+        🚫 会話モード中はAI翻訳が利用できません。下の <b>S / V / O / C チャンク</b> をクリックするか、上の入力欄に<b>ご自身で文を入力</b>してください。
+      </div>
+    </section>
+
+    <!-- ② チャンク（一句）を選んでクリック：S / V / O / C -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">2</span>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">チャンク（一句）を選んでクリック <span class="text-xs font-normal text-slate-500">（クリックで追加＆音声読み上げ）</span></h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span><b>S</b> 主語・導入</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-500"></span><b>V</b> 動詞・述語</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><b>O</b> 目的語・対象</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span><b>C</b> 補語・修飾</span>
+        </div>
+      </div>
+
+      <!-- Case Tabs -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- S / V / O / C 4-Column Vertical Card Grid -->
+      <div id="four-col-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start"></div>
+    </section>
+
+  </main>
+
+  <!-- Custom Chunk Modal (with AI Translation) -->
+  <div id="custom-chunk-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <h3 id="custom-modal-title" class="text-base font-bold text-slate-900">＋ チャンクを追加</h3>
+        <button id="close-custom-modal-btn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      </div>
+
+      <!-- AI Translation Helper inside Add Modal -->
+      <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-2">
+        <div class="text-[11px] font-bold text-emerald-900">✨ 日本語からAI翻訳して自動入力</div>
+        <div class="flex gap-2">
+          <input
+            id="custom-jp-source"
+            type="text"
+            placeholder="例：食べに行きたい / 駅の近くで"
+            class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <button
+            id="custom-ai-translate-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-bold shrink-0 transition"
+          >
+            AI翻訳
+          </button>
+        </div>
+        <div id="custom-ai-error" class="text-[11px] text-rose-600 font-semibold hidden"></div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">フレーズ（英語・中国語・スペイン語） *</label>
+          <input id="custom-text-input" type="text" placeholder="例：want to eat / 想去吃 / quiero comer" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div id="custom-pinyin-wrap">
+          <label class="block font-bold text-slate-700 mb-1">ピンイン（中国語の場合・任意）</label>
+          <input id="custom-pinyin-input" type="text" placeholder="例：xiǎng qù chī" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">日本語の意味 *</label>
+          <input id="custom-sub-input" type="text" placeholder="例：食べに行きたい" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="cancel-custom-chunk-btn" type="button" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">キャンセル</button>
+        <button id="save-custom-chunk-btn" type="button" class="px-4 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xs">追加して保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phrasebook Modal -->
+  <div id="phrasebook-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[80vh] flex flex-col p-5 shadow-xl space-y-3 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">🔖 保存帳</h3>
+        <button id="close-phrasebook-btn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      </div>
+      <div id="phrasebook-modal-list" class="flex-1 overflow-y-auto space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- API Key Modal -->
+  <div id="api-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">🔑 Gemini APIキー設定</h3>
+        <button id="close-api-btn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        ご自身の Gemini APIキーを入力すると、AI翻訳・自然さ添削・返事作成・SVOC分解・会話モードが利用できます。キーはサーバーへ送信・保存されず、お使いのブラウザの <b>SessionStorage</b>（タブやウィンドウを閉じると消去）にのみ保持されます。共有端末では利用後に「削除」を押してください。
+      </p>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Gemini API Key</label>
+        <input id="api-key-input" type="password" autocomplete="off" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+      <div class="flex items-center justify-between pt-1">
+        <button id="remove-api-btn" type="button" class="px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-xl">削除</button>
+        <div class="flex gap-2">
+          <button id="cancel-api-btn" type="button" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">キャンセル</button>
+          <button id="save-api-btn" type="button" class="px-4 py-2 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-xl">保存する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity z-50"></div>
+
+  <script>
+    // ==========================================
+    // 1. PWA Setup
+    // ==========================================
+    (function setupPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="#2563eb"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="190">CB</text>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+      document.getElementById('apple-touch-icon').href = iconUrl;
+      const manifest = {
+        name: "チャンク文構築スタジオ",
+        short_name: "チャンクスタジオ",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f8fafc",
+        theme_color: "#0f172a",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+        ]
+      };
+      document.getElementById('dynamic-manifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+    })();
+
+    // ==========================================
+    // 2. S / V / O / C Four-Column Dataset (EN / ZH / ES)
+    // ==========================================
+    const COLS_META = [
+      { key: 'S', badge: 'S', title: 'S：主語・導入', badgeBg: 'bg-blue-600 text-white', headerBg: 'bg-blue-50/70 border-blue-200', cardBorder: 'border-blue-200/80 hover:border-blue-400' },
+      { key: 'V', badge: 'V', title: 'V：動詞・述語', badgeBg: 'bg-indigo-600 text-white', headerBg: 'bg-indigo-50/70 border-indigo-200', cardBorder: 'border-indigo-200/80 hover:border-indigo-400' },
+      { key: 'O', badge: 'O', title: 'O：目的語・対象', badgeBg: 'bg-emerald-600 text-white', headerBg: 'bg-emerald-50/70 border-emerald-200', cardBorder: 'border-emerald-200/80 hover:border-emerald-400' },
+      { key: 'C', badge: 'C', title: 'C：補語・時・場所', badgeBg: 'bg-amber-500 text-white', headerBg: 'bg-amber-50/70 border-amber-200', cardBorder: 'border-amber-200/80 hover:border-amber-400' }
+    ];
+
+    const DEFAULT_TABS = {
+      want: {
+        label: "～したい (S + want...)",
+        en: {
+          S: [
+            { text: "I", sub: "私は" },
+            { text: "You", sub: "あなたは" },
+            { text: "We", sub: "私たちは" },
+            { text: "He", sub: "彼は" },
+            { text: "She", sub: "彼女は" },
+            { text: "Do you", sub: "あなたは〜ですか？" }
+          ],
+          V: [
+            { text: "want to", sub: "〜したい" },
+            { text: "would like to", sub: "〜したいのですが(丁寧)" },
+            { text: "really want to", sub: "本当に〜したい" },
+            { text: "don't want to", sub: "〜したくない" },
+            { text: "wants to", sub: "〜したがっている" },
+            { text: "want", sub: "〜が欲しい(名詞の前)" }
+          ],
+          O: [
+            { text: "eat ramen", sub: "ラーメンを食べる" },
+            { text: "drink coffee", sub: "コーヒーを飲む" },
+            { text: "go to Tokyo", sub: "東京に行く" },
+            { text: "learn Chinese", sub: "中国語を学ぶ" },
+            { text: "buy a ticket", sub: "チケットを買う" },
+            { text: "a cup of tea", sub: "一杯のお茶(名詞)" }
+          ],
+          C: [
+            { text: "today", sub: "今日" },
+            { text: "tomorrow", sub: "明日" },
+            { text: "right now", sub: "今すぐ" },
+            { text: "with my friends", sub: "友達と一緒に" },
+            { text: "next weekend", sub: "今度の週末に" },
+            { text: "if possible", sub: "もし可能なら" }
+          ]
+        },
+        zh: {
+          S: [
+            { text: "我", pinyin: "wǒ", sub: "私は" },
+            { text: "你", pinyin: "nǐ", sub: "あなたは" },
+            { text: "我们", pinyin: "wǒmen", sub: "私たちは" },
+            { text: "他", pinyin: "tā", sub: "彼は" },
+            { text: "她", pinyin: "tā", sub: "彼女は" },
+            { text: "大家", pinyin: "dàjiā", sub: "みんなは" }
+          ],
+          V: [
+            { text: "想", pinyin: "xiǎng", sub: "〜したい" },
+            { text: "很想", pinyin: "hěn xiǎng", sub: "本当に〜したい" },
+            { text: "不想", pinyin: "bù xiǎng", sub: "〜したくない" },
+            { text: "要", pinyin: "yào", sub: "〜したい・欲しい" },
+            { text: "希望", pinyin: "xīwàng", sub: "〜を希望する" }
+          ],
+          O: [
+            { text: "吃拉面", pinyin: "chī lāmiàn", sub: "ラーメンを食べる" },
+            { text: "喝咖啡", pinyin: "hē kāfēi", sub: "コーヒーを飲む" },
+            { text: "去东京", pinyin: "qù Dōngjīng", sub: "東京に行く" },
+            { text: "学中文", pinyin: "xué Zhōngwén", sub: "中国語を学ぶ" },
+            { text: "买票", pinyin: "mǎi piào", sub: "チケットを買う" }
+          ],
+          C: [
+            { text: "今天", pinyin: "jīntiān", sub: "今日" },
+            { text: "明天", pinyin: "míngtiān", sub: "明日" },
+            { text: "现在", pinyin: "xiànzài", sub: "今" },
+            { text: "跟朋友一起", pinyin: "gēn péngyou yīqǐ", sub: "友達と一緒に" },
+            { text: "吗？", pinyin: "ma?", sub: "〜ですか？" }
+          ]
+        },
+        es: {
+          S: [
+            { text: "Yo", sub: "私は" },
+            { text: "Tú", sub: "あなたは" },
+            { text: "Nosotros", sub: "私たちは" },
+            { text: "Él", sub: "彼は" },
+            { text: "Ella", sub: "彼女は" },
+            { text: "¿Quieres", sub: "〜したいですか？" }
+          ],
+          V: [
+            { text: "quiero", sub: "私は〜したい" },
+            { text: "me gustaría", sub: "〜したいのですが(丁寧)" },
+            { text: "tengo ganas de", sub: "〜したい気分だ" },
+            { text: "no quiero", sub: "〜したくない" },
+            { text: "quiere", sub: "〜したい(三人称)" }
+          ],
+          O: [
+            { text: "comer ramen", sub: "ラーメンを食べる" },
+            { text: "tomar café", sub: "コーヒーを飲む" },
+            { text: "ir a Tokio", sub: "東京へ行く" },
+            { text: "aprender español", sub: "スペイン語を学ぶ" },
+            { text: "comprar un boleto", sub: "チケットを買う" }
+          ],
+          C: [
+            { text: "hoy.", sub: "今日" },
+            { text: "mañana.", sub: "明日" },
+            { text: "ahora mismo.", sub: "今すぐ" },
+            { text: "con mis amigos.", sub: "友達と一緒に" },
+            { text: "el próximo fin de semana.", sub: "今度の週末に" }
+          ]
+        }
+      },
+      basic_svoc: {
+        label: "基本表現 (S + ser/estar / 一般動詞)",
+        en: {
+          S: [
+            { text: "I", sub: "私は" },
+            { text: "This", sub: "これは" },
+            { text: "That", sub: "あれ・それは" },
+            { text: "It", sub: "それは" },
+            { text: "The food", sub: "その料理は" },
+            { text: "We", sub: "私たちは" }
+          ],
+          V: [
+            { text: "am / is / are", sub: "〜である" },
+            { text: "looks", sub: "〜に見える" },
+            { text: "tastes", sub: "〜の味がする" },
+            { text: "sounds", sub: "〜のように聞こえる" },
+            { text: "have", sub: "〜を持っている" },
+            { text: "like", sub: "〜が好きだ" }
+          ],
+          O: [
+            { text: "this place", sub: "この場所" },
+            { text: "Japanese food", sub: "日本食" },
+            { text: "a question", sub: "質問" },
+            { text: "some time", sub: "少しの時間" },
+            { text: "your idea", sub: "あなたのアイデア" }
+          ],
+          C: [
+            { text: "very good", sub: "とても良い" },
+            { text: "delicious", sub: "おいしい" },
+            { text: "so interesting", sub: "すごく面白い" },
+            { text: "a little busy", sub: "少し忙しい" },
+            { text: "here", sub: "ここで" },
+            { text: "very much", sub: "とても・大いに" }
+          ]
+        },
+        zh: {
+          S: [
+            { text: "我", pinyin: "wǒ", sub: "私は" },
+            { text: "这个", pinyin: "zhège", sub: "これは" },
+            { text: "那个", pinyin: "nàge", sub: "あれは" },
+            { text: "这里", pinyin: "zhèlǐ", sub: "ここは" },
+            { text: "菜", pinyin: "cài", sub: "料理は" }
+          ],
+          V: [
+            { text: "是", pinyin: "shì", sub: "〜である" },
+            { text: "觉得", pinyin: "juéde", sub: "〜と感じる・思う" },
+            { text: "有", pinyin: "yǒu", sub: "〜がある・持っている" },
+            { text: "喜欢", pinyin: "xǐhuan", sub: "〜が好きだ" },
+            { text: "看起来", pinyin: "kàn qǐlái", sub: "〜のように見える" }
+          ],
+          O: [
+            { text: "中国菜", pinyin: "Zhōngguócài", sub: "中華料理" },
+            { text: "时间", pinyin: "shíjiān", sub: "時間" },
+            { text: "问题", pinyin: "wèntí", sub: "質問・問題" },
+            { text: "这个地方", pinyin: "zhège dìfang", sub: "この場所" }
+          ],
+          C: [
+            { text: "很好吃", pinyin: "hěn hǎochī", sub: "とてもおいしい" },
+            { text: "很有意思", pinyin: "hěn yǒuyìsi", sub: "とても面白い" },
+            { text: "非常方便", pinyin: "fēicháng fāngbiàn", sub: "非常に便利だ" },
+            { text: "太贵了", pinyin: "tài guì le", sub: "高すぎる" },
+            { text: "一点儿忙", pinyin: "yīdiǎnr máng", sub: "少し忙しい" }
+          ]
+        },
+        es: {
+          S: [
+            { text: "Yo", sub: "私は" },
+            { text: "Esto", sub: "これは" },
+            { text: "Eso", sub: "それは" },
+            { text: "La comida", sub: "その料理は" },
+            { text: "Nosotros", sub: "私たちは" }
+          ],
+          V: [
+            { text: "es / está", sub: "〜である／〜にある" },
+            { text: "parece", sub: "〜に見える" },
+            { text: "tiene", sub: "〜を持っている" },
+            { text: "me gusta", sub: "〜が気に入っている" },
+            { text: "creo que", sub: "〜だと思う" }
+          ],
+          O: [
+            { text: "este lugar", sub: "この場所" },
+            { text: "la comida japonesa", sub: "日本食" },
+            { text: "una pregunta", sub: "質問" },
+            { text: "un poco de tiempo", sub: "少しの時間" },
+            { text: "tu idea", sub: "あなたのアイデア" }
+          ],
+          C: [
+            { text: "muy bueno.", sub: "とても良い" },
+            { text: "delicioso.", sub: "おいしい" },
+            { text: "muy interesante.", sub: "とても面白い" },
+            { text: "un poco ocupado.", sub: "少し忙しい" },
+            { text: "aquí.", sub: "ここで" }
+          ]
+        }
+      },
+      if_clause: {
+        label: "もし～なら (If / Si + S + V...)",
+        en: {
+          S: [
+            { text: "If you", sub: "もしあなたが" },
+            { text: "If I", sub: "もし私が" },
+            { text: "If we", sub: "もし私たちが" },
+            { text: "If it", sub: "もしそれが" }
+          ],
+          V: [
+            { text: "have", sub: "持っているなら" },
+            { text: "need", sub: "必要とするなら" },
+            { text: "want to go to", sub: "〜へ行きたいなら" },
+            { text: "are", sub: "〜の状態なら" }
+          ],
+          O: [
+            { text: "any questions,", sub: "何か質問が" },
+            { text: "help,", sub: "助けが" },
+            { text: "that restaurant,", sub: "そのレストランへ" },
+            { text: "more time,", sub: "もっと時間が" }
+          ],
+          C: [
+            { text: "free today,", sub: "今日暇なら" },
+            { text: "please let me know.", sub: "私に教えてください" },
+            { text: "we can go together.", sub: "一緒に行けます" },
+            { text: "I will help you.", sub: "私が手伝います" }
+          ]
+        },
+        zh: {
+          S: [
+            { text: "如果你", pinyin: "rúguǒ nǐ", sub: "もしあなたが" },
+            { text: "如果我", pinyin: "rúguǒ wǒ", sub: "もし私が" },
+            { text: "如果我们", pinyin: "rúguǒ wǒmen", sub: "もし私たちが" }
+          ],
+          V: [
+            { text: "有", pinyin: "yǒu", sub: "〜があるなら" },
+            { text: "需要", pinyin: "xūyào", sub: "〜が必要なら" },
+            { text: "想去", pinyin: "xiǎng qù", sub: "〜へ行きたいなら" }
+          ],
+          O: [
+            { text: "时间", pinyin: "shíjiān", sub: "時間" },
+            { text: "帮忙", pinyin: "bāngmáng", sub: "手伝い" },
+            { text: "那个地方", pinyin: "nàge dìfang", sub: "あの場所" }
+          ],
+          C: [
+            { text: "的话，请告诉我。", pinyin: "de huà, qǐng gàosu wǒ.", sub: "〜なら、教えてください" },
+            { text: "我们一起去吧。", pinyin: "wǒmen yīqǐ qù ba.", sub: "一緒に行きましょう" },
+            { text: "方便的话", pinyin: "fāngbiàn de huà", sub: "都合がよければ" }
+          ]
+        },
+        es: {
+          S: [
+            { text: "Si tú", sub: "もしあなたが" },
+            { text: "Si yo", sub: "もし私が" },
+            { text: "Si nosotros", sub: "もし私たちが" }
+          ],
+          V: [
+            { text: "tienes", sub: "持っているなら" },
+            { text: "necesitas", sub: "必要とするなら" },
+            { text: "quieres ir a", sub: "〜へ行きたいなら" },
+            { text: "estás libre", sub: "暇なら" }
+          ],
+          O: [
+            { text: "tiempo,", sub: "時間が" },
+            { text: "ayuda,", sub: "助けが" },
+            { text: "ese restaurante,", sub: "そのレストランへ" }
+          ],
+          C: [
+            { text: "avísame, por favor.", sub: "教えてください" },
+            { text: "podemos ir juntos.", sub: "一緒に行けます" },
+            { text: "te ayudo.", sub: "私が手伝います" }
+          ]
+        }
+      },
+      can_i: {
+        label: "お願い・許可 (Can / ¿Puedes...)",
+        en: {
+          S: [
+            { text: "Can I", sub: "私は〜できますか" },
+            { text: "Could I", sub: "〜してもよろしいですか" },
+            { text: "Can you", sub: "あなたは〜できますか" },
+            { text: "Could you", sub: "〜していただけますか" }
+          ],
+          V: [
+            { text: "have", sub: "〜をもらう" },
+            { text: "get", sub: "〜を手に入れる" },
+            { text: "tell me", sub: "私に教える" },
+            { text: "show me", sub: "私に見せる" },
+            { text: "take", sub: "〜を撮る・取る" }
+          ],
+          O: [
+            { text: "the menu", sub: "メニューを" },
+            { text: "a glass of water", sub: "お水を一杯" },
+            { text: "the check", sub: "お会計を" },
+            { text: "the Wi-Fi password", sub: "Wi-Fiパスワードを" },
+            { text: "a photo of us", sub: "私たちの写真を" }
+          ],
+          C: [
+            { text: "please?", sub: "お願いしますか？" },
+            { text: "right now?", sub: "今すぐ？" },
+            { text: "for here?", sub: "店内飲食で？" },
+            { text: "to go?", sub: "持ち帰りで？" }
+          ]
+        },
+        zh: {
+          S: [
+            { text: "我可以", pinyin: "wǒ kěyǐ", sub: "私は〜できますか" },
+            { text: "你可以", pinyin: "nǐ kěyǐ", sub: "あなたは〜できますか" },
+            { text: "请", pinyin: "qǐng", sub: "どうか（依頼）" }
+          ],
+          V: [
+            { text: "要", pinyin: "yào", sub: "〜をもらう" },
+            { text: "给我", pinyin: "gěi wǒ", sub: "私にくれる" },
+            { text: "告诉", pinyin: "gàosu", sub: "教える" },
+            { text: "帮我拍", pinyin: "bāng wǒ pāi", sub: "私のために撮る" }
+          ],
+          O: [
+            { text: "菜单", pinyin: "càidān", sub: "メニュー" },
+            { text: "一杯水", pinyin: "yī bēi shuǐ", sub: "お水を一杯" },
+            { text: "Wi-Fi密码", pinyin: "Wi-Fi mìmǎ", sub: "Wi-Fiパスワード" },
+            { text: "一张照片", pinyin: "yī zhāng zhàopiàn", sub: "一枚の写真" }
+          ],
+          C: [
+            { text: "吗？", pinyin: "ma?", sub: "〜ですか？" },
+            { text: "一下。", pinyin: "yīxià.", sub: "ちょっと" },
+            { text: "打包。", pinyin: "dǎbāo.", sub: "持ち帰りで" }
+          ]
+        },
+        es: {
+          S: [
+            { text: "¿Puedo", sub: "私は〜できますか？" },
+            { text: "¿Puedes", sub: "あなたは〜できますか？" },
+            { text: "¿Podrías", sub: "〜していただけますか？" }
+          ],
+          V: [
+            { text: "pedir", sub: "注文する・頼む" },
+            { text: "tener", sub: "もらう・持つ" },
+            { text: "decirme", sub: "私に教える" },
+            { text: "sacar", sub: "撮る・出す" }
+          ],
+          O: [
+            { text: "el menú,", sub: "メニューを" },
+            { text: "un vaso de agua,", sub: "お水を一杯" },
+            { text: "la cuenta,", sub: "お会計を" },
+            { text: "una foto,", sub: "写真を" }
+          ],
+          C: [
+            { text: "por favor?", sub: "お願いしますか？" },
+            { text: "ahora mismo?", sub: "今すぐ？" },
+            { text: "para llevar?", sub: "持ち帰りで？" }
+          ]
+        }
+      },
+      where_how: {
+        label: "質問・場所 (Where / ¿Dónde...)",
+        en: {
+          S: [
+            { text: "Where", sub: "どこに" },
+            { text: "How", sub: "どのように" },
+            { text: "How much", sub: "いくら" },
+            { text: "What time", sub: "何時に" }
+          ],
+          V: [
+            { text: "is", sub: "〜はありますか" },
+            { text: "can I get to", sub: "〜へ行けますか" },
+            { text: "does", sub: "〜しますか(助動詞)" },
+            { text: "are", sub: "〜はありますか(複数)" }
+          ],
+          O: [
+            { text: "the nearest station", sub: "一番近い駅" },
+            { text: "the restroom", sub: "お手洗い" },
+            { text: "this ticket", sub: "このチケット" },
+            { text: "the train", sub: "その電車" }
+          ],
+          C: [
+            { text: "located?", sub: "位置していますか？" },
+            { text: "from here?", sub: "ここから？" },
+            { text: "leave?", sub: "出発しますか？" },
+            { text: "open?", sub: "開いていますか？" }
+          ]
+        },
+        zh: {
+          S: [
+            { text: "请问，", pinyin: "qǐngwèn,", sub: "すみませんが、" },
+            { text: "最近的地铁站", pinyin: "zuìjìn de dìtiězhàn", sub: "一番近い地下鉄駅は" },
+            { text: "洗手间", pinyin: "xǐshǒujiān", sub: "お手洗いは" },
+            { text: "这个", pinyin: "zhège", sub: "これは" }
+          ],
+          V: [
+            { text: "在", pinyin: "zài", sub: "〜にある" },
+            { text: "怎么", pinyin: "zěnme", sub: "どのように" },
+            { text: "是", pinyin: "shì", sub: "〜である" },
+            { text: "几点", pinyin: "jǐ diǎn", sub: "何時に" }
+          ],
+          O: [
+            { text: "哪里", pinyin: "nǎlǐ", sub: "どこ" },
+            { text: "去", pinyin: "qù", sub: "行く" },
+            { text: "多少钱", pinyin: "duōshao qián", sub: "いくら" },
+            { text: "开门", pinyin: "kāimén", sub: "開店する" }
+          ],
+          C: [
+            { text: "？", pinyin: "", sub: "？" },
+            { text: "呢？", pinyin: "ne?", sub: "〜は？" },
+            { text: "方便吗？", pinyin: "fāngbiàn ma?", sub: "便利ですか？" }
+          ]
+        },
+        es: {
+          S: [
+            { text: "¿Dónde", sub: "どこに" },
+            { text: "¿Cómo", sub: "どのように" },
+            { text: "¿Cuánto", sub: "いくら" },
+            { text: "¿A qué hora", sub: "何時に" }
+          ],
+          V: [
+            { text: "está", sub: "〜はありますか" },
+            { text: "puedo ir a", sub: "〜へ行けますか" },
+            { text: "cuesta", sub: "〜はいくらかかるか" },
+            { text: "abre", sub: "開店するか" }
+          ],
+          O: [
+            { text: "la estación más cercana", sub: "一番近い駅" },
+            { text: "el baño", sub: "お手洗い" },
+            { text: "este boleto", sub: "このチケット" }
+          ],
+          C: [
+            { text: "de aquí?", sub: "ここから？" },
+            { text: "por favor?", sub: "お願いしますか？" },
+            { text: "hoy?", sub: "今日？" }
+          ]
+        }
+      }
+    };
+
+    const LANG_META = {
+      en: { label: '英語 (English)', speechLang: 'en-US' },
+      zh: { label: '中国語・簡体字 (Simplified Chinese)', speechLang: 'zh-CN' },
+      es: { label: 'スペイン語 (Spanish)', speechLang: 'es-ES' }
+    };
+
+    const QUICK_JP_CANDIDATES = [
+      'ラーメンを食べる',
+      'コーヒーを飲む',
+      '東京に行く',
+      '映画を見る',
+      '少し休む'
+    ];
+
+    // ==========================================
+    // 3. State & Storage (API Key in SessionStorage + Memory)
+    // ==========================================
+    const API_KEY_STORAGE = 'cb_gemini_api_key_session_v1';
+    let memoryApiKey = '';
+
+    let appMode = 'builder';
+    let currentLang = 'en';
+    let currentTab = 'want';
+    let sentenceChunks = [];
+    let phrasebook = JSON.parse(localStorage.getItem('cb_studio_phrases') || '[]');
+    let customChunks = JSON.parse(localStorage.getItem('cb_svoc_custom_chunks') || '{}');
+    let modalTargetCol = null;
+
+    // Conversation Mode State
+    let convOrder = 'first';
+    let convActive = false;
+    let convCurrentTurn = 0;
+    let convMaxTurns = 4;
+    let convTimeLimit = 30;
+    let convRemainingSec = 30;
+    let convTimerId = null;
+    let convLogs = [];
+    let convAwaitingReply = false;
+
+    function getApiKey() {
+      if (memoryApiKey) return memoryApiKey.trim();
+      const s = sessionStorage.getItem(API_KEY_STORAGE);
+      return s ? s.trim() : '';
+    }
+
+    function setApiKey(rawKey) {
+      const cleaned = String(rawKey || '').trim();
+      memoryApiKey = cleaned;
+      sessionStorage.removeItem(API_KEY_STORAGE);
+      localStorage.removeItem('cb_gemini_api_key');
+      if (cleaned) {
+        sessionStorage.setItem(API_KEY_STORAGE, cleaned);
+      }
+      updateApiDot();
+    }
+
+    function clearApiKey() {
+      memoryApiKey = '';
+      sessionStorage.removeItem(API_KEY_STORAGE);
+      localStorage.removeItem('cb_gemini_api_key');
+      updateApiDot();
+    }
+
+    function getCustomList(lang, tabKey, colKey) {
+      return customChunks?.[lang]?.[tabKey]?.[colKey] || [];
+    }
+
+    function saveCustomChunksStorage() {
+      localStorage.setItem('cb_svoc_custom_chunks', JSON.stringify(customChunks));
+    }
+
+    function addCustomChunkDirect(lang, tabKey, colKey, chunkObj) {
+      if (!['S', 'V', 'O', 'C'].includes(colKey)) return false;
+      const text = String(chunkObj.text || '').trim();
+      const sub = String(chunkObj.sub || '').trim();
+      const pinyin = lang === 'zh' ? String(chunkObj.pinyin || '').trim() : '';
+      if (!text || !sub) return false;
+
+      if (!customChunks[lang]) customChunks[lang] = {};
+      if (!customChunks[lang][tabKey]) customChunks[lang][tabKey] = {};
+      if (!customChunks[lang][tabKey][colKey]) customChunks[lang][tabKey][colKey] = [];
+
+      const baseExists = (DEFAULT_TABS[tabKey]?.[lang]?.[colKey] || []).some(item => item.text.trim() === text);
+      const customExists = customChunks[lang][tabKey][colKey].some(item => item.text.trim() === text);
+      if (baseExists || customExists) return false;
+
+      customChunks[lang][tabKey][colKey].push({
+        text,
+        pinyin,
+        sub,
+        isCustom: true
+      });
+      return true;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function speakText(text, lang = currentLang, rate = 1.0) {
+      const cleaned = String(text || '').trim();
+      if (!cleaned || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(cleaned);
+      u.lang = LANG_META[lang]?.speechLang || 'en-US';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    // ==========================================
+    // 3.5 Mode Switching (Builder vs Conversation)
+    // ==========================================
+    function setAppMode(mode) {
+      if (appMode === mode) return;
+      appMode = mode;
+
+      const btnBuilder = document.getElementById('mode-builder');
+      const btnConv = document.getElementById('mode-conversation');
+      const convSec = document.getElementById('conversation-section');
+      const jpSlot = document.getElementById('jp-translation-slot');
+      const noAiNotice = document.getElementById('conv-no-ai-notice');
+      const manualWrap = document.getElementById('conv-manual-input-wrap');
+      const builderBtns = document.getElementById('builder-action-buttons');
+
+      document.getElementById('ai-feedback-box').classList.add('hidden');
+      document.getElementById('ai-reply-box').classList.add('hidden');
+      document.getElementById('svoc-decompose-box').classList.add('hidden');
+
+      if (mode === 'conversation') {
+        btnConv.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs';
+        btnBuilder.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+        convSec.classList.remove('hidden');
+        jpSlot.classList.add('hidden');
+        noAiNotice.classList.remove('hidden');
+        manualWrap.classList.remove('hidden');
+        builderBtns.classList.add('hidden');
+        syncChunksToDirectInput();
+      } else {
+        stopConvTimer();
+        btnBuilder.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-xs';
+        btnConv.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+        convSec.classList.add('hidden');
+        jpSlot.classList.remove('hidden');
+        noAiNotice.classList.add('hidden');
+        manualWrap.classList.add('hidden');
+        builderBtns.classList.remove('hidden');
+      }
+    }
+
+    // ==========================================
+    // 4. API Key & Modals
+    // ==========================================
+    function updateApiDot() {
+      const dot = document.getElementById('api-dot');
+      dot.className = getApiKey() ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
+    }
+
+    function openApiModal() {
+      document.getElementById('api-key-input').value = getApiKey();
+      const m = document.getElementById('api-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeApiModal() {
+      const m = document.getElementById('api-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function handleSaveApiKey() {
+      const v = document.getElementById('api-key-input').value.trim();
+      setApiKey(v);
+      closeApiModal();
+      showToast(v ? 'APIキーをSessionStorageに保存しました' : 'APIキーを空にしました');
+    }
+
+    function handleRemoveApiKey() {
+      clearApiKey();
+      document.getElementById('api-key-input').value = '';
+      closeApiModal();
+      showToast('APIキーを削除しました');
+    }
+
+    function openCustomChunkModal(colKey, colTitle) {
+      modalTargetCol = colKey;
+      document.getElementById('custom-modal-title').textContent = `＋ 「${colTitle}」にチャンクを追加`;
+      document.getElementById('custom-jp-source').value = '';
+      document.getElementById('custom-ai-error').classList.add('hidden');
+      document.getElementById('custom-text-input').value = '';
+      document.getElementById('custom-pinyin-input').value = '';
+      document.getElementById('custom-sub-input').value = '';
+      document.getElementById('custom-pinyin-wrap').style.display = currentLang === 'zh' ? 'block' : 'none';
+      const m = document.getElementById('custom-chunk-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('custom-jp-source').focus();
+    }
+
+    function closeCustomChunkModal() {
+      modalTargetCol = null;
+      const m = document.getElementById('custom-chunk-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function translateCustomChunkDraft() {
+      const jpInput = document.getElementById('custom-jp-source');
+      const errBox = document.getElementById('custom-ai-error');
+      const btn = document.getElementById('custom-ai-translate-btn');
+      const jpText = jpInput.value.trim();
+      errBox.classList.add('hidden');
+      if (!jpText || !modalTargetCol) return;
+
+      const targetLang = LANG_META[currentLang].label;
+      const roleMap = {
+        S: '主語・導入チャンク (S)',
+        V: '動詞・述語チャンク (V)',
+        O: '目的語・対象チャンク (O)',
+        C: '補語・時・場所・修飾チャンク (C)'
+      };
+      const roleDesc = roleMap[modalTargetCol] || modalTargetCol;
+
+      btn.disabled = true;
+      btn.textContent = '⏳';
+
+      try {
+        const prompt = `語学学習アプリのチャンク作成補助として、日本語 "${jpText}" を ${targetLang} の「${roleDesc}」として使える短いチャンク（一句）に翻訳してください。
+JSONのみを返してください:
+{
+  "text": "翻訳された短いフレーズ",
+  "pinyin": "中国語の場合はピンイン、英語・スペイン語は空文字",
+  "sub": "短い日本語の意味"
+}`;
+const PROXY_ENDPOINT = 'https://purple-sound-3c23.wasabi-chocolatier.workers.dev';
+
+async function callGemini(promptText) {
+  const res = await fetch(PROXY_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt: promptText })
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data?.error || `通信エラー (${res.status})`);
+  }
+  return data;
+}
+
+    function saveCustomChunk() {
+      const text = document.getElementById('custom-text-input').value.trim();
+      const pinyin = document.getElementById('custom-pinyin-input').value.trim();
+      const sub = document.getElementById('custom-sub-input').value.trim();
+      if (!text || !sub || !modalTargetCol) {
+        showToast('フレーズと日本語の意味を入力してください');
+        return;
+      }
+      if (!customChunks[currentLang]) customChunks[currentLang] = {};
+      if (!customChunks[currentLang][currentTab]) customChunks[currentLang][currentTab] = {};
+      if (!customChunks[currentLang][currentTab][modalTargetCol]) customChunks[currentLang][currentTab][modalTargetCol] = [];
+
+      customChunks[currentLang][currentTab][modalTargetCol].push({
+        text,
+        pinyin: currentLang === 'zh' ? pinyin : '',
+        sub,
+        isCustom: true
+      });
+      saveCustomChunksStorage();
+      closeCustomChunkModal();
+      renderFourColGrid();
+      showToast(`${modalTargetCol} にチャンクを追加しました`);
+    }
+
+    function deleteCustomChunk(colKey, idx) {
+      const list = getCustomList(currentLang, currentTab, colKey);
+      list.splice(idx, 1);
+      saveCustomChunksStorage();
+      renderFourColGrid();
+      showToast('カスタムチャンクを削除しました');
+    }
+
+    // ==========================================
+    // 5. Rendering Tabs & S / V / O / C Grid (DOM + addEventListener)
+    // ==========================================
+    function setLanguage(lang) {
+      if (currentLang === lang) return;
+      currentLang = lang;
+      sentenceChunks = [];
+      document.getElementById('ai-feedback-box').classList.add('hidden');
+      document.getElementById('ai-reply-box').classList.add('hidden');
+      document.getElementById('svoc-decompose-box').classList.add('hidden');
+
+      const btnEn = document.getElementById('lang-en');
+      const btnZh = document.getElementById('lang-zh');
+      const btnEs = document.getElementById('lang-es');
+
+      const inactive = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+      btnEn.className = lang === 'en' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-700 shadow-xs' : inactive;
+      btnZh.className = lang === 'zh' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-rose-600 shadow-xs' : inactive;
+      btnEs.className = lang === 'es' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-emerald-700 shadow-xs' : inactive;
+
+      renderTabs();
+      renderFourColGrid();
+      renderSentenceBoard();
+      if (appMode === 'conversation') {
+        resetConversation();
+      }
+    }
+
+    function selectTab(tabKey) {
+      currentTab = tabKey;
+      renderTabs();
+      renderFourColGrid();
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById('category-tabs');
+      wrap.replaceChildren();
+
+      Object.entries(DEFAULT_TABS).forEach(([key, t]) => {
+        const active = key === currentTab;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'px-3.5 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition bg-blue-600 text-white border-blue-600 shadow-2xs'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+        btn.textContent = t.label;
+        btn.addEventListener('click', () => selectTab(key));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function createChunkCardElement(item, colBadge, cardBorderClass, isCustom, colKey, customIdx) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = isCustom
+        ? 'w-full text-left px-3.5 py-2.5 rounded-xl bg-blue-50/40 border border-blue-300 shadow-2xs flex items-center justify-between gap-2 transition hover:bg-blue-50 active:scale-[0.99]'
+        : `w-full text-left px-3.5 py-2.5 rounded-xl bg-white border ${cardBorderClass} shadow-2xs flex items-center justify-between gap-2 transition hover:shadow-xs active:scale-[0.99]`;
+
+      const info = document.createElement('div');
+      info.className = 'min-w-0';
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'flex items-center gap-1.5';
+
+      const textEl = document.createElement('span');
+      textEl.className = 'text-sm font-bold text-slate-900 truncate';
+      textEl.textContent = item.text;
+      titleRow.appendChild(textEl);
+
+      if (isCustom) {
+        const badge = document.createElement('span');
+        badge.className = 'px-1.5 py-0.2 rounded bg-blue-100 text-blue-700 text-[10px] font-bold shrink-0';
+        badge.textContent = '自作';
+        titleRow.appendChild(badge);
+      }
+
+      info.appendChild(titleRow);
+
+      if (item.pinyin) {
+        const pyEl = document.createElement('div');
+        pyEl.className = 'text-[11px] text-rose-600 font-medium';
+        pyEl.textContent = item.pinyin;
+        info.appendChild(pyEl);
+      }
+
+      const subEl = document.createElement('div');
+      subEl.className = isCustom ? 'text-[11px] text-slate-600 truncate' : 'text-[11px] text-slate-500 truncate';
+      subEl.textContent = item.sub;
+      info.appendChild(subEl);
+
+      btn.appendChild(info);
+
+      if (isCustom) {
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-1 shrink-0';
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'w-6 h-6 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 text-xs font-bold flex items-center justify-center';
+        delBtn.title = '削除';
+        delBtn.textContent = '✕';
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteCustomChunk(colKey, customIdx);
+        });
+
+        const plusSpan = document.createElement('span');
+        plusSpan.className = 'w-6 h-6 rounded-lg bg-blue-600 text-white text-sm font-bold flex items-center justify-center';
+        plusSpan.textContent = '+';
+
+        actions.appendChild(delBtn);
+        actions.appendChild(plusSpan);
+        btn.appendChild(actions);
+      } else {
+        const plusSpan = document.createElement('span');
+        plusSpan.className = 'w-6 h-6 rounded-lg bg-slate-100 text-slate-500 text-sm font-bold flex items-center justify-center shrink-0';
+        plusSpan.textContent = '+';
+        btn.appendChild(plusSpan);
+      }
+
+      btn.addEventListener('click', () => {
+        onChunkCardClick({ ...item, role: colBadge });
+      });
+
+      return btn;
+    }
+
+    function renderFourColGrid() {
+      const grid = document.getElementById('four-col-grid');
+      grid.replaceChildren();
+      const tabData = DEFAULT_TABS[currentTab][currentLang];
+
+      COLS_META.forEach(col => {
+        const colBox = document.createElement('div');
+        colBox.className = `rounded-2xl border ${col.headerBg} p-3 space-y-2.5`;
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-1 px-0.5';
+
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-1.5 text-xs font-bold text-slate-800';
+
+        const badge = document.createElement('span');
+        badge.className = `w-5 h-5 rounded-md ${col.badgeBg} text-[11px] font-extrabold flex items-center justify-center shadow-2xs`;
+        badge.textContent = col.badge;
+
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = col.title.replace(/^[SVOC]：/, '');
+
+        left.appendChild(badge);
+        left.appendChild(titleSpan);
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold transition shrink-0';
+        addBtn.textContent = '＋ 追加';
+        addBtn.addEventListener('click', () => openCustomChunkModal(col.key, col.title));
+
+        header.appendChild(left);
+        header.appendChild(addBtn);
+        colBox.appendChild(header);
+
+        const listWrap = document.createElement('div');
+        listWrap.className = 'space-y-2';
+
+        const baseItems = tabData[col.key] || [];
+        baseItems.forEach(item => {
+          listWrap.appendChild(createChunkCardElement(item, col.badge, col.cardBorder, false, col.key, -1));
+        });
+
+        const extraItems = getCustomList(currentLang, currentTab, col.key);
+        extraItems.forEach((item, idx) => {
+          listWrap.appendChild(createChunkCardElement(item, col.badge, col.cardBorder, true, col.key, idx));
+        });
+
+        colBox.appendChild(listWrap);
+        grid.appendChild(colBox);
+      });
+    }
+
+    function onChunkCardClick(item) {
+      speakText(item.text, currentLang);
+      addChunk(item);
+    }
+
+    // ==========================================
+    // 6. Sentence Board Actions (DOM + addEventListener)
+    // ==========================================
+    function addChunk(item) {
+      sentenceChunks.push(item);
+      document.getElementById('ai-feedback-box').classList.add('hidden');
+      document.getElementById('ai-reply-box').classList.add('hidden');
+      document.getElementById('svoc-decompose-box').classList.add('hidden');
+      renderSentenceBoard();
+      syncChunksToDirectInput();
+    }
+
+    function removeChunkAt(idx) {
+      sentenceChunks.splice(idx, 1);
+      renderSentenceBoard();
+      syncChunksToDirectInput();
+    }
+
+    function moveChunk(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= sentenceChunks.length) return;
+      const temp = sentenceChunks[idx];
+      sentenceChunks[idx] = sentenceChunks[target];
+      sentenceChunks[target] = temp;
+      renderSentenceBoard();
+      syncChunksToDirectInput();
+    }
+
+    function undoChunk() {
+      sentenceChunks.pop();
+      renderSentenceBoard();
+      syncChunksToDirectInput();
+    }
+
+    function clearSentence() {
+      sentenceChunks = [];
+      document.getElementById('ai-feedback-box').classList.add('hidden');
+      document.getElementById('ai-reply-box').classList.add('hidden');
+      document.getElementById('svoc-decompose-box').classList.add('hidden');
+      renderSentenceBoard();
+      if (appMode === 'conversation') {
+        document.getElementById('conv-direct-input').value = '';
+      }
+    }
+
+    function syncChunksToDirectInput() {
+      if (appMode !== 'conversation') return;
+      const built = buildFullText();
+      if (built) {
+        document.getElementById('conv-direct-input').value = built;
+      }
+    }
+
+    function buildFullText() {
+      if (sentenceChunks.length === 0) return '';
+      if (currentLang === 'zh') {
+        return sentenceChunks.map(c => c.text).join('');
+      }
+      return sentenceChunks
+        .map(c => c.text.trim())
+        .join(' ')
+        .replace(/\s+([,.?!])/g, '$1');
+    }
+
+    function renderSentenceBoard() {
+      const board = document.getElementById('sentence-board');
+      const preview = document.getElementById('preview-text');
+      const sub = document.getElementById('preview-sub');
+      board.replaceChildren();
+
+      if (sentenceChunks.length === 0) {
+        const empty = document.createElement('span');
+        empty.className = 'text-xs sm:text-sm text-slate-400 mx-auto';
+        empty.textContent = '下の S・V・O・C カードをクリックするか、「〇〇 自由入力スロット」に日本語を入れて文を作りましょう';
+        board.appendChild(empty);
+
+        preview.textContent = '下のブロックをクリックして文を作ってみましょう';
+        preview.className = 'text-lg sm:text-xl font-bold text-slate-400';
+        sub.textContent = '🇯🇵 ここに日本語の意味が表示されます';
+        return;
+      }
+
+      const roleColors = {
+        S: 'bg-blue-600 text-white',
+        V: 'bg-indigo-600 text-white',
+        O: 'bg-emerald-600 text-white',
+        C: 'bg-amber-500 text-white',
+        AI: 'bg-emerald-600 text-white'
+      };
+
+      sentenceChunks.forEach((c, idx) => {
+        const chip = document.createElement('div');
+        chip.className = c.isAI
+          ? 'cursor-pointer px-3 py-2 rounded-xl border bg-emerald-50 border-emerald-300 text-emerald-950 shadow-2xs flex items-center gap-2 hover:border-rose-300 transition'
+          : 'cursor-pointer px-3 py-2 rounded-xl border bg-white border-blue-200 text-slate-900 shadow-2xs flex items-center gap-2 hover:border-rose-300 transition';
+        chip.addEventListener('click', () => removeChunkAt(idx));
+
+        const body = document.createElement('div');
+        const top = document.createElement('div');
+        top.className = 'flex items-center gap-1.5';
+
+        const badgeKey = c.isAI ? 'AI' : (c.role || '');
+        if (badgeKey) {
+          const badge = document.createElement('span');
+          badge.className = `px-1.5 py-0.2 rounded text-[9px] font-extrabold ${roleColors[badgeKey] || 'bg-slate-600 text-white'}`;
+          badge.textContent = badgeKey;
+          top.appendChild(badge);
+        }
+
+        const txt = document.createElement('span');
+        txt.className = 'text-sm font-bold';
+        txt.textContent = c.text;
+        top.appendChild(txt);
+        body.appendChild(top);
+
+        if (c.pinyin) {
+          const py = document.createElement('div');
+          py.className = 'text-[10px] text-rose-600';
+          py.textContent = c.pinyin;
+          body.appendChild(py);
+        }
+
+        const subEl = document.createElement('div');
+        subEl.className = 'text-[10px] text-slate-500';
+        subEl.textContent = c.sub;
+        body.appendChild(subEl);
+
+        const mover = document.createElement('div');
+        mover.className = 'flex flex-col gap-0.5 text-[10px] text-slate-400';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'hover:text-slate-800 px-0.5';
+        prevBtn.title = '前へ';
+        prevBtn.textContent = '◀';
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          moveChunk(idx, -1);
+        });
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'hover:text-slate-800 px-0.5';
+        nextBtn.title = '次へ';
+        nextBtn.textContent = '▶';
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          moveChunk(idx, 1);
+        });
+
+        mover.appendChild(prevBtn);
+        mover.appendChild(nextBtn);
+
+        chip.appendChild(body);
+        chip.appendChild(mover);
+        board.appendChild(chip);
+      });
+
+      preview.textContent = buildFullText();
+      preview.className = 'text-lg sm:text-xl font-bold text-slate-900';
+      if (currentLang === 'zh') {
+        const py = sentenceChunks.map(c => c.pinyin || '').filter(Boolean).join(' ');
+        const jp = sentenceChunks.map(c => c.sub).join(' / ');
+        sub.textContent = `${py ? py + ' ｜ ' : ''}🇯🇵 ${jp}`;
+      } else {
+        sub.textContent = `🇯🇵 ${sentenceChunks.map(c => c.sub).join(' / ')}`;
+      }
+    }
+
+    function copySentence() {
+      const txt = buildFullText();
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt);
+      showToast('文をコピーしました');
+    }
+
+    // ==========================================
+    // 6.5 Conversation Mode Logic
+    // ==========================================
+    function setConvOrder(order) {
+      if (convActive) {
+        showToast('進行中はリセットしてから変更してください');
+        return;
+      }
+      convOrder = order;
+      const bFirst = document.getElementById('order-first');
+      const bSecond = document.getElementById('order-second');
+      const activeCls = 'py-2 px-2.5 rounded-lg font-bold border transition bg-blue-600 text-white border-blue-600';
+      const inactiveCls = 'py-2 px-2.5 rounded-lg font-bold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+      bFirst.className = order === 'first' ? activeCls : inactiveCls;
+      bSecond.className = order === 'second' ? activeCls : inactiveCls;
+      updateConvProgressUI();
+    }
+
+    function stopConvTimer() {
+      if (convTimerId) {
+        clearInterval(convTimerId);
+        convTimerId = null;
+      }
+    }
+
+    function startConvTimer() {
+      stopConvTimer();
+      convRemainingSec = convTimeLimit;
+      document.getElementById('conv-timeout-notice').classList.add('hidden');
+      updateConvTimerUI();
+
+      convTimerId = setInterval(() => {
+        convRemainingSec -= 1;
+        updateConvTimerUI();
+        if (convRemainingSec <= 0) {
+          stopConvTimer();
+          document.getElementById('conv-timeout-notice').classList.remove('hidden');
+          showToast('制限時間に達しました');
+        }
+      }, 1000);
+    }
+
+    function updateConvTimerUI() {
+      const el = document.getElementById('conv-timer-display');
+      if (!convActive || !convAwaitingReply) {
+        el.textContent = `制限 ${convTimeLimit} 秒`;
+        el.className = 'px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-mono text-xs';
+        return;
+      }
+      el.textContent = `残り ${Math.max(0, convRemainingSec)} 秒`;
+      if (convRemainingSec <= 5) {
+        el.className = 'px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-mono text-xs animate-pulse';
+      } else if (convRemainingSec <= 10) {
+        el.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono text-xs';
+      } else {
+        el.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs';
+      }
+    }
+
+    function updateConvProgressUI() {
+      const pct = convMaxTurns > 0 ? Math.min(100, Math.round((convCurrentTurn / convMaxTurns) * 100)) : 0;
+      document.getElementById('conv-turn-label').textContent = `ターン進行：${convCurrentTurn} / ${convMaxTurns}（${convOrder === 'first' ? '先攻' : '後攻'}）`;
+      document.getElementById('conv-progress-bar').style.width = `${pct}%`;
+    }
+
+    function resetConversation() {
+      stopConvTimer();
+      convActive = false;
+      convCurrentTurn = 0;
+      convAwaitingReply = false;
+      convLogs = [];
+      sentenceChunks = [];
+      renderSentenceBoard();
+      document.getElementById('conv-direct-input').value = '';
+      document.getElementById('conv-timeout-notice').classList.add('hidden');
+      document.getElementById('conv-summary-box').classList.add('hidden');
+      document.getElementById('conv-status-badge').textContent = '待機中';
+      document.getElementById('conv-status-badge').className = 'px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold';
+      renderConvLogs();
+      updateConvProgressUI();
+      updateConvTimerUI();
+    }
+
+    async function startConversation() {
+      const turnsVal = parseInt(document.getElementById('conv-max-turns').value, 10);
+      const secVal = parseInt(document.getElementById('conv-time-limit').value, 10);
+      convMaxTurns = Number.isFinite(turnsVal) && turnsVal >= 1 ? Math.min(10, turnsVal) : 4;
+      convTimeLimit = Number.isFinite(secVal) && secVal >= 5 ? Math.min(300, secVal) : 30;
+      document.getElementById('conv-max-turns').value = convMaxTurns;
+      document.getElementById('conv-time-limit').value = convTimeLimit;
+
+      if (!getApiKey()) {
+        openApiModal();
+        showToast('会話モードにはGemini APIキーが必要です');
+        return;
+      }
+
+      stopConvTimer();
+      convActive = true;
+      convCurrentTurn = 1;
+      convLogs = [];
+      sentenceChunks = [];
+      renderSentenceBoard();
+      document.getElementById('conv-direct-input').value = '';
+      document.getElementById('conv-summary-box').classList.add('hidden');
+      document.getElementById('conv-status-badge').textContent = '進行中';
+      document.getElementById('conv-status-badge').className = 'px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold';
+      updateConvProgressUI();
+      renderConvLogs();
+
+      if (convOrder === 'first') {
+        convAwaitingReply = true;
+        startConvTimer();
+        showToast('あなたのターンです！チャンクか直接入力で返答してください');
+      } else {
+        convAwaitingReply = false;
+        updateConvTimerUI();
+        const ok = await requestAiLine(null, true);
+        if (convActive) {
+          convAwaitingReply = true;
+          if (ok) startConvTimer();
+        }
+      }
+    }
+
+    function appendTypingIndicator(labelText) {
+      const logBox = document.getElementById('conv-log');
+      const typing = document.createElement('div');
+      typing.id = 'conv-typing';
+      typing.className = 'text-xs text-slate-500 italic px-2';
+      typing.textContent = labelText;
+      logBox.appendChild(typing);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      document.getElementById('conv-typing')?.remove();
+    }
+
+    async function requestAiLine(historyText, isOpening = false) {
+      const sendBtn = document.getElementById('conv-send-btn');
+      sendBtn.disabled = true;
+      appendTypingIndicator(`🤖 AIが${isOpening ? '最初のセリフ' : '返答'}を作成中...`);
+
+      try {
+        const langLabel = LANG_META[currentLang].label;
+        const prompt = isOpening
+          ? `語学学習アプリの会話パートナーとして、日常会話（カフェ・旅行・週末の予定など）を始める最初の短い一言を ${langLabel} で作成してください。学習者がチャンクや短文で返しやすいシンプルな表現にしてください。
+JSONのみを返してください:
+{
+  "sentence": "最初のセリフ",
+  "pinyin": "中国語ならピンイン、英語・スペイン語は空文字",
+  "japanese": "日本語訳"
+}`
+          : `語学学習アプリの会話パートナーとして、これまでの会話履歴を踏まえて自然かつ学習者が返しやすい短い返答を ${langLabel} で1文作成してください。
+会話履歴:
+${historyText}
+
+JSONのみを返してください:
+{
+  "sentence": "AIの返答",
+  "pinyin": "中国語ならピンイン、英語・スペイン語は空文字",
+  "japanese": "日本語訳"
+}`;
+
+        const r = await callGemini(prompt);
+        removeTypingIndicator();
+        const aiText = String(r.sentence || '').trim();
+        if (!aiText) {
+          throw new Error('AIから有効な返答文が返りませんでした。');
+        }
+
+        convLogs.push({
+          speaker: 'ai',
+          text: aiText,
+          pinyin: currentLang === 'zh' ? String(r.pinyin || '').trim() : '',
+          jp: String(r.japanese || '').trim(),
+          timedOut: false,
+          isError: false
+        });
+        renderConvLogs();
+        speakText(aiText, currentLang);
+        return true;
+      } catch (e) {
+        removeTypingIndicator();
+        convLogs.push({
+          speaker: 'ai',
+          text: `⚠️ AIの返答を取得できませんでした：${e.message}`,
+          pinyin: '',
+          jp: '右上の「API設定」からGemini APIキーや通信状態をご確認ください。',
+          timedOut: false,
+          isError: true
+        });
+        renderConvLogs();
+        showToast(e.message);
+        return false;
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    async function submitConversationTurn() {
+      if (!convActive) {
+        showToast('先に「会話を開始」を押してください');
+        return;
+      }
+      if (!convAwaitingReply) {
+        showToast('現在AIが返答を生成中です');
+        return;
+      }
+
+      const directVal = document.getElementById('conv-direct-input').value.trim();
+      const boardVal = buildFullText().trim();
+      const userText = directVal || boardVal;
+
+      if (!userText) {
+        showToast('チャンクを選ぶか、入力欄に文を入力してください');
+        return;
+      }
+
+      const timedOut = convRemainingSec <= 0;
+      const isFinalTurn = convCurrentTurn >= convMaxTurns;
+      stopConvTimer();
+      convAwaitingReply = false;
+      updateConvTimerUI();
+
+      const jpHint = sentenceChunks.length > 0 ? sentenceChunks.map(c => c.sub).join(' / ') : '';
+      const pyHint = currentLang === 'zh' ? sentenceChunks.map(c => c.pinyin || '').filter(Boolean).join(' ') : '';
+
+      convLogs.push({
+        speaker: 'user',
+        text: userText,
+        pinyin: pyHint,
+        jp: jpHint,
+        timedOut,
+        isError: false
+      });
+
+      sentenceChunks = [];
+      renderSentenceBoard();
+      document.getElementById('conv-direct-input').value = '';
+      document.getElementById('conv-timeout-notice').classList.add('hidden');
+      renderConvLogs();
+      speakText(userText, currentLang);
+
+      const historyText = convLogs
+        .filter(m => !m.isError)
+        .map(m => `${m.speaker === 'ai' ? 'AI' : 'User'}: ${m.text}`)
+        .join('\n');
+
+      const aiOk = await requestAiLine(historyText, false);
+
+      if (isFinalTurn) {
+        finishConversation();
+        return;
+      }
+
+      convCurrentTurn += 1;
+      updateConvProgressUI();
+      convAwaitingReply = true;
+      if (aiOk) startConvTimer();
+    }
+
+    function finishConversation() {
+      stopConvTimer();
+      convActive = false;
+      convAwaitingReply = false;
+      updateConvTimerUI();
+      document.getElementById('conv-status-badge').textContent = '完了';
+      document.getElementById('conv-status-badge').className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold';
+
+      const sumBox = document.getElementById('conv-summary-box');
+      sumBox.replaceChildren();
+      sumBox.classList.remove('hidden');
+
+      const userCount = convLogs.filter(m => m.speaker === 'user').length;
+      const timeoutCount = convLogs.filter(m => m.speaker === 'user' && m.timedOut).length;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs';
+
+      const info = document.createElement('div');
+      const title = document.createElement('div');
+      title.className = 'font-bold text-emerald-950';
+      title.textContent = `🎉 ${convMaxTurns}ターンの会話が完了しました！`;
+
+      const detail = document.createElement('div');
+      detail.className = 'text-emerald-800 mt-0.5';
+      detail.textContent = `あなたの発話：${userCount}回 ／ 制限時間超過：${timeoutCount}回`;
+
+      info.appendChild(title);
+      info.appendChild(detail);
+
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition';
+      retryBtn.textContent = 'もう一度やり直す';
+      retryBtn.addEventListener('click', startConversation);
+
+      wrap.appendChild(info);
+      wrap.appendChild(retryBtn);
+      sumBox.appendChild(wrap);
+
+      showToast('指定ターン数の会話が完了しました');
+    }
+
+    function renderConvLogs() {
+      const logBox = document.getElementById('conv-log');
+      logBox.replaceChildren();
+
+      if (convLogs.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'text-slate-400 text-center py-10';
+        empty.textContent = convActive
+          ? '会話を開始しました。最初のメッセージを送ってください。'
+          : '「会話を開始」を押すと対話が始まります。';
+        logBox.appendChild(empty);
+        return;
+      }
+
+      convLogs.forEach(m => {
+        const isAi = m.speaker === 'ai';
+        const row = document.createElement('div');
+        row.className = `flex ${isAi ? 'justify-start' : 'justify-end'}`;
+
+        const bubble = document.createElement('div');
+        const bubbleCls = m.isError
+          ? 'bg-rose-50 border-rose-300 text-rose-900'
+          : isAi
+            ? 'bg-white border-slate-200 text-slate-900'
+            : 'bg-blue-600 border-blue-600 text-white';
+        bubble.className = `max-w-[85%] px-3.5 py-2.5 rounded-2xl border ${bubbleCls} shadow-2xs space-y-1`;
+
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-3';
+
+        const sender = document.createElement('span');
+        sender.className = 'text-[10px] font-bold opacity-80';
+        sender.textContent = `${isAi ? '🤖 AIパートナー' : '🙋 あなた'}${m.timedOut ? '（⏰ 時間超過）' : ''}`;
+        top.appendChild(sender);
+
+        if (!m.isError) {
+          const spkBtn = document.createElement('button');
+          spkBtn.type = 'button';
+          spkBtn.className = 'px-1.5 py-0.5 rounded bg-black/10 hover:bg-black/20 text-[10px] font-bold';
+          spkBtn.textContent = '🔊';
+          spkBtn.addEventListener('click', () => speakText(m.text, currentLang));
+          top.appendChild(spkBtn);
+        }
+
+        bubble.appendChild(top);
+
+        const mainTxt = document.createElement('div');
+        mainTxt.className = 'text-sm font-bold';
+        mainTxt.textContent = m.text;
+        bubble.appendChild(mainTxt);
+
+        if (m.pinyin) {
+          const pyEl = document.createElement('div');
+          pyEl.className = `text-[11px] font-medium ${isAi ? 'text-rose-600' : 'text-amber-200'}`;
+          pyEl.textContent = m.pinyin;
+          bubble.appendChild(pyEl);
+        }
+
+        if (m.jp) {
+          const jpEl = document.createElement('div');
+          jpEl.className = `text-[11px] ${m.isError ? 'text-rose-700' : (isAi ? 'text-slate-500' : 'text-blue-100')}`;
+          jpEl.textContent = m.jp;
+          bubble.appendChild(jpEl);
+        }
+
+        row.appendChild(bubble);
+        logBox.appendChild(row);
+      });
+
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    // ==========================================
+    // 7. Gemini AI (gemini-3.5-flash-lite)
+    // ==========================================
+    async function callGemini(promptText) {
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        openApiModal();
+        throw new Error('右上の「API設定」からGemini APIキーを登録してください。');
+      }
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: {
+            temperature: 0.3,
+            responseMimeType: "application/json"
+          }
+        })
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(`APIエラー: ${err?.error?.message || res.status}`);
+      }
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      return JSON.parse(raw);
+    }
+
+    function renderQuickTranslateButtons() {
+      const wrap = document.getElementById('quick-translate-list');
+      const label = document.createElement('span');
+      label.className = 'text-emerald-800 font-semibold mr-1';
+      label.textContent = '⚡ ワンクリック候補:';
+      wrap.replaceChildren(label);
+
+      QUICK_JP_CANDIDATES.forEach(jp => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-2.5 py-1 rounded-full bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-medium transition';
+        btn.textContent = `+ ${jp}`;
+        btn.addEventListener('click', () => quickTranslate(jp));
+        wrap.appendChild(btn);
+      });
+    }
+
+    async function quickTranslate(jp) {
+      if (appMode === 'conversation') {
+        showToast('会話モードではAI翻訳を利用できません');
+        return;
+      }
+      document.getElementById('jp-slot-input').value = jp;
+      await translateAndAppend();
+    }
+
+    async function translateAndAppend() {
+      if (appMode === 'conversation') {
+        showToast('会話モードではAI翻訳を利用できません');
+        return;
+      }
+      const input = document.getElementById('jp-slot-input');
+      const errBox = document.getElementById('translate-error');
+      const btn = document.getElementById('translate-btn');
+      const jpText = input.value.trim();
+      errBox.classList.add('hidden');
+      if (!jpText) return;
+
+      const context = buildFullText();
+      const targetLang = LANG_META[currentLang].label;
+      btn.disabled = true;
+      btn.textContent = '⏳ 翻訳中...';
+
+      try {
+        const prompt = `語学学習アプリの文脈翻訳エンジンとして、現在の${targetLang}の途中経過 "${context || '(空)'}" の後ろに自然につながるチャンクとして、日本語 "${jpText}" を翻訳してください。
+JSONのみを返してください:
+{
+  "text": "翻訳フレーズ",
+  "pinyin": "中国語の場合はピンイン、英語・スペイン語は空文字",
+  "sub": "短い日本語の意味"
+}`;
+        const r = await callGemini(prompt);
+        if (!r.text) throw new Error('翻訳結果が空でした。');
+        speakText(r.text, currentLang);
+        addChunk({
+          text: r.text,
+          pinyin: currentLang === 'zh' ? (r.pinyin || '') : '',
+          sub: r.sub || jpText,
+          isAI: true
+        });
+        input.value = '';
+      } catch (e) {
+        errBox.textContent = e.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ 翻訳して追加';
+      }
+    }
+
+    function renderBoxError(box, message) {
+      box.replaceChildren();
+      const err = document.createElement('div');
+      err.className = 'p-3 rounded-xl bg-rose-50 text-xs text-rose-700 font-semibold';
+      err.textContent = message;
+      box.appendChild(err);
+    }
+
+    async function checkWithAI() {
+      const sentence = buildFullText();
+      if (!sentence) return;
+      const box = document.getElementById('ai-feedback-box');
+      const btn = document.getElementById('ai-check-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ 添削中...';
+      box.classList.remove('hidden');
+      box.replaceChildren();
+
+      const loading = document.createElement('div');
+      loading.className = 'p-3 rounded-xl bg-indigo-50 text-xs text-indigo-700';
+      loading.textContent = 'AIが自然さをチェックしています...';
+      box.appendChild(loading);
+
+      try {
+        const langLabel = LANG_META[currentLang].label;
+        const prompt = `次の${langLabel}の文の自然さ・ネイティブ表現・日本語訳・簡潔な解説をJSONで返してください。
+文: "${sentence}"
+{
+  "natural_sentence": "自然な表現",
+  "pinyin": "中国語ならピンイン、英語・スペイン語は空文字",
+  "japanese_meaning": "日本語訳",
+  "advice": "ワンポイント解説"
+}`;
+        const r = await callGemini(prompt);
+        const natText = String(r.natural_sentence || sentence).trim();
+        const natPinyin = currentLang === 'zh' ? String(r.pinyin || '').trim() : '';
+        const natMeaning = String(r.japanese_meaning || '').trim();
+        const natAdvice = String(r.advice || '').trim();
+
+        box.replaceChildren();
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2 text-xs';
+
+        const top = document.createElement('div');
+        top.className = 'flex flex-wrap items-center justify-between gap-2';
+
+        const title = document.createElement('span');
+        title.className = 'font-bold text-indigo-900';
+        title.textContent = '✨ AI自然さ添削';
+
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'flex flex-wrap items-center gap-1.5';
+
+        const applyBtn = document.createElement('button');
+        applyBtn.type = 'button';
+        applyBtn.className = 'px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-semibold transition';
+        applyBtn.textContent = 'この文に反映';
+        applyBtn.addEventListener('click', () => applyNatural(natText, natPinyin, natMeaning));
+
+        const svocBtn = document.createElement('button');
+        svocBtn.type = 'button';
+        svocBtn.className = 'px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition';
+        svocBtn.textContent = '🧩 添削文をSVOC分解して登録';
+        svocBtn.addEventListener('click', () => decomposeAndRegisterSVOC(natText));
+
+        btnGroup.appendChild(applyBtn);
+        btnGroup.appendChild(svocBtn);
+        top.appendChild(title);
+        top.appendChild(btnGroup);
+        card.appendChild(top);
+
+        const sentEl = document.createElement('div');
+        sentEl.className = 'text-sm font-bold text-slate-900';
+        sentEl.textContent = natText;
+        card.appendChild(sentEl);
+
+        if (natPinyin) {
+          const pyEl = document.createElement('div');
+          pyEl.className = 'text-rose-600 font-medium';
+          pyEl.textContent = natPinyin;
+          card.appendChild(pyEl);
+        }
+
+        const meanEl = document.createElement('div');
+        meanEl.className = 'text-slate-700';
+        meanEl.textContent = `訳：${natMeaning}`;
+        card.appendChild(meanEl);
+
+        if (natAdvice) {
+          const advEl = document.createElement('div');
+          advEl.className = 'text-slate-600 pt-1 border-t border-indigo-100';
+          advEl.textContent = natAdvice;
+          card.appendChild(advEl);
+        }
+
+        box.appendChild(card);
+      } catch (e) {
+        renderBoxError(box, e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ AI自然さ添削';
+      }
+    }
+
+    function applyNatural(text, pinyin, sub) {
+      sentenceChunks = [{ text, pinyin, sub, isAI: true }];
+      renderSentenceBoard();
+      speakText(text, currentLang);
+    }
+
+    async function generateRepliesWithAI() {
+      const sentence = buildFullText();
+      if (!sentence) {
+        showToast('返事を作成する元の文を先に組み立ててください');
+        return;
+      }
+
+      const box = document.getElementById('ai-reply-box');
+      const btn = document.getElementById('ai-reply-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ 返事作成中...';
+      box.classList.remove('hidden');
+      box.replaceChildren();
+
+      const loading = document.createElement('div');
+      loading.className = 'p-3 rounded-xl bg-violet-50 text-xs text-violet-800';
+      loading.textContent = 'AIが「承諾・拒否・再提案」の3種類の返事を作成しています...';
+      box.appendChild(loading);
+
+      try {
+        const langLabel = LANG_META[currentLang].label;
+        const prompt = `語学学習アプリの会話返事アシスタントとして、次の${langLabel}の文を受け取った場合の自然な返事を **「承諾」「拒否」「再提案」の3種類** 作成してください。
+相手の文: "${sentence}"
+
+JSONのみを出力する:
+{
+  "accept": { "sentence": "承諾の返事文", "pinyin": "中国語ならピンイン、英語・スペイン語は空文字", "japanese": "自然な日本語訳" },
+  "refuse": { "sentence": "拒否の返事文", "pinyin": "中国語ならピンイン、英語・スペイン語は空文字", "japanese": "自然な日本語訳" },
+  "counter": { "sentence": "再提案の返事文", "pinyin": "中国語ならピンイン、英語・スペイン語は空文字", "japanese": "自然な日本語訳" }
+}`;
+
+        const r = await callGemini(prompt);
+        const specs = [
+          { key: 'accept', label: '✅ 承諾', badgeCls: 'bg-emerald-600 text-white', cardCls: 'bg-emerald-50/70 border-emerald-200' },
+          { key: 'refuse', label: '❌ 拒否', badgeCls: 'bg-rose-600 text-white', cardCls: 'bg-rose-50/70 border-rose-200' },
+          { key: 'counter', label: '🔄 再提案', badgeCls: 'bg-violet-600 text-white', cardCls: 'bg-violet-50/70 border-violet-200' }
+        ];
+
+        box.replaceChildren();
+        const outer = document.createElement('div');
+        outer.className = 'p-3.5 rounded-xl bg-violet-50/50 border border-violet-200 space-y-2.5 text-xs';
+
+        const heading = document.createElement('div');
+        heading.className = 'font-bold text-violet-950';
+        heading.textContent = `💬 「${sentence}」への返事案（3パターン）`;
+        outer.appendChild(heading);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 md:grid-cols-3 gap-2.5';
+
+        specs.forEach(c => {
+          const item = r?.[c.key] || {};
+          const repText = String(item.sentence || '').trim();
+          const repPinyin = currentLang === 'zh' ? String(item.pinyin || '').trim() : '';
+          const repJp = String(item.japanese || '').trim();
+          if (!repText) return;
+
+          const card = document.createElement('div');
+          card.className = `p-3 rounded-xl border ${c.cardCls} space-y-2 flex flex-col justify-between`;
+
+          const topPart = document.createElement('div');
+          topPart.className = 'space-y-1';
+
+          const bar = document.createElement('div');
+          bar.className = 'flex items-center justify-between gap-1';
+
+          const badge = document.createElement('span');
+          badge.className = `px-2 py-0.5 rounded-md text-[10px] font-extrabold ${c.badgeCls}`;
+          badge.textContent = c.label;
+
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'px-2 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold';
+          playBtn.textContent = '🔊 再生';
+          playBtn.addEventListener('click', () => speakText(repText, currentLang));
+
+          bar.appendChild(badge);
+          bar.appendChild(playBtn);
+          topPart.appendChild(bar);
+
+          const sentEl = document.createElement('div');
+          sentEl.className = 'text-sm font-bold text-slate-900 pt-0.5';
+          sentEl.textContent = repText;
+          topPart.appendChild(sentEl);
+
+          if (repPinyin) {
+            const pyEl = document.createElement('div');
+            pyEl.className = 'text-[11px] text-rose-600 font-medium';
+            pyEl.textContent = repPinyin;
+            topPart.appendChild(pyEl);
+          }
+
+          const jpEl = document.createElement('div');
+          jpEl.className = 'text-xs text-slate-600';
+          jpEl.textContent = `訳：${repJp}`;
+          topPart.appendChild(jpEl);
+
+          const applyBtn = document.createElement('button');
+          applyBtn.type = 'button';
+          applyBtn.className = 'w-full py-1.5 rounded-lg bg-white hover:bg-slate-900 hover:text-white text-slate-800 border border-slate-300 text-[11px] font-bold transition';
+          applyBtn.textContent = 'この返事を文面に反映';
+          applyBtn.addEventListener('click', () => applyNatural(repText, repPinyin, repJp));
+
+          card.appendChild(topPart);
+          card.appendChild(applyBtn);
+          grid.appendChild(card);
+        });
+
+        outer.appendChild(grid);
+        box.appendChild(outer);
+      } catch (e) {
+        renderBoxError(box, e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💬 返事を作成';
+      }
+    }
+
+    async function decomposeAndRegisterSVOC(overrideSentence = null) {
+      const targetSentence = (overrideSentence || buildFullText()).trim();
+      if (!targetSentence) {
+        showToast('分解する文を先に組み立ててください');
+        return;
+      }
+
+      const btn = document.getElementById('svoc-decompose-btn');
+      const box = document.getElementById('svoc-decompose-box');
+      btn.disabled = true;
+      btn.textContent = '⏳ SVOC分解中...';
+      box.classList.remove('hidden');
+      box.replaceChildren();
+
+      const loading = document.createElement('div');
+      loading.className = 'p-3 rounded-xl bg-blue-50 text-xs text-blue-800';
+      loading.textContent = 'AIが文を S・V・O・C チャンクに分解して登録しています...';
+      box.appendChild(loading);
+
+      try {
+        const langLabel = LANG_META[currentLang].label;
+        const prompt = `語学学習アプリの文法チャンク分解エンジンとして、次の${langLabel}の文を **S（主語・導入）・V（動詞・述語）・O（目的語・対象）・C（補語・時・場所・修飾）** に分解してください。
+対象の文: "${targetSentence}"
+
+JSONのみを出力する:
+{
+  "S": { "text": "主語チャンク", "pinyin": "中国語ならピンイン、英語・スペイン語は空文字", "sub": "短い日本語訳" },
+  "V": { "text": "動詞チャンク", "pinyin": "中国語ならピンイン、英語・スペイン語は空文字", "sub": "短い日本語訳" },
+  "O": { "text": "目的語チャンク（なければnull）", "pinyin": "", "sub": "短い日本語訳" },
+  "C": { "text": "補語・時・場所・修飾チャンク（なければnull）", "pinyin": "", "sub": "短い日本語訳" }
+}`;
+
+        const parsed = await callGemini(prompt);
+        const roles = ['S', 'V', 'O', 'C'];
+        const roleBadges = {
+          S: 'bg-blue-600 text-white',
+          V: 'bg-indigo-600 text-white',
+          O: 'bg-emerald-600 text-white',
+          C: 'bg-amber-500 text-white'
+        };
+
+        let addedCount = 0;
+        const newBoardChunks = [];
+
+        box.replaceChildren();
+        const outer = document.createElement('div');
+        outer.className = 'p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 space-y-2.5 text-xs';
+
+        const tabName = DEFAULT_TABS[currentTab]?.label || currentTab;
+        const header = document.createElement('div');
+        header.className = 'font-bold text-blue-950';
+        header.textContent = `🧩 「${tabName}」の各列へSVOC分解・登録しました（新規 ${addedCount}件）`;
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2';
+
+        roles.forEach(role => {
+          const item = parsed?.[role];
+          if (item && item.text && String(item.text).trim()) {
+            const added = addCustomChunkDirect(currentLang, currentTab, role, item);
+            if (added) addedCount++;
+            newBoardChunks.push({
+              text: String(item.text).trim(),
+              pinyin: currentLang === 'zh' ? String(item.pinyin || '').trim() : '',
+              sub: String(item.sub || '').trim(),
+              role
+            });
+
+            const pCard = document.createElement('div');
+            pCard.className = 'p-2.5 rounded-xl bg-white border border-blue-200 flex items-start gap-2';
+
+            const rBadge = document.createElement('span');
+            rBadge.className = `px-1.5 py-0.5 rounded text-[10px] font-extrabold ${roleBadges[role]} shrink-0`;
+            rBadge.textContent = role;
+
+            const info = document.createElement('div');
+            info.className = 'min-w-0';
+
+            const tEl = document.createElement('div');
+            tEl.className = 'font-bold text-slate-900 text-xs';
+            tEl.textContent = String(item.text).trim();
+            info.appendChild(tEl);
+
+            if (currentLang === 'zh' && item.pinyin) {
+              const pyEl = document.createElement('div');
+              pyEl.className = 'text-[10px] text-rose-600';
+              pyEl.textContent = String(item.pinyin).trim();
+              info.appendChild(pyEl);
+            }
+
+            const sEl = document.createElement('div');
+            sEl.className = 'text-[10px] text-slate-500';
+            sEl.textContent = String(item.sub || '').trim();
+            info.appendChild(sEl);
+
+            const stEl = document.createElement('span');
+            stEl.className = `ml-auto text-[10px] font-bold ${added ? 'text-emerald-600' : 'text-slate-400'} shrink-0`;
+            stEl.textContent = added ? '＋新規登録' : '登録済';
+
+            pCard.appendChild(rBadge);
+            pCard.appendChild(info);
+            pCard.appendChild(stEl);
+            grid.appendChild(pCard);
+          }
+        });
+
+        header.textContent = `🧩 「${tabName}」の各列へSVOC分解・登録しました（新規 ${addedCount}件）`;
+        outer.appendChild(header);
+        outer.appendChild(grid);
+        box.appendChild(outer);
+
+        if (addedCount > 0) {
+          saveCustomChunksStorage();
+          renderFourColGrid();
+        }
+
+        if (newBoardChunks.length > 0) {
+          sentenceChunks = newBoardChunks;
+          renderSentenceBoard();
+        }
+
+        showToast(addedCount > 0 ? `${addedCount}個のチャンクをS/V/O/Cに追加しました` : 'S/V/O/Cに分解しました（すでに登録済みの語句です）');
+      } catch (e) {
+        renderBoxError(box, e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🧩 SVOC分解して登録';
+      }
+    }
+
+    // ==========================================
+    // 8. Speech & Phrasebook (DOM + addEventListener)
+    // ==========================================
+    function speakSentence(rate = 1.0) {
+      speakText(buildFullText(), currentLang, rate);
+    }
+
+    function saveToPhrasebook() {
+      const txt = buildFullText();
+      if (!txt) return;
+      phrasebook.unshift({
+        id: Date.now(),
+        lang: currentLang,
+        text: txt,
+        pinyin: currentLang === 'zh' ? sentenceChunks.map(c => c.pinyin || '').filter(Boolean).join(' ') : '',
+        sub: sentenceChunks.map(c => c.sub).join(' / ')
+      });
+      localStorage.setItem('cb_studio_phrases', JSON.stringify(phrasebook));
+      updatePhraseBadge();
+      showToast('保存帳に追加しました');
+    }
+
+    function updatePhraseBadge() {
+      document.getElementById('saved-badge').textContent = phrasebook.length;
+    }
+
+    function openPhrasebookModal() {
+      const list = document.getElementById('phrasebook-modal-list');
+      list.replaceChildren();
+
+      if (phrasebook.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'text-slate-400 py-6 text-center';
+        empty.textContent = '保存されたフレーズはありません。';
+        list.appendChild(empty);
+      } else {
+        phrasebook.forEach((p, i) => {
+          const itemRow = document.createElement('div');
+          itemRow.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2';
+
+          const left = document.createElement('div');
+          const top = document.createElement('div');
+          top.className = 'flex items-center gap-1.5';
+
+          const langBadge = document.createElement('span');
+          langBadge.className = 'px-1.5 py-0.2 rounded bg-slate-200 text-slate-700 text-[10px] font-bold';
+          langBadge.textContent = String(p.lang || 'en').toUpperCase();
+
+          const txtEl = document.createElement('span');
+          txtEl.className = 'font-bold text-sm text-slate-900';
+          txtEl.textContent = p.text;
+
+          top.appendChild(langBadge);
+          top.appendChild(txtEl);
+          left.appendChild(top);
+
+          if (p.pinyin) {
+            const pyEl = document.createElement('div');
+            pyEl.className = 'text-[11px] text-rose-600';
+            pyEl.textContent = p.pinyin;
+            left.appendChild(pyEl);
+          }
+
+          const subEl = document.createElement('div');
+          subEl.className = 'text-slate-500';
+          subEl.textContent = p.sub;
+          left.appendChild(subEl);
+
+          const right = document.createElement('div');
+          right.className = 'flex items-center gap-1.5 shrink-0';
+
+          const spkBtn = document.createElement('button');
+          spkBtn.type = 'button';
+          spkBtn.className = 'px-2 py-1 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg font-bold';
+          spkBtn.textContent = '🔊';
+          spkBtn.addEventListener('click', () => speakText(p.text, p.lang || 'en'));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-2 py-1 text-rose-600 hover:bg-rose-50 rounded-lg font-bold';
+          delBtn.textContent = '削除';
+          delBtn.addEventListener('click', () => deleteSavedPhrase(i));
+
+          right.appendChild(spkBtn);
+          right.appendChild(delBtn);
+
+          itemRow.appendChild(left);
+          itemRow.appendChild(right);
+          list.appendChild(itemRow);
+        });
+      }
+
+      const m = document.getElementById('phrasebook-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closePhrasebookModal() {
+      const m = document.getElementById('phrasebook-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function deleteSavedPhrase(i) {
+      phrasebook.splice(i, 1);
+      localStorage.setItem('cb_studio_phrases', JSON.stringify(phrasebook));
+      updatePhraseBadge();
+      openPhrasebookModal();
+    }
+
+    // ==========================================
+    // 9. Event Listeners Registration
+    // ==========================================
+    (function bindEvents() {
+      document.getElementById('mode-builder').addEventListener('click', () => setAppMode('builder'));
+      document.getElementById('mode-conversation').addEventListener('click', () => setAppMode('conversation'));
+
+      document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
+      document.getElementById('lang-zh').addEventListener('click', () => setLanguage('zh'));
+      document.getElementById('lang-es').addEventListener('click', () => setLanguage('es'));
+
+      document.getElementById('open-phrasebook-btn').addEventListener('click', openPhrasebookModal);
+      document.getElementById('close-phrasebook-btn').addEventListener('click', closePhrasebookModal);
+
+      document.getElementById('open-api-btn').addEventListener('click', openApiModal);
+      document.getElementById('close-api-btn').addEventListener('click', closeApiModal);
+      document.getElementById('cancel-api-btn').addEventListener('click', closeApiModal);
+      document.getElementById('save-api-btn').addEventListener('click', handleSaveApiKey);
+      document.getElementById('remove-api-btn').addEventListener('click', handleRemoveApiKey);
+
+      document.getElementById('order-first').addEventListener('click', () => setConvOrder('first'));
+      document.getElementById('order-second').addEventListener('click', () => setConvOrder('second'));
+      document.getElementById('conv-start-btn').addEventListener('click', startConversation);
+      document.getElementById('conv-reset-btn').addEventListener('click', resetConversation);
+      document.getElementById('conv-send-btn').addEventListener('click', submitConversationTurn);
+
+      document.getElementById('conv-direct-input').addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          submitConversationTurn();
+        }
+      });
+
+      document.getElementById('undo-chunk-btn').addEventListener('click', undoChunk);
+      document.getElementById('clear-sentence-btn').addEventListener('click', clearSentence);
+      document.getElementById('copy-sentence-btn').addEventListener('click', copySentence);
+
+      document.getElementById('speak-normal-btn').addEventListener('click', () => speakSentence(1.0));
+      document.getElementById('speak-slow-btn').addEventListener('click', () => speakSentence(0.7));
+      document.getElementById('ai-check-btn').addEventListener('click', checkWithAI);
+      document.getElementById('ai-reply-btn').addEventListener('click', generateRepliesWithAI);
+      document.getElementById('svoc-decompose-btn').addEventListener('click', () => decomposeAndRegisterSVOC());
+      document.getElementById('save-phrase-btn').addEventListener('click', saveToPhrasebook);
+
+      document.getElementById('translate-btn').addEventListener('click', translateAndAppend);
+      document.getElementById('jp-slot-input').addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') translateAndAppend();
+      });
+
+      document.getElementById('close-custom-modal-btn').addEventListener('click', closeCustomChunkModal);
+      document.getElementById('cancel-custom-chunk-btn').addEventListener('click', closeCustomChunkModal);
+      document.getElementById('save-custom-chunk-btn').addEventListener('click', saveCustomChunk);
+      document.getElementById('custom-ai-translate-btn').addEventListener('click', translateCustomChunkDraft);
+
+      document.getElementById('custom-jp-source').addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') translateCustomChunkDraft();
+      });
+      document.getElementById('custom-sub-input').addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') saveCustomChunk();
+      });
+    })();
+
+    // Boot
+    updateApiDot();
+    updatePhraseBadge();
+    renderQuickTranslateButtons();
+    renderTabs();
+    renderFourColGrid();
+    renderSentenceBoard();
+    renderConvLogs();
+    updateConvProgressUI();
+    updateConvTimerUI();
+  </script>
+</body>
+</html>
