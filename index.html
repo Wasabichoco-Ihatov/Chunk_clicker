@@ -1083,7 +1083,7 @@
       m.classList.remove('flex');
     }
 
-    async function translateCustomChunkDraft() {
+async function translateCustomChunkDraft() {
       const jpInput = document.getElementById('custom-jp-source');
       const errBox = document.getElementById('custom-ai-error');
       const btn = document.getElementById('custom-ai-translate-btn');
@@ -1111,22 +1111,39 @@ JSONのみを返してください:
   "pinyin": "中国語の場合はピンイン、英語・スペイン語は空文字",
   "sub": "短い日本語の意味"
 }`;
-const PROXY_ENDPOINT = 'https://purple-sound-3c23.wasabi-chocolatier.workers.dev';
+        const r = await callGemini(prompt);
+        if (!r.text) throw new Error('翻訳結果が空でした。');
+        document.getElementById('custom-text-input').value = r.text;
+        if (currentLang === 'zh') {
+          document.getElementById('custom-pinyin-input').value = r.pinyin || '';
+        }
+        document.getElementById('custom-sub-input').value = r.sub || jpText;
+        speakText(r.text, currentLang);
+        showToast('AI翻訳を入力欄に反映しました');
+      } catch (e) {
+        errBox.textContent = e.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'AI翻訳';
+      }
+    }
 
-async function callGemini(promptText) {
-  const res = await fetch(PROXY_ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt: promptText })
-  });
+    const PROXY_ENDPOINT = 'https://purple-sound-3c23.wasabi-chocolatier.workers.dev';
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data?.error || `通信エラー (${res.status})`);
-  }
-  return data;
-}
+    async function callGemini(promptText) {
+      const res = await fetch(PROXY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: promptText })
+      });
 
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error || `通信エラー (${res.status})`);
+      }
+      return data;
+    }
     function saveCustomChunk() {
       const text = document.getElementById('custom-text-input').value.trim();
       const pinyin = document.getElementById('custom-pinyin-input').value.trim();
