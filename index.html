@@ -1129,15 +1129,21 @@ JSONのみを返してください:
       }
     }
 
-    const PROXY_ENDPOINT = 'https://purple-sound-3c23.wasabi-chocolatier.workers.dev';
+const PROXY_ENDPOINT = 'https://purple-sound-3c23.wasabi-chocolatier.workers.dev';
 
-    async function callGemini(promptText) {
-      const res = await fetch(PROXY_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: promptText })
-      });
+async function callGemini(promptText) {
+  const res = await fetch(PROXY_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt: promptText })
+  });
 
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data?.error || `通信エラー (${res.status})`);
+  }
+  return data;
+}
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data?.error || `通信エラー (${res.status})`);
