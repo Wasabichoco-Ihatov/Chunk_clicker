@@ -73,11 +73,6 @@
           <span>🔖 保存帳</span>
           <span id="saved-badge" class="px-1.5 py-0.2 bg-amber-200/80 rounded-full text-[11px]">0</span>
         </button>
-
-        <button id="open-api-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white flex items-center gap-1.5 transition">
-          <span id="api-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>API設定</span>
-        </button>
       </div>
     </div>
   </header>
@@ -375,30 +370,6 @@
         <button id="close-phrasebook-btn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
       </div>
       <div id="phrasebook-modal-list" class="flex-1 overflow-y-auto space-y-2 text-xs"></div>
-    </div>
-  </div>
-
-  <!-- API Key Modal -->
-  <div id="api-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 animate-fade-in">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">🔑 Gemini APIキー設定</h3>
-        <button id="close-api-btn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
-      </div>
-      <p class="text-xs text-slate-600 leading-relaxed">
-        ご自身の Gemini APIキーを入力すると、AI翻訳・自然さ添削・返事作成・SVOC分解・会話モードが利用できます。キーはサーバーへ送信・保存されず、お使いのブラウザの <b>SessionStorage</b>（タブやウィンドウを閉じると消去）にのみ保持されます。共有端末では利用後に「削除」を押してください。
-      </p>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Gemini API Key</label>
-        <input id="api-key-input" type="password" autocomplete="off" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-      </div>
-      <div class="flex items-center justify-between pt-1">
-        <button id="remove-api-btn" type="button" class="px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-xl">削除</button>
-        <div class="flex gap-2">
-          <button id="cancel-api-btn" type="button" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">キャンセル</button>
-          <button id="save-api-btn" type="button" class="px-4 py-2 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-xl">保存する</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -883,12 +854,11 @@
       '少し休む'
     ];
 
-    // ==========================================
-    // 3. State & Storage (API Key in SessionStorage + Memory)
-    // ==========================================
-    const API_KEY_STORAGE = 'cb_gemini_api_key_session_v1';
-    let memoryApiKey = '';
+    const PROXY_ENDPOINT = 'https://purple-sound-3c23.wasabi-chocolatier.workers.dev';
 
+    // ==========================================
+    // 3. State & Storage
+    // ==========================================
     let appMode = 'builder';
     let currentLang = 'en';
     let currentTab = 'want';
@@ -907,30 +877,6 @@
     let convTimerId = null;
     let convLogs = [];
     let convAwaitingReply = false;
-
-    function getApiKey() {
-      if (memoryApiKey) return memoryApiKey.trim();
-      const s = sessionStorage.getItem(API_KEY_STORAGE);
-      return s ? s.trim() : '';
-    }
-
-    function setApiKey(rawKey) {
-      const cleaned = String(rawKey || '').trim();
-      memoryApiKey = cleaned;
-      sessionStorage.removeItem(API_KEY_STORAGE);
-      localStorage.removeItem('cb_gemini_api_key');
-      if (cleaned) {
-        sessionStorage.setItem(API_KEY_STORAGE, cleaned);
-      }
-      updateApiDot();
-    }
-
-    function clearApiKey() {
-      memoryApiKey = '';
-      sessionStorage.removeItem(API_KEY_STORAGE);
-      localStorage.removeItem('cb_gemini_api_key');
-      updateApiDot();
-    }
 
     function getCustomList(lang, tabKey, colKey) {
       return customChunks?.[lang]?.[tabKey]?.[colKey] || [];
@@ -1027,40 +973,8 @@
     }
 
     // ==========================================
-    // 4. API Key & Modals
+    // 4. Custom Chunk Modal & Worker Proxy Call
     // ==========================================
-    function updateApiDot() {
-      const dot = document.getElementById('api-dot');
-      dot.className = getApiKey() ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
-    }
-
-    function openApiModal() {
-      document.getElementById('api-key-input').value = getApiKey();
-      const m = document.getElementById('api-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeApiModal() {
-      const m = document.getElementById('api-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function handleSaveApiKey() {
-      const v = document.getElementById('api-key-input').value.trim();
-      setApiKey(v);
-      closeApiModal();
-      showToast(v ? 'APIキーをSessionStorageに保存しました' : 'APIキーを空にしました');
-    }
-
-    function handleRemoveApiKey() {
-      clearApiKey();
-      document.getElementById('api-key-input').value = '';
-      closeApiModal();
-      showToast('APIキーを削除しました');
-    }
-
     function openCustomChunkModal(colKey, colTitle) {
       modalTargetCol = colKey;
       document.getElementById('custom-modal-title').textContent = `＋ 「${colTitle}」にチャンクを追加`;
@@ -1083,7 +997,21 @@
       m.classList.remove('flex');
     }
 
-async function translateCustomChunkDraft() {
+    async function callGemini(promptText) {
+      const res = await fetch(PROXY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: promptText })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error || `通信エラー (${res.status})`);
+      }
+      return data;
+    }
+
+    async function translateCustomChunkDraft() {
       const jpInput = document.getElementById('custom-jp-source');
       const errBox = document.getElementById('custom-ai-error');
       const btn = document.getElementById('custom-ai-translate-btn');
@@ -1112,7 +1040,7 @@ JSONのみを返してください:
   "sub": "短い日本語の意味"
 }`;
         const r = await callGemini(prompt);
-        if (!r.text) throw new Error('翻訳結果が空でした。');
+        if (!r.text) throw new Error('翻訳結果を取得できませんでした。');
         document.getElementById('custom-text-input').value = r.text;
         if (currentLang === 'zh') {
           document.getElementById('custom-pinyin-input').value = r.pinyin || '';
@@ -1129,27 +1057,6 @@ JSONのみを返してください:
       }
     }
 
-const PROXY_ENDPOINT = 'https://purple-sound-3c23.wasabi-chocolatier.workers.dev';
-
-async function callGemini(promptText) {
-  const res = await fetch(PROXY_ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt: promptText })
-  });
-
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data?.error || `通信エラー (${res.status})`);
-  }
-  return data;
-}
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data?.error || `通信エラー (${res.status})`);
-      }
-      return data;
-    }
     function saveCustomChunk() {
       const text = document.getElementById('custom-text-input').value.trim();
       const pinyin = document.getElementById('custom-pinyin-input').value.trim();
@@ -1634,12 +1541,6 @@ async function callGemini(promptText) {
       document.getElementById('conv-max-turns').value = convMaxTurns;
       document.getElementById('conv-time-limit').value = convTimeLimit;
 
-      if (!getApiKey()) {
-        openApiModal();
-        showToast('会話モードにはGemini APIキーが必要です');
-        return;
-      }
-
       stopConvTimer();
       convActive = true;
       convCurrentTurn = 1;
@@ -1732,7 +1633,7 @@ JSONのみを返してください:
           speaker: 'ai',
           text: `⚠️ AIの返答を取得できませんでした：${e.message}`,
           pinyin: '',
-          jp: '右上の「API設定」からGemini APIキーや通信状態をご確認ください。',
+          jp: 'しばらく待ってから再度お試しください。',
           timedOut: false,
           isError: true
         });
@@ -1922,35 +1823,8 @@ JSONのみを返してください:
     }
 
     // ==========================================
-    // 7. Gemini AI (gemini-3.5-flash-lite)
+    // 7. AI Features (via Worker Proxy)
     // ==========================================
-    async function callGemini(promptText) {
-      const apiKey = getApiKey();
-      if (!apiKey) {
-        openApiModal();
-        throw new Error('右上の「API設定」からGemini APIキーを登録してください。');
-      }
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: promptText }] }],
-          generationConfig: {
-            temperature: 0.3,
-            responseMimeType: "application/json"
-          }
-        })
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(`APIエラー: ${err?.error?.message || res.status}`);
-      }
-      const data = await res.json();
-      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-      return JSON.parse(raw);
-    }
-
     function renderQuickTranslateButtons() {
       const wrap = document.getElementById('quick-translate-list');
       const label = document.createElement('span');
@@ -2300,7 +2174,6 @@ JSONのみを出力する:
         const tabName = DEFAULT_TABS[currentTab]?.label || currentTab;
         const header = document.createElement('div');
         header.className = 'font-bold text-blue-950';
-        header.textContent = `🧩 「${tabName}」の各列へSVOC分解・登録しました（新規 ${addedCount}件）`;
 
         const grid = document.createElement('div');
         grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2';
@@ -2503,12 +2376,6 @@ JSONのみを出力する:
       document.getElementById('open-phrasebook-btn').addEventListener('click', openPhrasebookModal);
       document.getElementById('close-phrasebook-btn').addEventListener('click', closePhrasebookModal);
 
-      document.getElementById('open-api-btn').addEventListener('click', openApiModal);
-      document.getElementById('close-api-btn').addEventListener('click', closeApiModal);
-      document.getElementById('cancel-api-btn').addEventListener('click', closeApiModal);
-      document.getElementById('save-api-btn').addEventListener('click', handleSaveApiKey);
-      document.getElementById('remove-api-btn').addEventListener('click', handleRemoveApiKey);
-
       document.getElementById('order-first').addEventListener('click', () => setConvOrder('first'));
       document.getElementById('order-second').addEventListener('click', () => setConvOrder('second'));
       document.getElementById('conv-start-btn').addEventListener('click', startConversation);
@@ -2552,7 +2419,6 @@ JSONのみを出力する:
     })();
 
     // Boot
-    updateApiDot();
     updatePhraseBadge();
     renderQuickTranslateButtons();
     renderTabs();
