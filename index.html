@@ -833,575 +833,605 @@
       { key: 'C', badge: 'C', badgeBg: 'bg-amber-500 text-white', headerBg: 'bg-amber-50/70 border-amber-200', cardBorder: 'border-amber-200/80 hover:border-amber-400' }
     ];
 
-    const DEFAULT_TABS = {
+const DEFAULT_TABS = {
       want: {
-        label: { ja: "～したい (S + want...)", en: "Want to (S + want...)", ko: "~하고 싶다 (S + want...)" },
+        label: {
+          ja: "～したい (S + want...)",
+          en: "Want to (S + want...)",
+          ko: "~하고 싶다 (S + want...)",
+          zh: "想要做某事 (S + want...)",
+          es: "Querer hacer (S + want...)"
+        },
         en: {
           S: [
-            { text: "I", sub: { ja: "私は", en: "I", ko: "나는 / 저는" } },
-            { text: "You", sub: { ja: "あなたは", en: "You", ko: "너는 / 당신은" } },
-            { text: "We", sub: { ja: "私たちは", en: "We", ko: "우리는" } },
-            { text: "He", sub: { ja: "彼は", en: "He", ko: "그는" } },
-            { text: "She", sub: { ja: "彼女は", en: "She", ko: "그녀는" } },
-            { text: "Do you", sub: { ja: "あなたは〜ですか？", en: "Do you...?", ko: "~하나요?" } }
+            { text: "I", sub: { ja: "私は", en: "I", ko: "나는 / 저는", zh: "我", es: "Yo" } },
+            { text: "You", sub: { ja: "あなたは", en: "You", ko: "너는 / 당신은", zh: "你", es: "Tú" } },
+            { text: "We", sub: { ja: "私たちは", en: "We", ko: "우리는", zh: "我们", es: "Nosotros" } },
+            { text: "He", sub: { ja: "彼は", en: "He", ko: "그는", zh: "他", es: "Él" } },
+            { text: "She", sub: { ja: "彼女は", en: "She", ko: "그녀는", zh: "她", es: "Ella" } },
+            { text: "Do you", sub: { ja: "あなたは〜ですか？", en: "Do you...?", ko: "~하나요?", zh: "你……吗？", es: "¿Tú...?" } }
           ],
           V: [
-            { text: "want to", sub: { ja: "〜したい", en: "want to", ko: "~하고 싶다" } },
-            { text: "would like to", sub: { ja: "〜したいのですが(丁寧)", en: "would like to (polite)", ko: "~하고 싶어요(정중)" } },
-            { text: "really want to", sub: { ja: "本当に〜したい", en: "really want to", ko: "정말 ~하고 싶다" } },
-            { text: "don't want to", sub: { ja: "〜したくない", en: "don't want to", ko: "~하고 싶지 않다" } },
-            { text: "wants to", sub: { ja: "〜したがっている", en: "wants to (3rd sg.)", ko: "~하고 싶어 한다" } },
-            { text: "want", sub: { ja: "〜が欲しい(名詞の前)", en: "want (a noun)", ko: "~을/를 원한다" } }
+            { text: "want to", sub: { ja: "〜したい", en: "want to", ko: "~하고 싶다", zh: "想要", es: "querer" } },
+            { text: "would like to", sub: { ja: "〜したいのですが(丁寧)", en: "would like to (polite)", ko: "~하고 싶어요(정중)", zh: "想（礼貌）", es: "quisiera (cortés)" } },
+            { text: "really want to", sub: { ja: "本当に〜したい", en: "really want to", ko: "정말 ~하고 싶다", zh: "非常想", es: "tener muchas ganas de" } },
+            { text: "don't want to", sub: { ja: "〜したくない", en: "don't want to", ko: "~하고 싶지 않다", zh: "不想", es: "no querer" } },
+            { text: "wants to", sub: { ja: "〜したがっている", en: "wants to (3rd sg.)", ko: "~하고 싶어 한다", zh: "他/她想", es: "quiere (3ª pers.)" } },
+            { text: "want", sub: { ja: "〜が欲しい(名詞の前)", en: "want (a noun)", ko: "~을/를 원한다", zh: "想要（名词前）", es: "querer (sustantivo)" } }
           ],
           O: [
-            { text: "eat ramen", sub: { ja: "ラーメンを食べる", en: "eat ramen", ko: "라면을 먹다" } },
-            { text: "drink coffee", sub: { ja: "コーヒーを飲む", en: "drink coffee", ko: "커피를 마시다" } },
-            { text: "go to Tokyo", sub: { ja: "東京に行く", en: "go to Tokyo", ko: "도쿄에 가다" } },
-            { text: "learn Chinese", sub: { ja: "中国語を学ぶ", en: "learn Chinese", ko: "중국어를 배우다" } },
-            { text: "buy a ticket", sub: { ja: "チケットを買う", en: "buy a ticket", ko: "표를 사다" } },
-            { text: "a cup of tea", sub: { ja: "一杯のお茶(名詞)", en: "a cup of tea", ko: "차 한 잔" } }
+            { text: "eat ramen", sub: { ja: "ラーメンを食べる", en: "eat ramen", ko: "라면을 먹다", zh: "吃拉面", es: "comer ramen" } },
+            { text: "drink coffee", sub: { ja: "コーヒーを飲む", en: "drink coffee", ko: "커피를 마시다", zh: "喝咖啡", es: "tomar café" } },
+            { text: "go to Tokyo", sub: { ja: "東京に行く", en: "go to Tokyo", ko: "도쿄에 가다", zh: "去东京", es: "ir a Tokio" } },
+            { text: "learn Chinese", sub: { ja: "中国語を学ぶ", en: "learn Chinese", ko: "중국어를 배우다", zh: "学中文", es: "aprender chino" } },
+            { text: "buy a ticket", sub: { ja: "チケットを買う", en: "buy a ticket", ko: "표를 사다", zh: "买票", es: "comprar un boleto" } },
+            { text: "a cup of tea", sub: { ja: "一杯のお茶(名詞)", en: "a cup of tea", ko: "차 한 잔", zh: "一杯茶", es: "una taza de té" } }
           ],
           C: [
-            { text: "today", sub: { ja: "今日", en: "today", ko: "오늘" } },
-            { text: "tomorrow", sub: { ja: "明日", en: "tomorrow", ko: "내일" } },
-            { text: "right now", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로" } },
-            { text: "with my friends", sub: { ja: "友達と一緒に", en: "with my friends", ko: "친구들과 함께" } },
-            { text: "next weekend", sub: { ja: "今度の週末に", en: "next weekend", ko: "이번 주말에" } },
-            { text: "if possible", sub: { ja: "もし可能なら", en: "if possible", ko: "가능하다면" } }
+            { text: "today", sub: { ja: "今日", en: "today", ko: "오늘", zh: "今天", es: "hoy" } },
+            { text: "tomorrow", sub: { ja: "明日", en: "tomorrow", ko: "내일", zh: "明天", es: "mañana" } },
+            { text: "right now", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로", zh: "马上", es: "ahora mismo" } },
+            { text: "with my friends", sub: { ja: "友達と一緒に", en: "with my friends", ko: "친구들과 함께", zh: "和朋友一起", es: "con mis amigos" } },
+            { text: "next weekend", sub: { ja: "今度の週末に", en: "next weekend", ko: "이번 주말에", zh: "下周末", es: "el próximo fin de semana" } },
+            { text: "if possible", sub: { ja: "もし可能なら", en: "if possible", ko: "가능하다면", zh: "如果可以的话", es: "si es posible" } }
           ]
         },
         zh: {
           S: [
-            { text: "我", pinyin: "wǒ", sub: { ja: "私は", en: "I", ko: "나는 / 저는" } },
-            { text: "你", pinyin: "nǐ", sub: { ja: "あなたは", en: "You", ko: "너는 / 당신은" } },
-            { text: "我们", pinyin: "wǒmen", sub: { ja: "私たちは", en: "We", ko: "우리는" } },
-            { text: "他", pinyin: "tā", sub: { ja: "彼は", en: "He", ko: "그는" } },
-            { text: "她", pinyin: "tā", sub: { ja: "彼女は", en: "She", ko: "그녀는" } },
-            { text: "大家", pinyin: "dàjiā", sub: { ja: "みんなは", en: "Everyone", ko: "모두는" } }
+            { text: "我", pinyin: "wǒ", sub: { ja: "私は", en: "I", ko: "나는 / 저는", zh: "我", es: "Yo" } },
+            { text: "你", pinyin: "nǐ", sub: { ja: "あなたは", en: "You", ko: "너는 / 당신은", zh: "你", es: "Tú" } },
+            { text: "我们", pinyin: "wǒmen", sub: { ja: "私たちは", en: "We", ko: "우리는", zh: "我们", es: "Nosotros" } },
+            { text: "他", pinyin: "tā", sub: { ja: "彼は", en: "He", ko: "그는", zh: "他", es: "Él" } },
+            { text: "她", pinyin: "tā", sub: { ja: "彼女は", en: "She", ko: "그녀는", zh: "她", es: "Ella" } },
+            { text: "大家", pinyin: "dàjiā", sub: { ja: "みんなは", en: "Everyone", ko: "모두는", zh: "大家", es: "Todos" } }
           ],
           V: [
-            { text: "想", pinyin: "xiǎng", sub: { ja: "〜したい", en: "want to", ko: "~하고 싶다" } },
-            { text: "很想", pinyin: "hěn xiǎng", sub: { ja: "本当に〜したい", en: "really want to", ko: "정말 ~하고 싶다" } },
-            { text: "不想", pinyin: "bù xiǎng", sub: { ja: "〜したくない", en: "don't want to", ko: "~하고 싶지 않다" } },
-            { text: "要", pinyin: "yào", sub: { ja: "〜したい・欲しい", en: "want / need to", ko: "~하고 싶다·원하다" } },
-            { text: "希望", pinyin: "xīwàng", sub: { ja: "〜を希望する", en: "hope to", ko: "~하기를 바라다" } }
+            { text: "想", pinyin: "xiǎng", sub: { ja: "〜したい", en: "want to", ko: "~하고 싶다", zh: "想要", es: "querer" } },
+            { text: "很想", pinyin: "hěn xiǎng", sub: { ja: "本当に〜したい", en: "really want to", ko: "정말 ~하고 싶다", zh: "很想", es: "tener muchas ganas de" } },
+            { text: "不想", pinyin: "bù xiǎng", sub: { ja: "〜したくない", en: "don't want to", ko: "~하고 싶지 않다", zh: "不想", es: "no querer" } },
+            { text: "要", pinyin: "yào", sub: { ja: "〜したい・欲しい", en: "want / need to", ko: "~하고 싶다·원하다", zh: "要·想", es: "querer / necesitar" } },
+            { text: "希望", pinyin: "xīwàng", sub: { ja: "〜を希望する", en: "hope to", ko: "~하기를 바라다", zh: "希望", es: "esperar" } }
           ],
           O: [
-            { text: "吃拉面", pinyin: "chī lāmiàn", sub: { ja: "ラーメンを食べる", en: "eat ramen", ko: "라면을 먹다" } },
-            { text: "喝咖啡", pinyin: "hē kāfēi", sub: { ja: "コーヒーを飲む", en: "drink coffee", ko: "커피를 마시다" } },
-            { text: "去东京", pinyin: "qù Dōngjīng", sub: { ja: "東京に行く", en: "go to Tokyo", ko: "도쿄에 가다" } },
-            { text: "学中文", pinyin: "xué Zhōngwén", sub: { ja: "中国語を学ぶ", en: "learn Chinese", ko: "중국어를 배우다" } },
-            { text: "买票", pinyin: "mǎi piào", sub: { ja: "チケットを買う", en: "buy a ticket", ko: "표를 사다" } }
+            { text: "吃拉面", pinyin: "chī lāmiàn", sub: { ja: "ラーメンを食べる", en: "eat ramen", ko: "라면을 먹다", zh: "吃拉面", es: "comer ramen" } },
+            { text: "喝咖啡", pinyin: "hē kāfēi", sub: { ja: "コーヒーを飲む", en: "drink coffee", ko: "커피를 마시다", zh: "喝咖啡", es: "tomar café" } },
+            { text: "去东京", pinyin: "qù Dōngjīng", sub: { ja: "東京に行く", en: "go to Tokyo", ko: "도쿄에 가다", zh: "去东京", es: "ir a Tokio" } },
+            { text: "学中文", pinyin: "xué Zhōngwén", sub: { ja: "中国語を学ぶ", en: "learn Chinese", ko: "중국어를 배우다", zh: "学中文", es: "aprender chino" } },
+            { text: "买票", pinyin: "mǎi piào", sub: { ja: "チケットを買う", en: "buy a ticket", ko: "표를 사다", zh: "买票", es: "comprar un boleto" } }
           ],
           C: [
-            { text: "今天", pinyin: "jīntiān", sub: { ja: "今日", en: "today", ko: "오늘" } },
-            { text: "明天", pinyin: "míngtiān", sub: { ja: "明日", en: "tomorrow", ko: "내일" } },
-            { text: "现在", pinyin: "xiànzài", sub: { ja: "今", en: "now", ko: "지금" } },
-            { text: "跟朋友一起", pinyin: "gēn péngyou yīqǐ", sub: { ja: "友達と一緒に", en: "with friends", ko: "친구와 함께" } },
-            { text: "吗？", pinyin: "ma?", sub: { ja: "〜ですか？", en: "question marker", ko: "~인가요?" } }
+            { text: "今天", pinyin: "jīntiān", sub: { ja: "今日", en: "today", ko: "오늘", zh: "今天", es: "hoy" } },
+            { text: "明天", pinyin: "míngtiān", sub: { ja: "明日", en: "tomorrow", ko: "내일", zh: "明天", es: "mañana" } },
+            { text: "现在", pinyin: "xiànzài", sub: { ja: "今", en: "now", ko: "지금", zh: "现在", es: "ahora" } },
+            { text: "跟朋友一起", pinyin: "gēn péngyou yīqǐ", sub: { ja: "友達と一緒に", en: "with friends", ko: "친구와 함께", zh: "跟朋友一起", es: "con amigos" } },
+            { text: "吗？", pinyin: "ma?", sub: { ja: "〜ですか？", en: "question marker", ko: "~인가요?", zh: "疑问语气词", es: "¿...?" } }
           ]
         },
         es: {
           S: [
-            { text: "Yo", sub: { ja: "私は", en: "I", ko: "나는 / 저는" } },
-            { text: "Tú", sub: { ja: "あなたは", en: "You", ko: "너는" } },
-            { text: "Nosotros", sub: { ja: "私たちは", en: "We", ko: "우리는" } },
-            { text: "Él", sub: { ja: "彼は", en: "He", ko: "그는" } },
-            { text: "Ella", sub: { ja: "彼女は", en: "She", ko: "그녀는" } },
-            { text: "¿Quieres", sub: { ja: "〜したいですか？", en: "Do you want...?", ko: "~하고 싶어요?" } }
+            { text: "Yo", sub: { ja: "私は", en: "I", ko: "나는 / 저는", zh: "我", es: "Yo" } },
+            { text: "Tú", sub: { ja: "あなたは", en: "You", ko: "너는", zh: "你", es: "Tú" } },
+            { text: "Nosotros", sub: { ja: "私たちは", en: "We", ko: "우리는", zh: "我们", es: "Nosotros" } },
+            { text: "Él", sub: { ja: "彼は", en: "He", ko: "그는", zh: "他", es: "Él" } },
+            { text: "Ella", sub: { ja: "彼女は", en: "She", ko: "그녀는", zh: "她", es: "Ella" } },
+            { text: "¿Quieres", sub: { ja: "〜したいですか？", en: "Do you want...?", ko: "~하고 싶어요?", zh: "你想……吗？", es: "¿Quieres...?" } }
           ],
           V: [
-            { text: "quiero", sub: { ja: "私は〜したい", en: "I want to", ko: "~하고 싶다" } },
-            { text: "me gustaría", sub: { ja: "〜したいのですが(丁寧)", en: "I would like to", ko: "~하고 싶어요(정중)" } },
-            { text: "tengo ganas de", sub: { ja: "〜したい気分だ", en: "I feel like", ko: "~하고 싶은 마음이다" } },
-            { text: "no quiero", sub: { ja: "〜したくない", en: "I don't want to", ko: "~하고 싶지 않다" } },
-            { text: "quiere", sub: { ja: "〜したい(三人称)", en: "he/she wants to", ko: "~하고 싶어 한다" } }
+            { text: "quiero", sub: { ja: "私は〜したい", en: "I want to", ko: "~하고 싶다", zh: "我想", es: "quiero" } },
+            { text: "me gustaría", sub: { ja: "〜したいのですが(丁寧)", en: "I would like to", ko: "~하고 싶어요(정중)", zh: "我很想（礼貌）", es: "me gustaría" } },
+            { text: "tengo ganas de", sub: { ja: "〜したい気分だ", en: "I feel like", ko: "~하고 싶은 마음이다", zh: "很想……", es: "tengo ganas de" } },
+            { text: "no quiero", sub: { ja: "〜したくない", en: "I don't want to", ko: "~하고 싶지 않다", zh: "我不想", es: "no quiero" } },
+            { text: "quiere", sub: { ja: "〜したい(三人称)", en: "he/she wants to", ko: "~하고 싶어 한다", zh: "他/她想", es: "quiere" } }
           ],
           O: [
-            { text: "comer ramen", sub: { ja: "ラーメンを食べる", en: "eat ramen", ko: "라면을 먹다" } },
-            { text: "tomar café", sub: { ja: "コーヒーを飲む", en: "drink coffee", ko: "커피를 마시다" } },
-            { text: "ir a Tokio", sub: { ja: "東京へ行く", en: "go to Tokyo", ko: "도쿄로 가다" } },
-            { text: "aprender español", sub: { ja: "スペイン語を学ぶ", en: "learn Spanish", ko: "스페인어를 배우다" } },
-            { text: "comprar un boleto", sub: { ja: "チケットを買う", en: "buy a ticket", ko: "표를 사다" } }
+            { text: "comer ramen", sub: { ja: "ラーメンを食べる", en: "eat ramen", ko: "라면을 먹다", zh: "吃拉面", es: "comer ramen" } },
+            { text: "tomar café", sub: { ja: "コーヒーを飲む", en: "drink coffee", ko: "커피를 마시다", zh: "喝咖啡", es: "tomar café" } },
+            { text: "ir a Tokio", sub: { ja: "東京へ行く", en: "go to Tokyo", ko: "도쿄로 가다", zh: "去东京", es: "ir a Tokio" } },
+            { text: "aprender español", sub: { ja: "スペイン語を学ぶ", en: "learn Spanish", ko: "스페인어를 배우다", zh: "学西班牙语", es: "aprender español" } },
+            { text: "comprar un boleto", sub: { ja: "チケットを買う", en: "buy a ticket", ko: "표를 사다", zh: "买票", es: "comprar un boleto" } }
           ],
           C: [
-            { text: "hoy.", sub: { ja: "今日", en: "today", ko: "오늘" } },
-            { text: "mañana.", sub: { ja: "明日", en: "tomorrow", ko: "내일" } },
-            { text: "ahora mismo.", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로" } },
-            { text: "con mis amigos.", sub: { ja: "友達と一緒に", en: "with my friends", ko: "친구들과 함께" } },
-            { text: "el próximo fin de semana.", sub: { ja: "今度の週末に", en: "next weekend", ko: "다음 주말에" } }
+            { text: "hoy.", sub: { ja: "今日", en: "today", ko: "오늘", zh: "今天", es: "hoy" } },
+            { text: "mañana.", sub: { ja: "明日", en: "tomorrow", ko: "내일", zh: "明天", es: "mañana" } },
+            { text: "ahora mismo.", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로", zh: "马上", es: "ahora mismo" } },
+            { text: "con mis amigos.", sub: { ja: "友達と一緒に", en: "with my friends", ko: "친구들과 함께", zh: "和朋友们一起", es: "con mis amigos" } },
+            { text: "el próximo fin de semana.", sub: { ja: "今度の週末に", en: "next weekend", ko: "다음 주말에", zh: "下周末", es: "el próximo fin de semana" } }
           ]
         },
         ko: {
           S: [
-            { text: "저는", sub: { ja: "私は(丁寧)", en: "I (polite)", ko: "저는(정중)" } },
-            { text: "나는", sub: { ja: "私は(カジュアル)", en: "I (casual)", ko: "나는(편한 말)" } },
-            { text: "우리는", sub: { ja: "私たちは", en: "We", ko: "우리는" } },
-            { text: "그 사람은", sub: { ja: "その人は", en: "That person", ko: "그 사람은" } },
-            { text: "그녀는", sub: { ja: "彼女は", en: "She", ko: "그녀는" } },
-            { text: "혹시", sub: { ja: "もしかして(導入)", en: "By any chance", ko: "혹시(도입)" } }
+            { text: "저는", sub: { ja: "私は(丁寧)", en: "I (polite)", ko: "저는(정중)", zh: "我（礼貌）", es: "Yo (cortés)" } },
+            { text: "나는", sub: { ja: "私は(カジュアル)", en: "I (casual)", ko: "나는(편한 말)", zh: "我（口语）", es: "Yo (informal)" } },
+            { text: "우리는", sub: { ja: "私たちは", en: "We", ko: "우리는", zh: "我们", es: "Nosotros" } },
+            { text: "그 사람은", sub: { ja: "その人は", en: "That person", ko: "그 사람은", zh: "那个人", es: "Esa persona" } },
+            { text: "그녀는", sub: { ja: "彼女は", en: "She", ko: "그녀는", zh: "她", es: "Ella" } },
+            { text: "혹시", sub: { ja: "もしかして(導入)", en: "By any chance", ko: "혹시(도입)", zh: "或许 / 顺便", es: "Por si acaso" } }
           ],
           V: [
-            { text: "먹고 싶어요", sub: { ja: "食べたいです", en: "want to eat", ko: "먹고 싶어요" } },
-            { text: "마시고 싶어요", sub: { ja: "飲みたいです", en: "want to drink", ko: "마시고 싶어요" } },
-            { text: "가고 싶어요", sub: { ja: "行きたいです", en: "want to go", ko: "가고 싶어요" } },
-            { text: "배우고 싶어요", sub: { ja: "学びたいです", en: "want to learn", ko: "배우고 싶어요" } },
-            { text: "사고 싶어요", sub: { ja: "買いたいです", en: "want to buy", ko: "사고 싶어요" } },
-            { text: "안 하고 싶어요", sub: { ja: "したくないです", en: "don't want to do", ko: "안 하고 싶어요" } }
+            { text: "먹고 싶어요", sub: { ja: "食べたいです", en: "want to eat", ko: "먹고 싶어요", zh: "想吃", es: "quiero comer" } },
+            { text: "마시고 싶어요", sub: { ja: "飲みたいです", en: "want to drink", ko: "마시고 싶어요", zh: "想喝", es: "quiero beber" } },
+            { text: "가고 싶어요", sub: { ja: "行きたいです", en: "want to go", ko: "가고 싶어요", zh: "想去", es: "quiero ir" } },
+            { text: "배우고 싶어요", sub: { ja: "学びたいです", en: "want to learn", ko: "배우고 싶어요", zh: "想学", es: "quiero aprender" } },
+            { text: "사고 싶어요", sub: { ja: "買いたいです", en: "want to buy", ko: "사고 싶어요", zh: "想买", es: "quiero comprar" } },
+            { text: "안 하고 싶어요", sub: { ja: "したくないです", en: "don't want to do", ko: "안 하고 싶어요", zh: "不想做", es: "no quiero hacer" } }
           ],
           O: [
-            { text: "라면을", sub: { ja: "ラーメンを", en: "ramen (object)", ko: "라면을" } },
-            { text: "커피를", sub: { ja: "コーヒーを", en: "coffee (object)", ko: "커피를" } },
-            { text: "서울에", sub: { ja: "ソウルに", en: "to Seoul", ko: "서울에" } },
-            { text: "한국어를", sub: { ja: "韓国語を", en: "Korean (object)", ko: "한국어를" } },
-            { text: "표를", sub: { ja: "チケットを", en: "a ticket (object)", ko: "표를" } },
-            { text: "차를 한 잔", sub: { ja: "お茶を一杯", en: "a cup of tea", ko: "차를 한 잔" } }
+            { text: "라면을", sub: { ja: "ラーメンを", en: "ramen (object)", ko: "라면을", zh: "拉面", es: "ramen" } },
+            { text: "커피를", sub: { ja: "コーヒーを", en: "coffee (object)", ko: "커피를", zh: "咖啡", es: "café" } },
+            { text: "서울에", sub: { ja: "ソウルに", en: "to Seoul", ko: "서울에", zh: "去首尔", es: "a Seúl" } },
+            { text: "한국어를", sub: { ja: "韓国語を", en: "Korean (object)", ko: "한국어를", zh: "韩语", es: "coreano" } },
+            { text: "표를", sub: { ja: "チケットを", en: "a ticket (object)", ko: "표를", zh: "票", es: "un boleto" } },
+            { text: "차를 한 잔", sub: { ja: "お茶を一杯", en: "a cup of tea", ko: "차를 한 잔", zh: "一杯茶", es: "una taza de té" } }
           ],
           C: [
-            { text: "오늘", sub: { ja: "今日", en: "today", ko: "오늘" } },
-            { text: "내일", sub: { ja: "明日", en: "tomorrow", ko: "내일" } },
-            { text: "지금 바로", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로" } },
-            { text: "친구랑", sub: { ja: "友達と", en: "with a friend", ko: "친구랑" } },
-            { text: "이번 주말에", sub: { ja: "今度の週末に", en: "this weekend", ko: "이번 주말에" } },
-            { text: "괜찮다면", sub: { ja: "もしよければ", en: "if okay", ko: "괜찮다면" } }
+            { text: "오늘", sub: { ja: "今日", en: "today", ko: "오늘", zh: "今天", es: "hoy" } },
+            { text: "내일", sub: { ja: "明日", en: "tomorrow", ko: "내일", zh: "明天", es: "mañana" } },
+            { text: "지금 바로", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로", zh: "马上", es: "ahora mismo" } },
+            { text: "친구랑", sub: { ja: "友達と", en: "with a friend", ko: "친구랑", zh: "和朋友", es: "con un amigo/a" } },
+            { text: "이번 주말에", sub: { ja: "今度の週末に", en: "this weekend", ko: "이번 주말에", zh: "这周末", es: "este fin de semana" } },
+            { text: "괜찮다면", sub: { ja: "もしよければ", en: "if okay", ko: "괜찮다면", zh: "如果方便的话", es: "si está bien" } }
           ]
         }
       },
       basic_svoc: {
-        label: { ja: "基本表現 (S + V + O + C)", en: "Basics (S + V + O + C)", ko: "기본 표현 (S + V + O + C)" },
+        label: {
+          ja: "基本表現 (S + V + O + C)",
+          en: "Basics (S + V + O + C)",
+          ko: "기본 표현 (S + V + O + C)",
+          zh: "基础表达 (S + V + O + C)",
+          es: "Básicos (S + V + O + C)"
+        },
         en: {
           S: [
-            { text: "I", sub: { ja: "私は", en: "I", ko: "나는" } },
-            { text: "This", sub: { ja: "これは", en: "This", ko: "이것은" } },
-            { text: "That", sub: { ja: "あれ・それは", en: "That", ko: "그것은" } },
-            { text: "It", sub: { ja: "それは", en: "It", ko: "그것은" } },
-            { text: "The food", sub: { ja: "その料理は", en: "The food", ko: "그 음식은" } },
-            { text: "We", sub: { ja: "私たちは", en: "We", ko: "우리는" } }
+            { text: "I", sub: { ja: "私は", en: "I", ko: "나는", zh: "我", es: "Yo" } },
+            { text: "This", sub: { ja: "これは", en: "This", ko: "이것은", zh: "这个", es: "Esto" } },
+            { text: "That", sub: { ja: "あれ・それは", en: "That", ko: "그것은", zh: "那个", es: "Eso" } },
+            { text: "It", sub: { ja: "それは", en: "It", ko: "그것은", zh: "它", es: "Ello / Eso" } },
+            { text: "The food", sub: { ja: "その料理は", en: "The food", ko: "그 음식은", zh: "那道菜", es: "La comida" } },
+            { text: "We", sub: { ja: "私たちは", en: "We", ko: "우리는", zh: "我们", es: "Nosotros" } }
           ],
           V: [
-            { text: "am / is / are", sub: { ja: "〜である", en: "am / is / are", ko: "~이다" } },
-            { text: "looks", sub: { ja: "〜に見える", en: "looks", ko: "~처럼 보이다" } },
-            { text: "tastes", sub: { ja: "〜の味がする", en: "tastes", ko: "~맛이 나다" } },
-            { text: "sounds", sub: { ja: "〜のように聞こえる", en: "sounds", ko: "~처럼 들리다" } },
-            { text: "have", sub: { ja: "〜を持っている", en: "have", ko: "~을/를 가지고 있다" } },
-            { text: "like", sub: { ja: "〜が好きだ", en: "like", ko: "~을/를 좋아하다" } }
+            { text: "am / is / are", sub: { ja: "〜である", en: "am / is / are", ko: "~이다", zh: "是", es: "ser / estar" } },
+            { text: "looks", sub: { ja: "〜に見える", en: "looks", ko: "~처럼 보이다", zh: "看起来", es: "parece" } },
+            { text: "tastes", sub: { ja: "〜の味がする", en: "tastes", ko: "~맛이 나다", zh: "尝起来", es: "sabe" } },
+            { text: "sounds", sub: { ja: "〜のように聞こえる", en: "sounds", ko: "~처럼 들리다", zh: "听起来", es: "suena" } },
+            { text: "have", sub: { ja: "〜を持っている", en: "have", ko: "~을/를 가지고 있다", zh: "有", es: "tener" } },
+            { text: "like", sub: { ja: "〜が好きだ", en: "like", ko: "~을/를 좋아하다", zh: "喜欢", es: "gustar" } }
           ],
           O: [
-            { text: "this place", sub: { ja: "この場所", en: "this place", ko: "이곳" } },
-            { text: "Japanese food", sub: { ja: "日本食", en: "Japanese food", ko: "일식" } },
-            { text: "a question", sub: { ja: "質問", en: "a question", ko: "질문" } },
-            { text: "some time", sub: { ja: "少しの時間", en: "some time", ko: "약간의 시간" } },
-            { text: "your idea", sub: { ja: "あなたのアイデア", en: "your idea", ko: "당신의 아이디어" } }
+            { text: "this place", sub: { ja: "この場所", en: "this place", ko: "이곳", zh: "这个地方", es: "este lugar" } },
+            { text: "Japanese food", sub: { ja: "日本食", en: "Japanese food", ko: "일식", zh: "日本菜", es: "comida japonesa" } },
+            { text: "a question", sub: { ja: "質問", en: "a question", ko: "질문", zh: "一个问题", es: "una pregunta" } },
+            { text: "some time", sub: { ja: "少しの時間", en: "some time", ko: "약간의 시간", zh: "一点时间", es: "algo de tiempo" } },
+            { text: "your idea", sub: { ja: "あなたのアイデア", en: "your idea", ko: "당신의 아이디어", zh: "你的想法", es: "tu idea" } }
           ],
           C: [
-            { text: "very good", sub: { ja: "とても良い", en: "very good", ko: "아주 좋다" } },
-            { text: "delicious", sub: { ja: "おいしい", en: "delicious", ko: "맛있다" } },
-            { text: "so interesting", sub: { ja: "すごく面白い", en: "so interesting", ko: "정말 재미있다" } },
-            { text: "a little busy", sub: { ja: "少し忙しい", en: "a little busy", ko: "조금 바쁘다" } },
-            { text: "here", sub: { ja: "ここで", en: "here", ko: "여기서" } },
-            { text: "very much", sub: { ja: "とても・大いに", en: "very much", ko: "매우 많이" } }
+            { text: "very good", sub: { ja: "とても良い", en: "very good", ko: "아주 좋다", zh: "很好", es: "muy bueno" } },
+            { text: "delicious", sub: { ja: "おいしい", en: "delicious", ko: "맛있다", zh: "好吃", es: "delicioso" } },
+            { text: "so interesting", sub: { ja: "すごく面白い", en: "so interesting", ko: "정말 재미있다", zh: "很有趣", es: "muy interesante" } },
+            { text: "a little busy", sub: { ja: "少し忙しい", en: "a little busy", ko: "조금 바쁘다", zh: "有点忙", es: "un poco ocupado" } },
+            { text: "here", sub: { ja: "ここで", en: "here", ko: "여기서", zh: "在这里", es: "aquí" } },
+            { text: "very much", sub: { ja: "とても・大いに", en: "very much", ko: "매우 많이", zh: "非常多", es: "mucho" } }
           ]
         },
         zh: {
           S: [
-            { text: "我", pinyin: "wǒ", sub: { ja: "私は", en: "I", ko: "나는" } },
-            { text: "这个", pinyin: "zhège", sub: { ja: "これは", en: "This", ko: "이것은" } },
-            { text: "那个", pinyin: "nàge", sub: { ja: "あれは", en: "That", ko: "저것은" } },
-            { text: "这里", pinyin: "zhèlǐ", sub: { ja: "ここは", en: "Here", ko: "여기는" } },
-            { text: "菜", pinyin: "cài", sub: { ja: "料理は", en: "The dish", ko: "요리는" } }
+            { text: "我", pinyin: "wǒ", sub: { ja: "私は", en: "I", ko: "나는", zh: "我", es: "Yo" } },
+            { text: "这个", pinyin: "zhège", sub: { ja: "これは", en: "This", ko: "이것은", zh: "这个", es: "Esto" } },
+            { text: "那个", pinyin: "nàge", sub: { ja: "あれは", en: "That", ko: "그것은", zh: "那个", es: "Eso" } },
+            { text: "这里", pinyin: "zhèlǐ", sub: { ja: "ここは", en: "Here", ko: "여기는", zh: "这里", es: "Aquí" } },
+            { text: "菜", pinyin: "cài", sub: { ja: "料理は", en: "The dish", ko: "요리는", zh: "菜", es: "El plato" } }
           ],
           V: [
-            { text: "是", pinyin: "shì", sub: { ja: "〜である", en: "is / am / are", ko: "~이다" } },
-            { text: "觉得", pinyin: "juéde", sub: { ja: "〜と感じる・思う", en: "feel / think", ko: "~라고 느끼다·생각하다" } },
-            { text: "有", pinyin: "yǒu", sub: { ja: "〜がある・持っている", en: "have / there is", ko: "~이/가 있다·가지다" } },
-            { text: "喜欢", pinyin: "xǐhuan", sub: { ja: "〜が好きだ", en: "like", ko: "~을/를 좋아하다" } },
-            { text: "看起来", pinyin: "kàn qǐlái", sub: { ja: "〜のように見える", en: "looks like", ko: "~처럼 보이다" } }
+            { text: "是", pinyin: "shì", sub: { ja: "〜である", en: "is / am / are", ko: "~이다", zh: "是", es: "ser / estar" } },
+            { text: "觉得", pinyin: "juéde", sub: { ja: "〜と感じる・思う", en: "feel / think", ko: "~라고 느끼다·생각하다", zh: "觉得", es: "sentir / creer" } },
+            { text: "有", pinyin: "yǒu", sub: { ja: "〜がある・持っている", en: "have / there is", ko: "~이/가 있다·가지다", zh: "有", es: "tener / haber" } },
+            { text: "喜欢", pinyin: "xǐhuan", sub: { ja: "〜が好きだ", en: "like", ko: "~을/를 좋아하다", zh: "喜欢", es: "gustar" } },
+            { text: "看起来", pinyin: "kàn qǐlái", sub: { ja: "〜のように見える", en: "looks like", ko: "~처럼 보이다", zh: "看起来", es: "parecer" } }
           ],
           O: [
-            { text: "中国菜", pinyin: "Zhōngguócài", sub: { ja: "中華料理", en: "Chinese food", ko: "중화요리" } },
-            { text: "时间", pinyin: "shíjiān", sub: { ja: "時間", en: "time", ko: "시간" } },
-            { text: "问题", pinyin: "wèntí", sub: { ja: "質問・問題", en: "question / issue", ko: "질문·문제" } },
-            { text: "这个地方", pinyin: "zhège dìfang", sub: { ja: "この場所", en: "this place", ko: "이 장소" } }
+            { text: "中国菜", pinyin: "Zhōngguócài", sub: { ja: "中華料理", en: "Chinese food", ko: "중화요리", zh: "中国菜", es: "comida china" } },
+            { text: "时间", pinyin: "shíjiān", sub: { ja: "時間", en: "time", ko: "시간", zh: "时间", es: "tiempo" } },
+            { text: "问题", pinyin: "wèntí", sub: { ja: "質問・問題", en: "question / issue", ko: "질문·문제", zh: "问题", es: "pregunta / problema" } },
+            { text: "这个地方", pinyin: "zhège dìfang", sub: { ja: "この場所", en: "this place", ko: "이 장소", zh: "这个地方", es: "este lugar" } }
           ],
           C: [
-            { text: "很好吃", pinyin: "hěn hǎochī", sub: { ja: "とてもおいしい", en: "very delicious", ko: "아주 맛있다" } },
-            { text: "很有意思", pinyin: "hěn yǒuyìsi", sub: { ja: "とても面白い", en: "very interesting", ko: "아주 재미있다" } },
-            { text: "非常方便", pinyin: "fēicháng fāngbiàn", sub: { ja: "非常に便利だ", en: "very convenient", ko: "매우 편리하다" } },
-            { text: "太贵了", pinyin: "tài guì le", sub: { ja: "高すぎる", en: "too expensive", ko: "너무 비싸다" } },
-            { text: "一点儿忙", pinyin: "yīdiǎnr máng", sub: { ja: "少し忙しい", en: "a little busy", ko: "조금 바쁘다" } }
+            { text: "很好吃", pinyin: "hěn hǎochī", sub: { ja: "とてもおいしい", en: "very delicious", ko: "아주 맛있다", zh: "很好吃", es: "muy rico" } },
+            { text: "很有意思", pinyin: "hěn yǒuyìsi", sub: { ja: "とても面白い", en: "very interesting", ko: "아주 재미있다", zh: "很有意思", es: "muy interesante" } },
+            { text: "非常方便", pinyin: "fēicháng fāngbiàn", sub: { ja: "非常に便利だ", en: "very convenient", ko: "매우 편리하다", zh: "非常方便", es: "muy conveniente" } },
+            { text: "太贵了", pinyin: "tài guì le", sub: { ja: "高すぎる", en: "too expensive", ko: "너무 비싸다", zh: "太贵了", es: "demasiado caro" } },
+            { text: "一点儿忙", pinyin: "yīdiǎnr máng", sub: { ja: "少し忙しい", en: "a little busy", ko: "조금 바쁘다", zh: "有点忙", es: "un poco ocupado" } }
           ]
         },
         es: {
           S: [
-            { text: "Yo", sub: { ja: "私は", en: "I", ko: "나는" } },
-            { text: "Esto", sub: { ja: "これは", en: "This", ko: "이것은" } },
-            { text: "Eso", sub: { ja: "それは", en: "That", ko: "그것은" } },
-            { text: "La comida", sub: { ja: "その料理は", en: "The food", ko: "그 음식은" } },
-            { text: "Nosotros", sub: { ja: "私たちは", en: "We", ko: "우리는" } }
+            { text: "Yo", sub: { ja: "私は", en: "I", ko: "나는", zh: "我", es: "Yo" } },
+            { text: "Esto", sub: { ja: "これは", en: "This", ko: "이것은", zh: "这个", es: "Esto" } },
+            { text: "Eso", sub: { ja: "それは", en: "That", ko: "그것은", zh: "那个", es: "Eso" } },
+            { text: "La comida", sub: { ja: "その料理は", en: "The food", ko: "그 음식은", zh: "食物 / 菜", es: "La comida" } },
+            { text: "Nosotros", sub: { ja: "私たちは", en: "We", ko: "우리는", zh: "我们", es: "Nosotros" } }
           ],
           V: [
-            { text: "es / está", sub: { ja: "〜である／〜にある", en: "is (ser/estar)", ko: "~이다 / ~에 있다" } },
-            { text: "parece", sub: { ja: "〜に見える", en: "seems / looks", ko: "~처럼 보이다" } },
-            { text: "tiene", sub: { ja: "〜を持っている", en: "has", ko: "~을/를 가지고 있다" } },
-            { text: "me gusta", sub: { ja: "〜が気に入っている", en: "I like", ko: "~이/가 마음에 들다" } },
-            { text: "creo que", sub: { ja: "〜だと思う", en: "I think that", ko: "~라고 생각하다" } }
+            { text: "es / está", sub: { ja: "〜である／〜にある", en: "is (ser/estar)", ko: "~이다 / ~에 있다", zh: "是 / 在", es: "es / está" } },
+            { text: "parece", sub: { ja: "〜に見える", en: "seems / looks", ko: "~처럼 보이다", zh: "看起来", es: "parece" } },
+            { text: "tiene", sub: { ja: "〜を持っている", en: "has", ko: "~을/를 가지고 있다", zh: "有", es: "tiene" } },
+            { text: "me gusta", sub: { ja: "〜が気に入っている", en: "I like", ko: "~이/가 마음에 들다", zh: "我喜欢", es: "me gusta" } },
+            { text: "creo que", sub: { ja: "〜だと思う", en: "I think that", ko: "~라고 생각하다", zh: "我觉得", es: "creo que" } }
           ],
           O: [
-            { text: "este lugar", sub: { ja: "この場所", en: "this place", ko: "이곳" } },
-            { text: "la comida japonesa", sub: { ja: "日本食", en: "Japanese food", ko: "일식" } },
-            { text: "una pregunta", sub: { ja: "質問", en: "a question", ko: "질문" } },
-            { text: "un poco de tiempo", sub: { ja: "少しの時間", en: "a little time", ko: "약간의 시간" } },
-            { text: "tu idea", sub: { ja: "あなたのアイデア", en: "your idea", ko: "너의 아이디어" } }
+            { text: "este lugar", sub: { ja: "この場所", en: "this place", ko: "이곳", zh: "这个地方", es: "este lugar" } },
+            { text: "la comida japonesa", sub: { ja: "日本食", en: "Japanese food", ko: "일식", zh: "日本菜", es: "la comida japonesa" } },
+            { text: "una pregunta", sub: { ja: "質問", en: "a question", ko: "질문", zh: "一个问题", es: "una pregunta" } },
+            { text: "un poco de tiempo", sub: { ja: "少しの時間", en: "a little time", ko: "약간의 시간", zh: "一点时间", es: "un poco de tiempo" } },
+            { text: "tu idea", sub: { ja: "あなたのアイデア", en: "your idea", ko: "너의 아이디어", zh: "你的想法", es: "tu idea" } }
           ],
           C: [
-            { text: "muy bueno.", sub: { ja: "とても良い", en: "very good", ko: "아주 좋다" } },
-            { text: "delicioso.", sub: { ja: "おいしい", en: "delicious", ko: "맛있다" } },
-            { text: "muy interesante.", sub: { ja: "とても面白い", en: "very interesting", ko: "아주 재미있다" } },
-            { text: "un poco ocupado.", sub: { ja: "少し忙しい", en: "a little busy", ko: "조금 바쁘다" } },
-            { text: "aquí.", sub: { ja: "ここで", en: "here", ko: "여기" } }
+            { text: "muy bueno.", sub: { ja: "とても良い", en: "very good", ko: "아주 좋다", zh: "很好", es: "muy bueno" } },
+            { text: "delicioso.", sub: { ja: "おいしい", en: "delicious", ko: "맛있다", zh: "好吃", es: "delicioso" } },
+            { text: "muy interesante.", sub: { ja: "とても面白い", en: "very interesting", ko: "아주 재미있다", zh: "很有趣", es: "muy interesante" } },
+            { text: "un poco ocupado.", sub: { ja: "少し忙しい", en: "a little busy", ko: "조금 바쁘다", zh: "有点忙", es: "un poco ocupado" } },
+            { text: "aquí.", sub: { ja: "ここで", en: "here", ko: "여기", zh: "在这里", es: "aquí" } }
           ]
         },
         ko: {
           S: [
-            { text: "저는", sub: { ja: "私は", en: "I", ko: "저는" } },
-            { text: "이것은", sub: { ja: "これは", en: "This", ko: "이것은" } },
-            { text: "그것은", sub: { ja: "それは", en: "That", ko: "그것은" } },
-            { text: "이 음식은", sub: { ja: "この料理は", en: "This food", ko: "이 음식은" } },
-            { text: "여기는", sub: { ja: "ここは", en: "Here", ko: "여기는" } },
-            { text: "우리는", sub: { ja: "私たちは", en: "We", ko: "우리는" } }
+            { text: "저는", sub: { ja: "私は", en: "I", ko: "저는", zh: "我", es: "Yo" } },
+            { text: "이것은", sub: { ja: "これは", en: "This", ko: "이것은", zh: "这个", es: "Esto" } },
+            { text: "그것은", sub: { ja: "それは", en: "That", ko: "그것은", zh: "那个", es: "Eso" } },
+            { text: "이 음식은", sub: { ja: "この料理は", en: "This food", ko: "이 음식은", zh: "这盘菜", es: "Esta comida" } },
+            { text: "여기는", sub: { ja: "ここは", en: "Here", ko: "여기는", zh: "这里", es: "Aquí" } },
+            { text: "우리는", sub: { ja: "私たちは", en: "We", ko: "우리는", zh: "我们", es: "Nosotros" } }
           ],
           V: [
-            { text: "이에요 / 예요", sub: { ja: "〜です(指定)", en: "it is (polite)", ko: "~이에요 / 예요" } },
-            { text: "같아요", sub: { ja: "〜のように見えます", en: "seems / looks like", ko: "~같아요" } },
-            { text: "있어요", sub: { ja: "〜があります・います", en: "there is / have", ko: "~있어요" } },
-            { text: "좋아해요", sub: { ja: "〜が好きです", en: "like", ko: "~좋아해요" } },
-            { text: "생각해요", sub: { ja: "〜と思います", en: "think", ko: "~생각해요" } },
-            { text: "맛있어요", sub: { ja: "おいしいです", en: "delicious", ko: "~맛있어요" } }
+            { text: "이에요 / 예요", sub: { ja: "〜です(指定)", en: "it is (polite)", ko: "~이에요 / 예요", zh: "是（礼貌）", es: "es / soy (cortés)" } },
+            { text: "같아요", sub: { ja: "〜のように見えます", en: "seems / looks like", ko: "~같아요", zh: "好像 / 看起来", es: "parece" } },
+            { text: "있어요", sub: { ja: "〜があります・います", en: "there is / have", ko: "~있어요", zh: "有 / 在", es: "hay / tengo" } },
+            { text: "좋아해요", sub: { ja: "〜が好きです", en: "like", ko: "~좋아해요", zh: "喜欢", es: "me gusta" } },
+            { text: "생각해요", sub: { ja: "〜と思います", en: "think", ko: "~생각해요", zh: "我认为", es: "pienso / creo" } },
+            { text: "맛있어요", sub: { ja: "おいしいです", en: "delicious", ko: "~맛있어요", zh: "好吃", es: "está rico" } }
           ],
           O: [
-            { text: "이곳을", sub: { ja: "この場所を", en: "this place", ko: "이곳을" } },
-            { text: "한식을", sub: { ja: "韓国料理を", en: "Korean food", ko: "한식을" } },
-            { text: "질문이", sub: { ja: "質問が", en: "a question", ko: "질문이" } },
-            { text: "시간이", sub: { ja: "時間が", en: "time", ko: "시간이" } },
-            { text: "그 아이디어가", sub: { ja: "そのアイデアが", en: "that idea", ko: "그 아이디어가" } }
+            { text: "이곳을", sub: { ja: "この場所を", en: "this place", ko: "이곳을", zh: "这个地方", es: "este lugar" } },
+            { text: "한식을", sub: { ja: "韓国料理を", en: "Korean food", ko: "한식을", zh: "韩国菜", es: "comida coreana" } },
+            { text: "질문이", sub: { ja: "質問が", en: "a question", ko: "질문이", zh: "问题", es: "una pregunta" } },
+            { text: "시간이", sub: { ja: "時間が", en: "time", ko: "시간이", zh: "时间", es: "tiempo" } },
+            { text: "그 아이디어가", sub: { ja: "そのアイデアが", en: "that idea", ko: "그 아이디어가", zh: "那个想法", es: "esa idea" } }
           ],
           C: [
-            { text: "정말 좋아요.", sub: { ja: "とても良いです", en: "really good", ko: "정말 좋아요." } },
-            { text: "진짜 맛있어요.", sub: { ja: "すごくおいしいです", en: "so delicious", ko: "진짜 맛있어요." } },
-            { text: "너무 재미있어요.", sub: { ja: "とても面白いです", en: "very fun", ko: "너무 재미있어요." } },
-            { text: "조금 바빠요.", sub: { ja: "少し忙しいです", en: "a bit busy", ko: "조금 바빠요." } },
-            { text: "여기에", sub: { ja: "ここに", en: "here", ko: "여기에" } },
-            { text: "아주 많이", sub: { ja: "とても・すごく", en: "very much", ko: "아주 많이" } }
+            { text: "정말 좋아요.", sub: { ja: "とても良いです", en: "really good", ko: "정말 좋아요.", zh: "真好", es: "está muy bien" } },
+            { text: "진짜 맛있어요.", sub: { ja: "すごくおいしいです", en: "so delicious", ko: "진짜 맛있어요.", zh: "太好吃了", es: "está riquísimo" } },
+            { text: "너무 재미있어요.", sub: { ja: "とても面白いです", en: "very fun", ko: "너무 재미있어요.", zh: "太有趣了", es: "es muy divertido" } },
+            { text: "조금 바빠요.", sub: { ja: "少し忙しいです", en: "a bit busy", ko: "조금 바빠요.", zh: "有点忙", es: "estoy algo ocupado/a" } },
+            { text: "여기에", sub: { ja: "ここに", en: "here", ko: "여기에", zh: "在这里", es: "aquí" } },
+            { text: "아주 많이", sub: { ja: "とても・すごく", en: "very much", ko: "아주 많이", zh: "非常多", es: "muchísimo" } }
           ]
         }
       },
       if_clause: {
-        label: { ja: "もし～なら (If / Si...)", en: "If Clauses (If / Si...)", ko: "만약 ~라면 (조건문)" },
+        label: {
+          ja: "もし～なら (If / Si...)",
+          en: "If Clauses (If / Si...)",
+          ko: "만약 ~라면 (조건문)",
+          zh: "如果…… (If / Si...)",
+          es: "Condicionales (If / Si...)"
+        },
         en: {
           S: [
-            { text: "If you", sub: { ja: "もしあなたが", en: "If you", ko: "만약 네가/당신이" } },
-            { text: "If I", sub: { ja: "もし私が", en: "If I", ko: "만약 내가/제가" } },
-            { text: "If we", sub: { ja: "もし私たちが", en: "If we", ko: "만약 우리가" } },
-            { text: "If it", sub: { ja: "もしそれが", en: "If it", ko: "만약 그것이" } }
+            { text: "If you", sub: { ja: "もしあなたが", en: "If you", ko: "만약 네가/당신이", zh: "如果你", es: "Si tú" } },
+            { text: "If I", sub: { ja: "もし私が", en: "If I", ko: "만약 내가/제가", zh: "如果我", es: "Si yo" } },
+            { text: "If we", sub: { ja: "もし私たちが", en: "If we", ko: "만약 우리가", zh: "如果我们", es: "Si nosotros" } },
+            { text: "If it", sub: { ja: "もしそれが", en: "If it", ko: "만약 그것이", zh: "如果是", es: "Si es / Si ello" } }
           ],
           V: [
-            { text: "have", sub: { ja: "持っているなら", en: "have", ko: "가지고 있다면" } },
-            { text: "need", sub: { ja: "必要とするなら", en: "need", ko: "필요하다면" } },
-            { text: "want to go to", sub: { ja: "〜へ行きたいなら", en: "want to go to", ko: "~에 가고 싶다면" } },
-            { text: "are", sub: { ja: "〜の状態なら", en: "are", ko: "~이라면" } }
+            { text: "have", sub: { ja: "持っているなら", en: "have", ko: "가지고 있다면", zh: "有", es: "tienes" } },
+            { text: "need", sub: { ja: "必要とするなら", en: "need", ko: "필요하다면", zh: "需要", es: "necesitas" } },
+            { text: "want to go to", sub: { ja: "〜へ行きたいなら", en: "want to go to", ko: "~에 가고 싶다면", zh: "想去", es: "quieres ir a" } },
+            { text: "are", sub: { ja: "〜の状態なら", en: "are", ko: "~이라면", zh: "是 / 在", es: "estás" } }
           ],
           O: [
-            { text: "any questions,", sub: { ja: "何か質問が", en: "any questions", ko: "질문이" } },
-            { text: "help,", sub: { ja: "助けが", en: "help", ko: "도움이" } },
-            { text: "that restaurant,", sub: { ja: "そのレストランへ", en: "that restaurant", ko: "그 식당에" } },
-            { text: "more time,", sub: { ja: "もっと時間が", en: "more time", ko: "시간이 더" } }
+            { text: "any questions,", sub: { ja: "何か質問が", en: "any questions", ko: "질문이", zh: "有什么问题", es: "alguna pregunta" } },
+            { text: "help,", sub: { ja: "助けが", en: "help", ko: "도움이", zh: "帮忙 / 帮助", es: "ayuda" } },
+            { text: "that restaurant,", sub: { ja: "そのレストランへ", en: "that restaurant", ko: "그 식당에", zh: "那家餐厅", es: "ese restaurante" } },
+            { text: "more time,", sub: { ja: "もっと時間が", en: "more time", ko: "시간이 더", zh: "更多时间", es: "más tiempo" } }
           ],
           C: [
-            { text: "free today,", sub: { ja: "今日暇なら", en: "free today", ko: "오늘 시간이 있다면" } },
-            { text: "please let me know.", sub: { ja: "私に教えてください", en: "please let me know", ko: "알려 주세요." } },
-            { text: "we can go together.", sub: { ja: "一緒に行けます", en: "we can go together", ko: "같이 갈 수 있어요." } },
-            { text: "I will help you.", sub: { ja: "私が手伝います", en: "I will help you", ko: "제가 도와줄게요." } }
+            { text: "free today,", sub: { ja: "今日暇なら", en: "free today", ko: "오늘 시간이 있다면", zh: "今天有空", es: "libre hoy" } },
+            { text: "please let me know.", sub: { ja: "私に教えてください", en: "please let me know", ko: "알려 주세요.", zh: "请告诉我", es: "por favor avísame" } },
+            { text: "we can go together.", sub: { ja: "一緒に行けます", en: "we can go together", ko: "같이 갈 수 있어요.", zh: "我们可以一起去", es: "podemos ir juntos" } },
+            { text: "I will help you.", sub: { ja: "私が手伝います", en: "I will help you", ko: "제가 도와줄게요.", zh: "我会帮你", es: "te ayudaré" } }
           ]
         },
         zh: {
           S: [
-            { text: "如果你", pinyin: "rúguǒ nǐ", sub: { ja: "もしあなたが", en: "If you", ko: "만약 네가" } },
-            { text: "如果我", pinyin: "rúguǒ wǒ", sub: { ja: "もし私が", en: "If I", ko: "만약 내가" } },
-            { text: "如果我们", pinyin: "rúguǒ wǒmen", sub: { ja: "もし私たちが", en: "If we", ko: "만약 우리가" } }
+            { text: "如果你", pinyin: "rúguǒ nǐ", sub: { ja: "もしあなたが", en: "If you", ko: "만약 네가", zh: "如果你", es: "Si tú" } },
+            { text: "如果我", pinyin: "rúguǒ wǒ", sub: { ja: "もし私が", en: "If I", ko: "만약 내가", zh: "如果我", es: "Si yo" } },
+            { text: "如果我们", pinyin: "rúguǒ wǒmen", sub: { ja: "もし私たちが", en: "If we", ko: "만약 우리가", zh: "如果我们", es: "Si nosotros" } }
           ],
           V: [
-            { text: "有", pinyin: "yǒu", sub: { ja: "〜があるなら", en: "have", ko: "~이 있다면" } },
-            { text: "需要", pinyin: "xūyào", sub: { ja: "〜が必要なら", en: "need", ko: "~이 필요하다면" } },
-            { text: "想去", pinyin: "xiǎng qù", sub: { ja: "〜へ行きたいなら", en: "want to go", ko: "~에 가고 싶다면" } }
+            { text: "有", pinyin: "yǒu", sub: { ja: "〜があるなら", en: "have", ko: "~이 있다면", zh: "有", es: "tienes" } },
+            { text: "需要", pinyin: "xūyào", sub: { ja: "〜が必要なら", en: "need", ko: "~이 필요하다면", zh: "需要", es: "necesitas" } },
+            { text: "想去", pinyin: "xiǎng qù", sub: { ja: "〜へ行きたいなら", en: "want to go", ko: "~에 가고 싶다면", zh: "想去", es: "quieres ir" } }
           ],
           O: [
-            { text: "时间", pinyin: "shíjiān", sub: { ja: "時間", en: "time", ko: "시간" } },
-            { text: "帮忙", pinyin: "bāngmáng", sub: { ja: "手伝い", en: "help", ko: "도움" } },
-            { text: "那个地方", pinyin: "nàge dìfang", sub: { ja: "あの場所", en: "that place", ko: "그곳" } }
+            { text: "时间", pinyin: "shíjiān", sub: { ja: "時間", en: "time", ko: "시간", zh: "时间", es: "tiempo" } },
+            { text: "帮忙", pinyin: "bāngmáng", sub: { ja: "手伝い", en: "help", ko: "도움", zh: "帮忙", es: "ayuda" } },
+            { text: "那个地方", pinyin: "nàge dìfang", sub: { ja: "あの場所", en: "that place", ko: "그곳", zh: "那个地方", es: "ese lugar" } }
           ],
           C: [
-            { text: "的话，请告诉我。", pinyin: "de huà, qǐng gàosu wǒ.", sub: { ja: "〜なら、教えてください", en: "if so, tell me", ko: "~라면 알려 주세요." } },
-            { text: "我们一起去吧。", pinyin: "wǒmen yīqǐ qù ba.", sub: { ja: "一緒に行きましょう", en: "let's go together", ko: "함께 가요." } },
-            { text: "方便的话", pinyin: "fāngbiàn de huà", sub: { ja: "都合がよければ", en: "if convenient", ko: "편리하다면" } }
+            { text: "的话，请告诉我。", pinyin: "de huà, qǐng gàosu wǒ.", sub: { ja: "〜なら、教えてください", en: "if so, tell me", ko: "~라면 알려 주세요.", zh: "的话，请告诉我", es: "si es así, avísame" } },
+            { text: "我们一起去吧。", pinyin: "wǒmen yīqǐ qù ba.", sub: { ja: "一緒に行きましょう", en: "let's go together", ko: "함께 가요.", zh: "我们一起去吧", es: "vamos juntos" } },
+            { text: "方便的话", pinyin: "fāngbiàn de huà", sub: { ja: "都合がよければ", en: "if convenient", ko: "편리하다면", zh: "如果方便的话", es: "si te queda bien" } }
           ]
         },
         es: {
           S: [
-            { text: "Si tú", sub: { ja: "もしあなたが", en: "If you", ko: "만약 네가" } },
-            { text: "Si yo", sub: { ja: "もし私が", en: "If I", ko: "만약 내가" } },
-            { text: "Si nosotros", sub: { ja: "もし私たちが", en: "If we", ko: "만약 우리가" } }
+            { text: "Si tú", sub: { ja: "もしあなたが", en: "If you", ko: "만약 네가", zh: "如果你", es: "Si tú" } },
+            { text: "Si yo", sub: { ja: "もし私が", en: "If I", ko: "만약 내가", zh: "如果我", es: "Si yo" } },
+            { text: "Si nosotros", sub: { ja: "もし私たちが", en: "If we", ko: "만약 우리가", zh: "如果我们", es: "Si nosotros" } }
           ],
           V: [
-            { text: "tienes", sub: { ja: "持っているなら", en: "have", ko: "가지고 있다면" } },
-            { text: "necesitas", sub: { ja: "必要とするなら", en: "need", ko: "필요하다면" } },
-            { text: "quieres ir a", sub: { ja: "〜へ行きたいなら", en: "want to go to", ko: "~에 가고 싶다면" } },
-            { text: "estás libre", sub: { ja: "暇なら", en: "are free", ko: "시간이 있다면" } }
+            { text: "tienes", sub: { ja: "持っているなら", en: "have", ko: "가지고 있다면", zh: "有", es: "tienes" } },
+            { text: "necesitas", sub: { ja: "必要とするなら", en: "need", ko: "필요하다면", zh: "需要", es: "necesitas" } },
+            { text: "quieres ir a", sub: { ja: "〜へ行きたいなら", en: "want to go to", ko: "~에 가고 싶다면", zh: "想去", es: "quieres ir a" } },
+            { text: "estás libre", sub: { ja: "暇なら", en: "are free", ko: "시간이 있다면", zh: "有空", es: "estás libre" }
           ],
           O: [
-            { text: "tiempo,", sub: { ja: "時間が", en: "time", ko: "시간이" } },
-            { text: "ayuda,", sub: { ja: "助けが", en: "help", ko: "도움이" } },
-            { text: "ese restaurante,", sub: { ja: "そのレストランへ", en: "that restaurant", ko: "그 식당에" } }
+            { text: "tiempo,", sub: { ja: "時間が", en: "time", ko: "시간이", zh: "时间", es: "tiempo" } },
+            { text: "ayuda,", sub: { ja: "助けが", en: "help", ko: "도움이", zh: "帮助", es: "ayuda" } },
+            { text: "ese restaurante,", sub: { ja: "そのレストランへ", en: "that restaurant", ko: "그 식당에", zh: "那家餐厅", es: "ese restaurante" } }
           ],
           C: [
-            { text: "avísame, por favor.", sub: { ja: "教えてください", en: "please let me know", ko: "알려 주세요." } },
-            { text: "podemos ir juntos.", sub: { ja: "一緒に行けます", en: "we can go together", ko: "함께 갈 수 있어요." } },
-            { text: "te ayudo.", sub: { ja: "私が手伝います", en: "I'll help you", ko: "내가 도와줄게요." } }
+            { text: "avísame, por favor.", sub: { ja: "教えてください", en: "please let me know", ko: "알려 주세요.", zh: "请告诉我", es: "avísame, por favor" } },
+            { text: "podemos ir juntos.", sub: { ja: "一緒に行けます", en: "we can go together", ko: "같이 갈 수 있어요.", zh: "我们可以一起去", es: "podemos ir juntos" } },
+            { text: "te ayudo.", sub: { ja: "私が手伝います", en: "I'll help you", ko: "내가 도와줄게요.", zh: "我来帮你", es: "te ayudo" } }
           ]
         },
         ko: {
           S: [
-            { text: "만약 시간이", sub: { ja: "もし時間が", en: "If time", ko: "만약 시간이" } },
-            { text: "제가", sub: { ja: "私が", en: "If I", ko: "제가" } },
-            { text: "우리가", sub: { ja: "私たちが", en: "If we", ko: "우리가" } },
-            { text: "오늘 한가하시면", sub: { ja: "今日お時間があれば", en: "If you're free today", ko: "오늘 한가하시면" } }
+            { text: "만약 시간이", sub: { ja: "もし時間が", en: "If time", ko: "만약 시간이", zh: "如果时间", es: "Si hay tiempo" } },
+            { text: "제가", sub: { ja: "私が", en: "If I", ko: "제가", zh: "如果我", es: "Si yo" } },
+            { text: "우리가", sub: { ja: "私たちが", en: "If we", ko: "우리가", zh: "如果我们", es: "Si nosotros" } },
+            { text: "오늘 한가하시면", sub: { ja: "今日お時間があれば", en: "If you're free today", ko: "오늘 한가하시면", zh: "如果今天有空", es: "Si estás libre hoy" } }
           ],
           V: [
-            { text: "있다면", sub: { ja: "あるなら", en: "exist / have", ko: "있다면" } },
-            { text: "필요하다면", sub: { ja: "必要なら", en: "needed", ko: "필요하다면" } },
-            { text: "가고 싶다면", sub: { ja: "行きたいなら", en: "want to go", ko: "가고 싶다면" } },
-            { text: "괜찮다면", sub: { ja: "大丈夫なら", en: "okay", ko: "괜찮다면" } }
+            { text: "있다면", sub: { ja: "あるなら", en: "exist / have", ko: "있다면", zh: "有", es: "hay / tienes" } },
+            { text: "필요하다면", sub: { ja: "必要なら", en: "needed", ko: "필요하다면", zh: "需要", es: "necesitas" } },
+            { text: "가고 싶다면", sub: { ja: "行きたいなら", en: "want to go", ko: "가고 싶다면", zh: "想去", es: "quieres ir" } },
+            { text: "괜찮다면", sub: { ja: "大丈夫なら", en: "okay", ko: "괜찮다면", zh: "如果可以", es: "si está bien" } }
           ],
           O: [
-            { text: "질문을", sub: { ja: "質問を", en: "a question", ko: "질문을" } },
-            { text: "도움이", sub: { ja: "助けが", en: "help", ko: "도움이" } },
-            { text: "그 식당에", sub: { ja: "そのお店に", en: "to that restaurant", ko: "그 식당에" } },
-            { text: "여유가", sub: { ja: "余裕が", en: "room / time", ko: "여유가" } }
+            { text: "질문을", sub: { ja: "質問を", en: "a question", ko: "질문을", zh: "问题", es: "una pregunta" } },
+            { text: "도움이", sub: { ja: "助けが", en: "help", ko: "도움이", zh: "帮助", es: "ayuda" } },
+            { text: "그 식당에", sub: { ja: "そのお店に", en: "to that restaurant", ko: "그 식당에", zh: "去那家店", es: "a ese restaurante" } },
+            { text: "여유가", sub: { ja: "余裕が", en: "room / time", ko: "여유가", zh: "空余 / 时间", es: "margen / tiempo" } }
           ],
           C: [
-            { text: "알려 주세요.", sub: { ja: "教えてください", en: "please tell me", ko: "알려 주세요." } },
-            { text: "같이 갈 수 있어요.", sub: { ja: "一緒に行けます", en: "we can go together", ko: "같이 갈 수 있어요." } },
-            { text: "제가 도와드릴게요.", sub: { ja: "私が手伝います", en: "I'll help you", ko: "제가 도와드릴게요." } },
-            { text: "연락 주세요.", sub: { ja: "連絡してください", en: "please contact me", ko: "연락 주세요." } }
+            { text: "알려 주세요.", sub: { ja: "教えてください", en: "please tell me", ko: "알려 주세요.", zh: "请告诉我", es: "avísame, por favor" } },
+            { text: "같이 갈 수 있어요.", sub: { ja: "一緒に行けます", en: "we can go together", ko: "같이 갈 수 있어요.", zh: "可以一起去", es: "podemos ir juntos" } },
+            { text: "제가 도와드릴게요.", sub: { ja: "私が手伝います", en: "I'll help you", ko: "제가 도와드릴게요.", zh: "我来帮你", es: "te ayudo" } },
+            { text: "연락 주세요.", sub: { ja: "連絡してください", en: "please contact me", ko: "연락 주세요.", zh: "请联系我", es: "contáctame, por favor" } }
           ]
         }
       },
       can_i: {
-        label: { ja: "お願い・許可 (Can / ¿Puedes...)", en: "Requests & Can (Can / ¿Puedes...)", ko: "부탁·허락 (~할 수 있나요?)" },
+        label: {
+          ja: "お願い・許可 (Can / ¿Puedes...)",
+          en: "Requests & Can (Can / ¿Puedes...)",
+          ko: "부탁·허락 (~할 수 있나요?)",
+          zh: "请求与许可 (Can / ¿Puedes...)",
+          es: "Peticiones y Permiso (Can / ¿Puedes...)"
+        },
         en: {
           S: [
-            { text: "Can I", sub: { ja: "私は〜できますか", en: "Can I...?", ko: "제가 ~할 수 있을까요?" } },
-            { text: "Could I", sub: { ja: "〜してもよろしいですか", en: "Could I...?", ko: "~해도 될까요?" } },
-            { text: "Can you", sub: { ja: "あなたは〜できますか", en: "Can you...?", ko: "~해 줄 수 있나요?" } },
-            { text: "Could you", sub: { ja: "〜していただけますか", en: "Could you...?", ko: "~해 주실 수 있나요?" } }
+            { text: "Can I", sub: { ja: "私は〜できますか", en: "Can I...?", ko: "제가 ~할 수 있을까요?", zh: "我可以……吗？", es: "¿Puedo...?" } },
+            { text: "Could I", sub: { ja: "〜してもよろしいですか", en: "Could I...?", ko: "~해도 될까요?", zh: "我可以……吗（礼貌）？", es: "¿Podría...?" } },
+            { text: "Can you", sub: { ja: "あなたは〜できますか", en: "Can you...?", ko: "~해 줄 수 있나요?", zh: "你能……吗？", es: "¿Puedes...?" } },
+            { text: "Could you", sub: { ja: "〜していただけますか", en: "Could you...?", ko: "~해 주실 수 있나요?", zh: "能请你……吗？", es: "¿Podrías...?" } }
           ],
           V: [
-            { text: "have", sub: { ja: "〜をもらう", en: "have / get", ko: "~을/를 받다" } },
-            { text: "get", sub: { ja: "〜を手に入れる", en: "get", ko: "~을/를 얻다" } },
-            { text: "tell me", sub: { ja: "私に教える", en: "tell me", ko: "알려 주다" } },
-            { text: "show me", sub: { ja: "私に見せる", en: "show me", ko: "보여 주다" } },
-            { text: "take", sub: { ja: "〜を撮る・取る", en: "take", ko: "~을/를 찍다·가져가다" } }
+            { text: "have", sub: { ja: "〜をもらう", en: "have / get", ko: "~을/를 받다", zh: "拿 / 要", es: "tener / tomar" } },
+            { text: "get", sub: { ja: "〜を手に入れる", en: "get", ko: "~을/를 얻다", zh: "得到 / 拿", es: "conseguir / obtener" } },
+            { text: "tell me", sub: { ja: "私に教える", en: "tell me", ko: "알려 주다", zh: "告诉我", es: "decirme" } },
+            { text: "show me", sub: { ja: "私に見せる", en: "show me", ko: "보여 주다", zh: "给我看", es: "mostrarme" } },
+            { text: "take", sub: { ja: "〜を撮る・取る", en: "take", ko: "~을/를 찍다·가져가다", zh: "拍 / 拿", es: "tomar / sacar" } }
           ],
           O: [
-            { text: "the menu", sub: { ja: "メニューを", en: "the menu", ko: "메뉴판을" } },
-            { text: "a glass of water", sub: { ja: "お水を一杯", en: "a glass of water", ko: "물 한 잔을" } },
-            { text: "the check", sub: { ja: "お会計を", en: "the check", ko: "계산서를" } },
-            { text: "the Wi-Fi password", sub: { ja: "Wi-Fiパスワードを", en: "the Wi-Fi password", ko: "와이파이 비밀번호를" } },
-            { text: "a photo of us", sub: { ja: "私たちの写真を", en: "a photo of us", ko: "우리 사진을" } }
+            { text: "the menu", sub: { ja: "メニューを", en: "the menu", ko: "메뉴판을", zh: "菜单", es: "el menú" } },
+            { text: "a glass of water", sub: { ja: "お水を一杯", en: "a glass of water", ko: "물 한 잔을", zh: "一杯水", es: "un vaso de agua" } },
+            { text: "the check", sub: { ja: "お会計を", en: "the check", ko: "계산서를", zh: "账单 / 结账", es: "la cuenta" } },
+            { text: "the Wi-Fi password", sub: { ja: "Wi-Fiパスワードを", en: "the Wi-Fi password", ko: "와이파이 비밀번호를", zh: "Wi-Fi密码", es: "la contraseña del Wi-Fi" } },
+            { text: "a photo of us", sub: { ja: "私たちの写真を", en: "a photo of us", ko: "우리 사진을", zh: "我们的合影", es: "una foto nuestra" } }
           ],
           C: [
-            { text: "please?", sub: { ja: "お願いしますか？", en: "please?", ko: "제발요?" } },
-            { text: "right now?", sub: { ja: "今すぐ？", en: "right now?", ko: "지금 바로?" } },
-            { text: "for here?", sub: { ja: "店内飲食で？", en: "for here?", ko: "매장에서 드시나요?" } },
-            { text: "to go?", sub: { ja: "持ち帰りで？", en: "to go?", ko: "포장하시나요?" } }
+            { text: "please?", sub: { ja: "お願いしますか？", en: "please?", ko: "제발요?", zh: "请", es: "¿por favor?" } },
+            { text: "right now?", sub: { ja: "今すぐ？", en: "right now?", ko: "지금 바로?", zh: "现在马上", es: "¿ahora mismo?" } },
+            { text: "for here?", sub: { ja: "店内飲食で？", en: "for here?", ko: "매장에서 드시나요?", zh: "堂食", es: "¿para comer aquí?" } },
+            { text: "to go?", sub: { ja: "持ち帰りで？", en: "to go?", ko: "포장하시나요?", zh: "外带 / 打包", es: "¿para llevar?" } }
           ]
         },
         zh: {
           S: [
-            { text: "我可以", pinyin: "wǒ kěyǐ", sub: { ja: "私は〜できますか", en: "Can I...?", ko: "제가 ~해도 될까요?" } },
-            { text: "你可以", pinyin: "nǐ kěyǐ", sub: { ja: "あなたは〜できますか", en: "Can you...?", ko: "~해 줄 수 있나요?" } },
-            { text: "请", pinyin: "qǐng", sub: { ja: "どうか（依頼）", en: "please (request)", ko: "부탁합니다(요청)" } }
+            { text: "我可以", pinyin: "wǒ kěyǐ", sub: { ja: "私は〜できますか", en: "Can I...?", ko: "제가 ~해도 될까요?", zh: "我可以", es: "¿Puedo...?" } },
+            { text: "你可以", pinyin: "nǐ kěyǐ", sub: { ja: "あなたは〜できますか", en: "Can you...?", ko: "~해 줄 수 있나요?", zh: "你可以", es: "¿Puedes...?" } },
+            { text: "请", pinyin: "qǐng", sub: { ja: "どうか（依頼）", en: "please (request)", ko: "부탁합니다(요청)", zh: "请", es: "Por favor" } }
           ],
           V: [
-            { text: "要", pinyin: "yào", sub: { ja: "〜をもらう", en: "ask for / order", ko: "~을/를 주문하다·받다" } },
-            { text: "给我", pinyin: "gěi wǒ", sub: { ja: "私にくれる", en: "give me", ko: "나에게 주다" } },
-            { text: "告诉", pinyin: "gàosu", sub: { ja: "教える", en: "tell", ko: "알려 주다" } },
-            { text: "帮我拍", pinyin: "bāng wǒ pāi", sub: { ja: "私のために撮る", en: "take a photo for me", ko: "찍어 주다" } }
+            { text: "要", pinyin: "yào", sub: { ja: "〜をもらう", en: "ask for / order", ko: "~을/를 주문하다·받다", zh: "要 / 点", es: "pedir" } },
+            { text: "给我", pinyin: "gěi wǒ", sub: { ja: "私にくれる", en: "give me", ko: "나에게 주다", zh: "给我", es: "darme" } },
+            { text: "告诉", pinyin: "gàosu", sub: { ja: "教える", en: "tell", ko: "알려 주다", zh: "告诉", es: "decir" } },
+            { text: "帮我拍", pinyin: "bāng wǒ pāi", sub: { ja: "私のために撮る", en: "take a photo for me", ko: "찍어 주다", zh: "帮我拍", es: "sacarme una foto" } }
           ],
           O: [
-            { text: "菜单", pinyin: "càidān", sub: { ja: "メニュー", en: "menu", ko: "메뉴판" } },
-            { text: "一杯水", pinyin: "yī bēi shuǐ", sub: { ja: "お水を一杯", en: "a glass of water", ko: "물 한 잔" } },
-            { text: "Wi-Fi密码", pinyin: "Wi-Fi mìmǎ", sub: { ja: "Wi-Fiパスワード", en: "Wi-Fi password", ko: "와이파이 비밀번호" } },
-            { text: "一张照片", pinyin: "yī zhāng zhàopiàn", sub: { ja: "一枚の写真", en: "a photo", ko: "사진 한 장" } }
+            { text: "菜单", pinyin: "càidān", sub: { ja: "メニュー", en: "menu", ko: "메뉴판", zh: "菜单", es: "el menú" } },
+            { text: "一杯水", pinyin: "yī bēi shuǐ", sub: { ja: "お水を一杯", en: "a glass of water", ko: "물 한 잔", zh: "一杯水", es: "un vaso de agua" } },
+            { text: "Wi-Fi密码", pinyin: "Wi-Fi mìmǎ", sub: { ja: "Wi-Fiパスワード", en: "Wi-Fi password", ko: "와이파이 비밀번호", zh: "Wi-Fi密码", es: "la contraseña del Wi-Fi" } },
+            { text: "一张照片", pinyin: "yī zhāng zhàopiàn", sub: { ja: "一枚の写真", en: "a photo", ko: "사진 한 장", zh: "一张照片", es: "una foto" } }
           ],
           C: [
-            { text: "吗？", pinyin: "ma?", sub: { ja: "〜ですか？", en: "question marker", ko: "~인가요?" } },
-            { text: "一下。", pinyin: "yīxià.", sub: { ja: "ちょっと", en: "a moment", ko: "잠깐" } },
-            { text: "打包。", pinyin: "dǎbāo.", sub: { ja: "持ち帰りで", en: "to go / pack up", ko: "포장으로" } }
+            { text: "吗？", pinyin: "ma?", sub: { ja: "〜ですか？", en: "question marker", ko: "~인가요?", zh: "吗？", es: "¿...?" } },
+            { text: "一下。", pinyin: "yīxià.", sub: { ja: "ちょっと", en: "a moment", ko: "잠깐", zh: "一下", es: "un momento" } },
+            { text: "打包。", pinyin: "dǎbāo.", sub: { ja: "持ち帰りで", en: "to go / pack up", ko: "포장으로", zh: "打包", es: "para llevar" } }
           ]
         },
         es: {
           S: [
-            { text: "¿Puedo", sub: { ja: "私は〜できますか？", en: "Can I...?", ko: "제가 ~할 수 있을까요?" } },
-            { text: "¿Puedes", sub: { ja: "あなたは〜できますか？", en: "Can you...?", ko: "~해 줄 수 있나요?" } },
-            { text: "¿Podrías", sub: { ja: "〜していただけますか？", en: "Could you...?", ko: "~해 주실 수 있나요?" } }
+            { text: "¿Puedo", sub: { ja: "私は〜できますか？", en: "Can I...?", ko: "제가 ~할 수 있을까요?", zh: "我可以……吗？", es: "¿Puedo...?" } },
+            { text: "¿Puedes", sub: { ja: "あなたは〜できますか？", en: "Can you...?", ko: "~해 줄 수 있나요?", zh: "你能……吗？", es: "¿Puedes...?" } },
+            { text: "¿Podrías", sub: { ja: "〜していただけますか？", en: "Could you...?", ko: "~해 주실 수 있나요?", zh: "能请你……吗？", es: "¿Podrías...?" } }
           ],
           V: [
-            { text: "pedir", sub: { ja: "注文する・頼む", en: "order / ask for", ko: "주문하다·부탁하다" } },
-            { text: "tener", sub: { ja: "もらう・持つ", en: "have / get", ko: "가지다·받다" } },
-            { text: "decirme", sub: { ja: "私に教える", en: "tell me", ko: "알려 주다" } },
-            { text: "sacar", sub: { ja: "撮る・出す", en: "take / get out", ko: "찍다·꺼내다" } }
+            { text: "pedir", sub: { ja: "注文する・頼む", en: "order / ask for", ko: "주문하다·부탁하다", zh: "点 / 要", es: "pedir" } },
+            { text: "tener", sub: { ja: "もらう・持つ", en: "have / get", ko: "가지다·받다", zh: "有 / 拿", es: "tener" } },
+            { text: "decirme", sub: { ja: "私に教える", en: "tell me", ko: "알려 주다", zh: "告诉我", es: "decirme" } },
+            { text: "sacar", sub: { ja: "撮る・出す", en: "take / get out", ko: "찍다·꺼내다", zh: "拍 / 拿", es: "sacar" } }
           ],
           O: [
-            { text: "el menú,", sub: { ja: "メニューを", en: "the menu", ko: "메뉴판을" } },
-            { text: "un vaso de agua,", sub: { ja: "お水を一杯", en: "a glass of water", ko: "물 한 잔을" } },
-            { text: "la cuenta,", sub: { ja: "お会計を", en: "the bill", ko: "계산서를" } },
-            { text: "una foto,", sub: { ja: "写真を", en: "a photo", ko: "사진을" } }
+            { text: "el menú,", sub: { ja: "メニューを", en: "the menu", ko: "메뉴판을", zh: "菜单", es: "el menú" } },
+            { text: "un vaso de agua,", sub: { ja: "お水を一杯", en: "a glass of water", ko: "물 한 잔을", zh: "一杯水", es: "un vaso de agua" } },
+            { text: "la cuenta,", sub: { ja: "お会計を", en: "the bill", ko: "계산서를", zh: "账单", es: "la cuenta" } },
+            { text: "una foto,", sub: { ja: "写真を", en: "a photo", ko: "사진을", zh: "照片", es: "una foto" } }
           ],
           C: [
-            { text: "por favor?", sub: { ja: "お願いしますか？", en: "please?", ko: "제발요?" } },
-            { text: "ahora mismo?", sub: { ja: "今すぐ？", en: "right now?", ko: "지금 바로?" } },
-            { text: "para llevar?", sub: { ja: "持ち帰りで？", en: "to go?", ko: "포장으로?" } }
+            { text: "por favor?", sub: { ja: "お願いしますか？", en: "please?", ko: "제발요?", zh: "请", es: "¿por favor?" } },
+            { text: "ahora mismo?", sub: { ja: "今すぐ？", en: "right now?", ko: "지금 바로?", zh: "现在马上", es: "¿ahora mismo?" } },
+            { text: "para llevar?", sub: { ja: "持ち帰りで？", en: "to go?", ko: "포장으로?", zh: "打包带走", es: "¿para llevar?" } }
           ]
         },
         ko: {
           S: [
-            { text: "제가", sub: { ja: "私が", en: "I", ko: "제가" } },
-            { text: "혹시", sub: { ja: "もしかして(丁寧導入)", en: "By any chance", ko: "혹시" } },
-            { text: "죄송하지만", sub: { ja: "すみませんが", en: "Sorry, but", ko: "죄송하지만" } },
-            { text: "여쭤봐도 될까요?", sub: { ja: "伺ってもいいですか？", en: "May I ask?", ko: "여쭤봐도 될까요?" } }
+            { text: "제가", sub: { ja: "私が", en: "I", ko: "제가", zh: "我", es: "Yo" } },
+            { text: "혹시", sub: { ja: "もしかして(丁寧導入)", en: "By any chance", ko: "혹시", zh: "或许 / 顺便", es: "Por si acaso" } },
+            { text: "죄송하지만", sub: { ja: "すみませんが", en: "Sorry, but", ko: "죄송하지만", zh: "不好意思", es: "Perdón, pero" } },
+            { text: "여쭤봐도 될까요?", sub: { ja: "伺ってもいいですか？", en: "May I ask?", ko: "여쭤봐도 될까요?", zh: "我可以问一下吗？", es: "¿Puedo preguntar?" } }
           ],
           V: [
-            { text: "받을 수 있을까요?", sub: { ja: "もらえますか？", en: "Can I get...?", ko: "받을 수 있을까요?" } },
-            { text: "알려 주실 수 있나요?", sub: { ja: "教えていただけますか？", en: "Could you tell me?", ko: "알려 주실 수 있나요?" } },
-            { text: "보여 주시겠어요?", sub: { ja: "見せていただけますか？", en: "Could you show me?", ko: "보여 주시겠어요?" } },
-            { text: "찍어 주실 수 있어요?", sub: { ja: "撮っていただけますか？", en: "Could you take a photo?", ko: "찍어 주실 수 있어요?" } }
+            { text: "받을 수 있을까요?", sub: { ja: "もらえますか？", en: "Can I get...?", ko: "받을 수 있을까요?", zh: "我可以拿到……吗？", es: "¿Puedo recibir...?" } },
+            { text: "알려 주실 수 있나요?", sub: { ja: "教えていただけますか？", en: "Could you tell me?", ko: "알려 주실 수 있나요?", zh: "可以告诉我吗？", es: "¿Podrías decirme?" } },
+            { text: "보여 주시겠어요?", sub: { ja: "見せていただけますか？", en: "Could you show me?", ko: "보여 주시겠어요?", zh: "可以给我看看吗？", es: "¿Podrías mostrarme?" } },
+            { text: "찍어 주실 수 있어요?", sub: { ja: "撮っていただけますか？", en: "Could you take a photo?", ko: "찍어 주실 수 있어요?", zh: "可以帮我拍照吗？", es: "¿Puedes tomar una foto?" } }
           ],
           O: [
-            { text: "메뉴판을", sub: { ja: "メニューを", en: "the menu", ko: "메뉴판을" } },
-            { text: "물 한 잔을", sub: { ja: "お水を一杯", en: "a glass of water", ko: "물 한 잔을" } },
-            { text: "계산을", sub: { ja: "お会計を", en: "the bill", ko: "계산을" } },
-            { text: "와이파이 비밀번호를", sub: { ja: "Wi-Fiパスワードを", en: "Wi-Fi password", ko: "와이파이 비밀번호를" } },
-            { text: "사진을", sub: { ja: "写真を", en: "a photo", ko: "사진을" } }
+            { text: "메뉴판을", sub: { ja: "メニューを", en: "the menu", ko: "메뉴판을", zh: "菜单", es: "el menú" } },
+            { text: "물 한 잔을", sub: { ja: "お水を一杯", en: "a glass of water", ko: "물 한 잔을", zh: "一杯水", es: "un vaso de agua" } },
+            { text: "계산을", sub: { ja: "お会計を", en: "the bill", ko: "계산을", zh: "结账", es: "la cuenta" } },
+            { text: "와이파이 비밀번호를", sub: { ja: "Wi-Fiパスワードを", en: "Wi-Fi password", ko: "와이파이 비밀번호를", zh: "Wi-Fi密码", es: "la contraseña del Wi-Fi" } },
+            { text: "사진을", sub: { ja: "写真を", en: "a photo", ko: "사진을", zh: "照片", es: "una foto" } }
           ],
           C: [
-            { text: "지금 바로", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로" } },
-            { text: "여기서 먹을게요.", sub: { ja: "店内で食べます", en: "I'll eat here", ko: "여기서 먹을게요." } },
-            { text: "포장해 주세요.", sub: { ja: "持ち帰りにしてください", en: "Please pack it to go", ko: "포장해 주세요." } },
-            { text: "부탁드립니다.", sub: { ja: "お願いします", en: "Please", ko: "부탁드립니다." } }
+            { text: "지금 바로", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로", zh: "现在马上", es: "ahora mismo" } },
+            { text: "여기서 먹을게요.", sub: { ja: "店内で食べます", en: "I'll eat here", ko: "여기서 먹을게요.", zh: "我在这里吃", es: "Como aquí." } },
+            { text: "포장해 주세요.", sub: { ja: "持ち帰りにしてください", en: "Please pack it to go", ko: "포장해 주세요.", zh: "请打包", es: "Para llevar, por favor." } },
+            { text: "부탁드립니다.", sub: { ja: "お願いします", en: "Please", ko: "부탁드립니다.", zh: "拜托了", es: "Por favor." } }
           ]
         }
       },
       where_how: {
-        label: { ja: "質問・場所 (Where / ¿Dónde...)", en: "Questions & Places (Where / ¿Dónde...)", ko: "질문·장소 (어디/어떻게...)" },
+        label: {
+          ja: "質問・場所 (Where / ¿Dónde...)",
+          en: "Questions & Places (Where / ¿Dónde...)",
+          ko: "질문·장소 (어디/어떻게...)",
+          zh: "提问与地点 (Where / ¿Dónde...)",
+          es: "Preguntas y Lugares (Where / ¿Dónde...)"
+        },
         en: {
           S: [
-            { text: "Where", sub: { ja: "どこに", en: "Where", ko: "어디에" } },
-            { text: "How", sub: { ja: "どのように", en: "How", ko: "어떻게" } },
-            { text: "How much", sub: { ja: "いくら", en: "How much", ko: "얼마" } },
-            { text: "What time", sub: { ja: "何時に", en: "What time", ko: "몇 시에" } }
+            { text: "Where", sub: { ja: "どこに", en: "Where", ko: "어디에", zh: "哪里", es: "Dónde" } },
+            { text: "How", sub: { ja: "どのように", en: "How", ko: "어떻게", zh: "怎么 / 如何", es: "Cómo" } },
+            { text: "How much", sub: { ja: "いくら", en: "How much", ko: "얼마", zh: "多少钱", es: "Cuánto" } },
+            { text: "What time", sub: { ja: "何時に", en: "What time", ko: "몇 시에", zh: "几点", es: "¿A qué hora" } }
           ],
           V: [
-            { text: "is", sub: { ja: "〜はありますか", en: "is", ko: "~이/가 있나요" } },
-            { text: "can I get to", sub: { ja: "〜へ行けますか", en: "can I get to", ko: "~에 갈 수 있나요" } },
-            { text: "does", sub: { ja: "〜しますか(助動詞)", en: "does (aux.)", ko: "~하나요" } },
-            { text: "are", sub: { ja: "〜はありますか(複数)", en: "are (plural)", ko: "~이/가 있나요(복수)" } }
+            { text: "is", sub: { ja: "〜はありますか", en: "is", ko: "~이/가 있나요", zh: "在 / 是", es: "está / es" } },
+            { text: "can I get to", sub: { ja: "〜へ行けますか", en: "can I get to", ko: "~에 갈 수 있나요", zh: "怎么去", es: "puedo llegar a" } },
+            { text: "does", sub: { ja: "〜しますか(助動詞)", en: "does (aux.)", ko: "~하나요", zh: "助动词（疑问）", es: "auxiliar (pregunta)" } },
+            { text: "are", sub: { ja: "〜はありますか(複数)", en: "are (plural)", ko: "~이/가 있나요(복수)", zh: "在 / 是（复数）", es: "están / son" } }
           ],
           O: [
-            { text: "the nearest station", sub: { ja: "一番近い駅", en: "the nearest station", ko: "가장 가까운 역" } },
-            { text: "the restroom", sub: { ja: "お手洗い", en: "the restroom", ko: "화장실" } },
-            { text: "this ticket", sub: { ja: "このチケット", en: "this ticket", ko: "이 표" } },
-            { text: "the train", sub: { ja: "その電車", en: "the train", ko: "그 기차" } }
+            { text: "the nearest station", sub: { ja: "一番近い駅", en: "the nearest station", ko: "가장 가까운 역", zh: "最近的车站", es: "la estación más cercana" } },
+            { text: "the restroom", sub: { ja: "お手洗い", en: "the restroom", ko: "화장실", zh: "洗手间", es: "el baño" } },
+            { text: "this ticket", sub: { ja: "このチケット", en: "this ticket", ko: "이 표", zh: "这张票", es: "este boleto" } },
+            { text: "the train", sub: { ja: "その電車", en: "the train", ko: "그 기차", zh: "那趟火车/电车", es: "el tren" } }
           ],
           C: [
-            { text: "located?", sub: { ja: "位置していますか？", en: "located?", ko: "위치해 있나요?" } },
-            { text: "from here?", sub: { ja: "ここから？", en: "from here?", ko: "여기서부터?" } },
-            { text: "leave?", sub: { ja: "出発しますか？", en: "leave?", ko: "출발하나요?" } },
-            { text: "open?", sub: { ja: "開いていますか？", en: "open?", ko: "영업하나요?" } }
+            { text: "located?", sub: { ja: "位置していますか？", en: "located?", ko: "위치해 있나요?", zh: "在哪里？", es: "¿ubicado?" } },
+            { text: "from here?", sub: { ja: "ここから？", en: "from here?", ko: "여기서부터?", zh: "从这里？", es: "¿desde aquí?" } },
+            { text: "leave?", sub: { ja: "出発しますか？", en: "leave?", ko: "출발하나요?", zh: "出发？", es: "¿sale?" } },
+            { text: "open?", sub: { ja: "開いていますか？", en: "open?", ko: "영업하나요?", zh: "营业吗？", es: "¿abierto?" } }
           ]
         },
         zh: {
           S: [
-            { text: "请问，", pinyin: "qǐngwèn,", sub: { ja: "すみませんが、", en: "Excuse me,", ko: "실례지만," } },
-            { text: "最近的地铁站", pinyin: "zuìjìn de dìtiězhàn", sub: { ja: "一番近い地下鉄駅は", en: "the nearest subway station", ko: "가장 가까운 지하철역은" } },
-            { text: "洗手间", pinyin: "xǐshǒujiān", sub: { ja: "お手洗いは", en: "the restroom", ko: "화장실은" } },
-            { text: "这个", pinyin: "zhège", sub: { ja: "これは", en: "this", ko: "이것은" } }
+            { text: "请问，", pinyin: "qǐngwèn,", sub: { ja: "すみませんが、", en: "Excuse me,", ko: "실례지만,", zh: "请问，", es: "Disculpe," } },
+            { text: "最近的地铁站", pinyin: "zuìjìn de dìtiězhàn", sub: { ja: "一番近い地下鉄駅は", en: "the nearest subway station", ko: "가장 가까운 지하철역은", zh: "最近的地铁站", es: "la estación de metro más cercana" } },
+            { text: "洗手间", pinyin: "xǐshǒujiān", sub: { ja: "お手洗いは", en: "the restroom", ko: "화장실은", zh: "洗手间", es: "el baño" } },
+            { text: "这个", pinyin: "zhège", sub: { ja: "これは", en: "this", ko: "이것은", zh: "这个", es: "esto" } }
           ],
           V: [
-            { text: "在", pinyin: "zài", sub: { ja: "〜にある", en: "is located at", ko: "~에 있다" } },
-            { text: "怎么", pinyin: "zěnme", sub: { ja: "どのように", en: "how", ko: "어떻게" } },
-            { text: "是", pinyin: "shì", sub: { ja: "〜である", en: "is", ko: "~이다" } },
-            { text: "几点", pinyin: "jǐ diǎn", sub: { ja: "何時に", en: "what time", ko: "몇 시에" } }
+            { text: "在", pinyin: "zài", sub: { ja: "〜にある", en: "is located at", ko: "~에 있다", zh: "在", es: "está en" } },
+            { text: "怎么", pinyin: "zěnme", sub: { ja: "どのように", en: "how", ko: "어떻게", zh: "怎么", es: "cómo" } },
+            { text: "是", pinyin: "shì", sub: { ja: "〜である", en: "is", ko: "~이다", zh: "是", es: "es" } },
+            { text: "几点", pinyin: "jǐ diǎn", sub: { ja: "何時に", en: "what time", ko: "몇 시에", zh: "几点", es: "a qué hora" } }
           ],
           O: [
-            { text: "哪里", pinyin: "nǎlǐ", sub: { ja: "どこ", en: "where", ko: "어디" } },
-            { text: "去", pinyin: "qù", sub: { ja: "行く", en: "go", ko: "가다" } },
-            { text: "多少钱", pinyin: "duōshao qián", sub: { ja: "いくら", en: "how much", ko: "얼마" } },
-            { text: "开门", pinyin: "kāimén", sub: { ja: "開店する", en: "open", ko: "문을 열다" } }
+            { text: "哪里", pinyin: "nǎlǐ", sub: { ja: "どこ", en: "where", ko: "어디", zh: "哪里", es: "dónde" } },
+            { text: "去", pinyin: "qù", sub: { ja: "行く", en: "go", ko: "가다", zh: "去", es: "ir" } },
+            { text: "多少钱", pinyin: "duōshao qián", sub: { ja: "いくら", en: "how much", ko: "얼마", zh: "多少钱", es: "cuánto cuesta" } },
+            { text: "开门", pinyin: "kāimén", sub: { ja: "開店する", en: "open", ko: "문을 열다", zh: "开门", es: "abre" } }
           ],
           C: [
-            { text: "？", pinyin: "", sub: { ja: "？", en: "?", ko: "?" } },
-            { text: "呢？", pinyin: "ne?", sub: { ja: "〜は？", en: "what about...?", ko: "~은요?" } },
-            { text: "方便吗？", pinyin: "fāngbiàn ma?", sub: { ja: "便利ですか？", en: "is it convenient?", ko: "편리한가요?" } }
+            { text: "？", pinyin: "", sub: { ja: "？", en: "?", ko: "?", zh: "？", es: "¿?" } },
+            { text: "呢？", pinyin: "ne?", sub: { ja: "〜は？", en: "what about...?", ko: "~은요?", zh: "呢？", es: "¿y...?" } },
+            { text: "方便吗？", pinyin: "fāngbiàn ma?", sub: { ja: "便利ですか？", en: "is it convenient?", ko: "편리한가요?", zh: "方便吗？", es: "¿es conveniente?" } }
           ]
         },
         es: {
           S: [
-            { text: "¿Dónde", sub: { ja: "どこに", en: "Where", ko: "어디에" } },
-            { text: "¿Cómo", sub: { ja: "どのように", en: "How", ko: "어떻게" } },
-            { text: "¿Cuánto", sub: { ja: "いくら", en: "How much", ko: "얼마나" } },
-            { text: "¿A qué hora", sub: { ja: "何時に", en: "What time", ko: "몇 시에" } }
+            { text: "¿Dónde", sub: { ja: "どこに", en: "Where", ko: "어디에", zh: "在哪里", es: "¿Dónde" } },
+            { text: "¿Cómo", sub: { ja: "どのように", en: "How", ko: "어떻게", zh: "怎么", es: "¿Cómo" } },
+            { text: "¿Cuánto", sub: { ja: "いくら", en: "How much", ko: "얼마나", zh: "多少钱", es: "¿Cuánto" } },
+            { text: "¿A qué hora", sub: { ja: "何時に", en: "What time", ko: "몇 시에", zh: "几点", es: "¿A qué hora" } }
           ],
           V: [
-            { text: "está", sub: { ja: "〜はありますか", en: "is located", ko: "~에 있나요" } },
-            { text: "puedo ir a", sub: { ja: "〜へ行けますか", en: "can I go to", ko: "~에 갈 수 있나요" } },
-            { text: "cuesta", sub: { ja: "〜はいくらかかるか", en: "does it cost", ko: "얼마인가요" } },
-            { text: "abre", sub: { ja: "開店するか", en: "does it open", ko: "여나요" } }
+            { text: "está", sub: { ja: "〜はありますか", en: "is located", ko: "~에 있나요", zh: "在", es: "está" } },
+            { text: "puedo ir a", sub: { ja: "〜へ行けますか", en: "can I go to", ko: "~에 갈 수 있나요", zh: "怎么去", es: "puedo ir a" } },
+            { text: "cuesta", sub: { ja: "〜はいくらかかるか", en: "does it cost", ko: "얼마인가요", zh: "多少钱", es: "cuesta" } },
+            { text: "abre", sub: { ja: "開店するか", en: "does it open", ko: "여나요", zh: "开门", es: "abre" } }
           ],
           O: [
-            { text: "la estación más cercana", sub: { ja: "一番近い駅", en: "the nearest station", ko: "가장 가까운 역" } },
-            { text: "el baño", sub: { ja: "お手洗い", en: "the restroom", ko: "화장실" } },
-            { text: "este boleto", sub: { ja: "このチケット", en: "this ticket", ko: "이 표" } }
+            { text: "la estación más cercana", sub: { ja: "一番近い駅", en: "the nearest station", ko: "가장 가까운 역", zh: "最近的车站", es: "la estación más cercana" } },
+            { text: "el baño", sub: { ja: "お手洗い", en: "the restroom", ko: "화장실", zh: "洗手间", es: "el baño" } },
+            { text: "este boleto", sub: { ja: "このチケット", en: "this ticket", ko: "이 표", zh: "这张票", es: "este boleto" } }
           ],
           C: [
-            { text: "de aquí?", sub: { ja: "ここから？", en: "from here?", ko: "여기서부터?" } },
-            { text: "por favor?", sub: { ja: "お願いしますか？", en: "please?", ko: "제발요?" } },
-            { text: "hoy?", sub: { ja: "今日？", en: "today?", ko: "오늘?" } }
+            { text: "de aquí?", sub: { ja: "ここから？", en: "from here?", ko: "여기서부터?", zh: "从这里？", es: "¿de aquí?" } },
+            { text: "por favor?", sub: { ja: "お願いしますか？", en: "please?", ko: "제발요?", zh: "请", es: "¿por favor?" } },
+            { text: "hoy?", sub: { ja: "今日？", en: "today?", ko: "오늘?", zh: "今天？", es: "¿hoy?" } }
           ]
         },
         ko: {
           S: [
-            { text: "가장 가까운 지하철역이", sub: { ja: "一番近い地下鉄駅が", en: "The nearest subway station", ko: "가장 가까운 지하철역이" } },
-            { text: "화장실이", sub: { ja: "お手洗いが", en: "The restroom", ko: "화장실이" } },
-            { text: "이 표는", sub: { ja: "このチケットは", en: "This ticket", ko: "이 표는" } },
-            { text: "그 기차는", sub: { ja: "その電車は", en: "That train", ko: "그 기차는" } }
+            { text: "가장 가까운 지하철역이", sub: { ja: "一番近い地下鉄駅が", en: "The nearest subway station", ko: "가장 가까운 지하철역이", zh: "最近的地铁站", es: "La estación de metro más cercana" } },
+            { text: "화장실이", sub: { ja: "お手洗いが", en: "The restroom", ko: "화장실이", zh: "洗手间", es: "El baño" } },
+            { text: "이 표는", sub: { ja: "このチケットは", en: "This ticket", ko: "이 표는", zh: "这张票", es: "Este boleto" } },
+            { text: "그 기차는", sub: { ja: "その電車は", en: "That train", ko: "그 기차는", zh: "那趟列车", es: "Ese tren" } }
           ],
           V: [
-            { text: "어디에 있어요?", sub: { ja: "どこにありますか？", en: "Where is it?", ko: "어디에 있어요?" } },
-            { text: "어떻게 가요?", sub: { ja: "どうやって行きますか？", en: "How do I get there?", ko: "어떻게 가요?" } },
-            { text: "얼마예요?", sub: { ja: "いくらですか？", en: "How much is it?", ko: "얼마예요?" } },
-            { text: "몇 시에 출발해요?", sub: { ja: "何時に出発しますか？", en: "What time does it leave?", ko: "몇 시에 출발해요?" } }
+            { text: "어디에 있어요?", sub: { ja: "どこにありますか？", en: "Where is it?", ko: "어디에 있어요?", zh: "在哪里？", es: "¿Dónde está?" } },
+            { text: "어떻게 가요?", sub: { ja: "どうやって行きますか？", en: "How do I get there?", ko: "어떻게 가요?", zh: "怎么去？", es: "¿Cómo se va?" } },
+            { text: "얼마예요?", sub: { ja: "いくらですか？", en: "How much is it?", ko: "얼마예요?", zh: "多少钱？", es: "¿Cuánto cuesta?" } },
+            { text: "몇 시에 출발해요?", sub: { ja: "何時に出発しますか？", en: "What time does it leave?", ko: "몇 시에 출발해요?", zh: "几点出发？", es: "¿A qué hora sale?" } }
           ],
           O: [
-            { text: "어디로", sub: { ja: "どこへ", en: "where to", ko: "어디로" } },
-            { text: "어떻게", sub: { ja: "どのように", en: "how", ko: "어떻게" } },
-            { text: "얼마나", sub: { ja: "どれくらい", en: "how much", ko: "얼마나" } },
-            { text: "몇 시에", sub: { ja: "何時に", en: "what time", ko: "몇 시에" } }
+            { text: "어디로", sub: { ja: "どこへ", en: "where to", ko: "어디로", zh: "去哪里", es: "a dónde" } },
+            { text: "어떻게", sub: { ja: "どのように", en: "how", ko: "어떻게", zh: "怎么", es: "cómo" } },
+            { text: "얼마나", sub: { ja: "どれくらい", en: "how much", ko: "얼마나", zh: "多少", es: "cuánto" } },
+            { text: "몇 시에", sub: { ja: "何時に", en: "what time", ko: "몇 시에", zh: "几点", es: "a qué hora" } }
           ],
           C: [
-            { text: "여기서부터", sub: { ja: "ここから", en: "from here", ko: "여기서부터" } },
-            { text: "지금", sub: { ja: "今", en: "now", ko: "지금" } },
-            { text: "오늘", sub: { ja: "今日", en: "today", ko: "오늘" } },
-            { text: "영업하나요?", sub: { ja: "営業していますか？", en: "Is it open?", ko: "영업하나요?" } }
+            { text: "여기서부터", sub: { ja: "ここから", en: "from here", ko: "여기서부터", zh: "从这里", es: "desde aquí" } },
+            { text: "지금", sub: { ja: "今", en: "now", ko: "지금", zh: "现在", es: "ahora" } },
+            { text: "오늘", sub: { ja: "今日", en: "today", ko: "오늘", zh: "今天", es: "hoy" } },
+            { text: "영업하나요?", sub: { ja: "営業していますか？", en: "Is it open?", ko: "영업하나요?", zh: "营业吗？", es: "¿Está abierto?" } }
           ]
         }
       }
