@@ -64,6 +64,9 @@
           <button id="lang-zh" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
             🇨🇳 中国語 (ZH)
           </button>
+          <button id="lang-ko" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            🇰🇷 韓国語 (KO)
+          </button>
           <button id="lang-es" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
             🇪🇸 スペイン語 (ES)
           </button>
@@ -480,6 +483,36 @@
             { text: "吗？", pinyin: "ma?", sub: "〜ですか？" }
           ]
         },
+        ko: {
+  S: [
+    { text: "저는", sub: "私は(丁寧)" },
+    { text: "나는", sub: "私は(カジュアル)" },
+    { text: "우리는", sub: "私たちは" },
+    { text: "그 사람은", sub: "その人は" },
+    { text: "같이", sub: "一緒に" }
+  ],
+  V: [
+    { text: "먹고 싶어요", sub: "食べたいです" },
+    { text: "마시고 싶어요", sub: "飲みたいです" },
+    { text: "가고 싶어요", sub: "行きたいです" },
+    { text: "배우고 싶어요", sub: "学びたいです" },
+    { text: "사고 싶어요", sub: "買いたいです" }
+  ],
+  O: [
+    { text: "라면을", sub: "ラーメンを" },
+    { text: "커피를", sub: "コーヒーを" },
+    { text: "서울에", sub: "ソウルに" },
+    { text: "한국어를", sub: "韓国語を" },
+    { text: "표를", sub: "チケットを" }
+  ],
+  C: [
+    { text: "오늘", sub: "今日" },
+    { text: "내일", sub: "明日" },
+    { text: "지금 바로", sub: "今すぐ" },
+    { text: "친구랑", sub: "友達と" },
+    { text: "이번 주말에", sub: "今度の週末に" }
+  ]
+},
         es: {
           S: [
             { text: "Yo", sub: "私は" },
@@ -840,11 +873,12 @@
       }
     };
 
-    const LANG_META = {
-      en: { label: '英語 (English)', speechLang: 'en-US' },
-      zh: { label: '中国語・簡体字 (Simplified Chinese)', speechLang: 'zh-CN' },
-      es: { label: 'スペイン語 (Spanish)', speechLang: 'es-ES' }
-    };
+const LANG_META = {
+  en: { label: '英語 (English)', speechLang: 'en-US' },
+  zh: { label: '中国語・簡体字 (Simplified Chinese)', speechLang: 'zh-CN' },
+  es: { label: 'スペイン語 (Spanish)', speechLang: 'es-ES' },
+  ko: { label: '韓国語 (Korean)', speechLang: 'ko-KR' }
+};
 
     const QUICK_JP_CANDIDATES = [
       'ラーメンを食べる',
@@ -2371,6 +2405,7 @@ JSONのみを出力する:
 
       document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
       document.getElementById('lang-zh').addEventListener('click', () => setLanguage('zh'));
+      document.getElementById('lang-ko').addEventListener('click', () => setLanguage('ko'));
       document.getElementById('lang-es').addEventListener('click', () => setLanguage('es'));
 
       document.getElementById('open-phrasebook-btn').addEventListener('click', openPhrasebookModal);
