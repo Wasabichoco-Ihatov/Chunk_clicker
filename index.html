@@ -46,16 +46,16 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Guide Language Switch -->
+        <!-- Guide Language Switch (5 Languages) -->
         <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200 gap-1">
           <label id="guide-lang-label" for="ui-lang-select" class="text-[11px] font-bold text-slate-600 pl-1.5">ガイド</label>
-<select id="ui-lang-select" class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-  <option value="ja">🇯🇵 日本語</option>
-  <option value="en">🇺🇸 English</option>
-  <option value="ko">🇰🇷 한국어</option>
-  <option value="zh">🇨🇳 中文</option>
-  <option value="es">🇪🇸 Español</option>
-</select>
+          <select id="ui-lang-select" class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="es">🇪🇸 Español</option>
+          </select>
         </div>
 
         <!-- App Mode Switch: Builder vs Conversation -->
@@ -70,6 +70,9 @@
 
         <!-- Target Language Switch -->
         <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
+          <button id="lang-ja" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            🇯🇵 日本語 (JA)
+          </button>
           <button id="lang-en" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-700 shadow-xs">
             🇺🇸 英語 (EN)
           </button>
@@ -81,9 +84,6 @@
           </button>
           <button id="lang-ko" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
             🇰🇷 韓国語 (KO)
-          </button>
-          <button id="lang-ja" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
-            🇯🇵 日本語 (JA)
           </button>
         </div>
 
@@ -315,18 +315,13 @@
             <span id="sec2-hint" class="text-xs font-normal text-slate-500">（クリックで追加＆音声読み上げ）</span>
           </h2>
         </div>
-        <div id="legend-bar" class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
-          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span><b id="legend-s">S 主語・導入</b></span>
-          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-500"></span><b id="legend-v">V 動詞・述語</b></span>
-          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><b id="legend-o">O 目的語・対象</b></span>
-          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span><b id="legend-c">C 補語・修飾</b></span>
-        </div>
+        <div id="legend-bar" class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600"></div>
       </div>
 
       <!-- Case Tabs -->
       <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <!-- S / V / O / C 4-Column Vertical Card Grid -->
+      <!-- 4-Column Vertical Card Grid (Ordered per Target Language) -->
       <div id="four-col-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start"></div>
     </section>
 
@@ -425,7 +420,7 @@
     })();
 
     // ==========================================
-    // 2. Guide I18N & Target Language Meta
+    // 2. Guide I18N (5 Languages) & Target Language Meta
     // ==========================================
     const UI_I18N = {
       ja: {
@@ -656,7 +651,7 @@
         toastSaved: '저장함에 추가했습니다',
         toastNoAiInConv: '대화 모드에서는 AI 번역을 사용할 수 없습니다'
       },
-    zh: {
+      zh: {
         promptLang: '简体中文',
         appTitle: '语块造句工作室',
         appSubtitle: 'S·V·O·C 语块组合与限时对话模式',
@@ -809,6 +804,7 @@
         toastNoAiInConv: 'Traducción IA no disponible en Modo Conversación'
       }
     };
+
     const LANG_META = {
       ja: { label: '日本語 (Japanese)', speechLang: 'ja-JP' },
       en: { label: '英語 (English)', speechLang: 'en-US' },
@@ -828,16 +824,29 @@
     const PROXY_ENDPOINT = 'https://purple-sound-3c23.wasabi-chocolatier.workers.dev';
 
     // ==========================================
-    // 3. S / V / O / C Dataset (All 5 Tabs × EN / ZH / ES / KO × {ja, en, ko} sub)
+    // 3. Word-Order & S / V / O / C Dataset
     // ==========================================
-    const COLS_META = [
-      { key: 'S', badge: 'S', badgeBg: 'bg-blue-600 text-white', headerBg: 'bg-blue-50/70 border-blue-200', cardBorder: 'border-blue-200/80 hover:border-blue-400' },
-      { key: 'V', badge: 'V', badgeBg: 'bg-indigo-600 text-white', headerBg: 'bg-indigo-50/70 border-indigo-200', cardBorder: 'border-indigo-200/80 hover:border-indigo-400' },
-      { key: 'O', badge: 'O', badgeBg: 'bg-emerald-600 text-white', headerBg: 'bg-emerald-50/70 border-emerald-200', cardBorder: 'border-emerald-200/80 hover:border-emerald-400' },
-      { key: 'C', badge: 'C', badgeBg: 'bg-amber-500 text-white', headerBg: 'bg-amber-50/70 border-amber-200', cardBorder: 'border-amber-200/80 hover:border-amber-400' }
-    ];
+    const COLS_BY_KEY = {
+      S: { key: 'S', badge: 'S', badgeBg: 'bg-blue-600 text-white', headerBg: 'bg-blue-50/70 border-blue-200', cardBorder: 'border-blue-200/80 hover:border-blue-400', dotClass: 'bg-blue-500', legendKey: 'legendS' },
+      V: { key: 'V', badge: 'V', badgeBg: 'bg-indigo-600 text-white', headerBg: 'bg-indigo-50/70 border-indigo-200', cardBorder: 'border-indigo-200/80 hover:border-indigo-400', dotClass: 'bg-indigo-500', legendKey: 'legendV' },
+      O: { key: 'O', badge: 'O', badgeBg: 'bg-emerald-600 text-white', headerBg: 'bg-emerald-50/70 border-emerald-200', cardBorder: 'border-emerald-200/80 hover:border-emerald-400', dotClass: 'bg-emerald-500', legendKey: 'legendO' },
+      C: { key: 'C', badge: 'C', badgeBg: 'bg-amber-500 text-white', headerBg: 'bg-amber-50/70 border-amber-200', cardBorder: 'border-amber-200/80 hover:border-amber-400', dotClass: 'bg-amber-400', legendKey: 'legendC' }
+    };
 
-const DEFAULT_TABS = {
+    const WORD_ORDER_BY_LANG = {
+      ja: ['S', 'O', 'C', 'V'],
+      ko: ['S', 'O', 'C', 'V'],
+      en: ['S', 'V', 'O', 'C'],
+      zh: ['S', 'V', 'O', 'C'],
+      es: ['S', 'V', 'O', 'C']
+    };
+
+    function getOrderedCols(lang) {
+      const order = WORD_ORDER_BY_LANG[lang] || ['S', 'V', 'O', 'C'];
+      return order.map(k => COLS_BY_KEY[k]).filter(Boolean);
+    }
+
+    const DEFAULT_TABS = {
       want: {
         label: {
           ja: "～したい (S + want...)",
@@ -845,6 +854,37 @@ const DEFAULT_TABS = {
           ko: "~하고 싶다 (S + want...)",
           zh: "想要做某事 (S + want...)",
           es: "Querer hacer (S + want...)"
+        },
+        ja: {
+          S: [
+            { text: "私は", sub: { ja: "私（丁寧・基本）", en: "I (polite / standard)", ko: "저는 / 나는", zh: "我", es: "Yo" } },
+            { text: "僕は", sub: { ja: "僕（男性・やわらかめ）", en: "I (casual / masculine)", ko: "나는 (남성적·부드러움)", zh: "我（偏男性·柔和）", es: "Yo (informal)" } },
+            { text: "私たちは", sub: { ja: "私たち", en: "We", ko: "우리는", zh: "我们", es: "Nosotros/as" } },
+            { text: "あの人は", sub: { ja: "あの人", en: "That person", ko: "그 사람은", zh: "那个人", es: "Esa persona" } },
+            { text: "もしよければ、", sub: { ja: "もしよければ（前置き）", en: "If you don't mind (intro)", ko: "괜찮다면 (도입)", zh: "如果方便的话", es: "Si te parece bien" } }
+          ],
+          V: [
+            { text: "食べたいです。", sub: { ja: "〜したいです（食べる）", en: "want to eat", ko: "먹고 싶어요", zh: "想吃", es: "quiero comer" } },
+            { text: "飲みたいです。", sub: { ja: "〜したいです（飲む）", en: "want to drink", ko: "마시고 싶어요", zh: "想喝", es: "quiero beber" } },
+            { text: "行きたいです。", sub: { ja: "〜したいです（行く）", en: "want to go", ko: "가고 싶어요", zh: "想去", es: "quiero ir" } },
+            { text: "見たいです。", sub: { ja: "〜したいです（見る）", en: "want to see / watch", ko: "보고 싶어요", zh: "想看", es: "quiero ver" } },
+            { text: "買いたいです。", sub: { ja: "〜したいです（買う）", en: "want to buy", ko: "사고 싶어요", zh: "想买", es: "quiero comprar" } },
+            { text: "したくないです。", sub: { ja: "〜したくないです", en: "don't want to do", ko: "하고 싶지 않아요", zh: "不想做", es: "no quiero hacer" } }
+          ],
+          O: [
+            { text: "ラーメンを", sub: { ja: "ラーメンを", en: "ramen (object)", ko: "라면을", zh: "拉面", es: "ramen" } },
+            { text: "コーヒーを", sub: { ja: "コーヒーを", en: "coffee (object)", ko: "커피를", zh: "咖啡", es: "café" } },
+            { text: "東京へ", sub: { ja: "東京へ", en: "to Tokyo", ko: "도쿄로", zh: "去东京", es: "a Tokio" } },
+            { text: "映画を", sub: { ja: "映画を", en: "a movie", ko: "영화를", zh: "电影", es: "una película" } },
+            { text: "お土産を", sub: { ja: "お土産を", en: "a souvenir", ko: "선물·기념품을", zh: "伴手礼", es: "un recuerdo" } }
+          ],
+          C: [
+            { text: "今日", sub: { ja: "今日", en: "today", ko: "오늘", zh: "今天", es: "hoy" } },
+            { text: "明日", sub: { ja: "明日", en: "tomorrow", ko: "내일", zh: "明天", es: "mañana" } },
+            { text: "今すぐ", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로", zh: "现在马上", es: "ahora mismo" } },
+            { text: "友達と", sub: { ja: "友達と", en: "with a friend", ko: "친구와", zh: "和朋友", es: "con un amigo/a" } },
+            { text: "今度の週末に", sub: { ja: "今度の週末に", en: "this weekend", ko: "이번 주말에", zh: "这周末", es: "este fin de semana" } }
+          ]
         },
         en: {
           S: [
@@ -942,37 +982,6 @@ const DEFAULT_TABS = {
             { text: "el próximo fin de semana.", sub: { ja: "今度の週末に", en: "next weekend", ko: "다음 주말에", zh: "下周末", es: "el próximo fin de semana" } }
           ]
         },
-        ja: {
-  S: [
-    { text: "私は", sub: { ja: "私（丁寧・基本）", en: "I (polite / standard)", ko: "저는 / 나는", zh: "我", es: "Yo" } },
-    { text: "僕は", sub: { ja: "僕（男性・やわらかめ）", en: "I (casual / masculine)", ko: "나는 (남성적·부드러움)", zh: "我（偏男性·柔和）", es: "Yo (informal)" } },
-    { text: "私たちは", sub: { ja: "私たち", en: "We", ko: "우리는", zh: "我们", es: "Nosotros/as" } },
-    { text: "あの人は", sub: { ja: "あの人", en: "That person", ko: "그 사람은", zh: "那个人", es: "Esa persona" } },
-    { text: "もしよければ、", sub: { ja: "もしよければ（前置き）", en: "If you don't mind (intro)", ko: "괜찮다면 (도입)", zh: "如果方便的话", es: "Si te parece bien" } }
-  ],
-  V: [
-    { text: "食べたいです。", sub: { ja: "〜したいです（食べる）", en: "want to eat", ko: "먹고 싶어요", zh: "想吃", es: "quiero comer" } },
-    { text: "飲みたいです。", sub: { ja: "〜したいです（飲む）", en: "want to drink", ko: "마시고 싶어요", zh: "想喝", es: "quiero beber" } },
-    { text: "行きたいです。", sub: { ja: "〜したいです（行く）", en: "want to go", ko: "가고 싶어요", zh: "想去", es: "quiero ir" } },
-    { text: "見たいです。", sub: { ja: "〜したいです（見る）", en: "want to see / watch", ko: "보고 싶어요", zh: "想看", es: "quiero ver" } },
-    { text: "買いたいです。", sub: { ja: "〜したいです（買う）", en: "want to buy", ko: "사고 싶어요", zh: "想买", es: "quiero comprar" } },
-    { text: "したくないです。", sub: { ja: "〜したくないです", en: "don't want to do", ko: "하고 싶지 않아요", zh: "不想做", es: "no quiero hacer" } }
-  ],
-  O: [
-    { text: "ラーメンを", sub: { ja: "ラーメンを", en: "ramen (object)", ko: "라면을", zh: "拉面", es: "ramen" } },
-    { text: "コーヒーを", sub: { ja: "コーヒーを", en: "coffee (object)", ko: "커피를", zh: "咖啡", es: "café" } },
-    { text: "東京へ", sub: { ja: "東京へ", en: "to Tokyo", ko: "도쿄로", zh: "去东京", es: "a Tokio" } },
-    { text: "映画を", sub: { ja: "映画を", en: "a movie", ko: "영화를", zh: "电影", es: "una película" } },
-    { text: "お土産を", sub: { ja: "お土産を", en: "a souvenir", ko: "선물·기념품을", zh: "伴手礼", es: "un recuerdo" } }
-  ],
-  C: [
-    { text: "今日", sub: { ja: "今日", en: "today", ko: "오늘", zh: "今天", es: "hoy" } },
-    { text: "明日", sub: { ja: "明日", en: "tomorrow", ko: "내일", zh: "明天", es: "mañana" } },
-    { text: "今すぐ", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로", zh: "现在马上", es: "ahora mismo" } },
-    { text: "友達と", sub: { ja: "友達と", en: "with a friend", ko: "친구와", zh: "和朋友", es: "con un amigo/a" } },
-    { text: "今度の週末に", sub: { ja: "今度の週末に", en: "this weekend", ko: "이번 주말에", zh: "这周末", es: "este fin de semana" } }
-  ]
-},
         ko: {
           S: [
             { text: "저는", sub: { ja: "私は(丁寧)", en: "I (polite)", ko: "저는(정중)", zh: "我（礼貌）", es: "Yo (cortés)" } },
@@ -1015,6 +1024,35 @@ const DEFAULT_TABS = {
           ko: "기본 표현 (S + V + O + C)",
           zh: "基础表达 (S + V + O + C)",
           es: "Básicos (S + V + O + C)"
+        },
+        ja: {
+          S: [
+            { text: "これは", sub: { ja: "これは", en: "This", ko: "이것은", zh: "这个", es: "Esto" } },
+            { text: "それは", sub: { ja: "それは", en: "That", ko: "그것은", zh: "那个", es: "Eso" } },
+            { text: "ここは", sub: { ja: "ここは", en: "Here", ko: "여기는", zh: "这里", es: "Aquí" } },
+            { text: "この料理は", sub: { ja: "この料理は", en: "This dish", ko: "이 요리는", zh: "这道菜", es: "Este plato" } },
+            { text: "私は", sub: { ja: "私は", en: "I", ko: "저는", zh: "我", es: "Yo" } }
+          ],
+          V: [
+            { text: "です。", sub: { ja: "〜です", en: "is / am / are (polite)", ko: "~이에요 / 예요", zh: "是", es: "es / soy" } },
+            { text: "があります。", sub: { ja: "〜があります（物・場所）", en: "there is / have (thing)", ko: "~있어요", zh: "有", es: "hay" } },
+            { text: "が好きです。", sub: { ja: "〜が好きです", en: "like", ko: "~좋아해요", zh: "喜欢", es: "me gusta" } },
+            { text: "と思います。", sub: { ja: "〜と思います", en: "I think", ko: "~생각해요", zh: "我觉得", es: "creo que" } },
+            { text: "に見えます。", sub: { ja: "〜に見えます", en: "seems / looks like", ko: "~처럼 보여요", zh: "看起来", es: "parece" } }
+          ],
+          O: [
+            { text: "日本食", sub: { ja: "日本食", en: "Japanese food", ko: "일식", zh: "日本菜", es: "comida japonesa" } },
+            { text: "この場所", sub: { ja: "この場所", en: "this place", ko: "이곳", zh: "这个地方", es: "este lugar" } },
+            { text: "質問", sub: { ja: "質問", en: "a question", ko: "질문", zh: "问题", es: "una pregunta" } },
+            { text: "時間", sub: { ja: "時間", en: "time", ko: "시간", zh: "时间", es: "tiempo" } }
+          ],
+          C: [
+            { text: "とてもおいしい", sub: { ja: "とてもおいしい", en: "very delicious", ko: "아주 맛있어요", zh: "很好吃", es: "muy rico" } },
+            { text: "とても便利", sub: { ja: "とても便利", en: "very convenient", ko: "아주 편리해요", zh: "非常方便", es: "muy conveniente" } },
+            { text: "おもしろい", sub: { ja: "おもしろい", en: "interesting / fun", ko: "재미있어요", zh: "很有趣", es: "interesante" } },
+            { text: "少し忙しい", sub: { ja: "少し忙しい", en: "a little busy", ko: "조금 바빠요", zh: "有点忙", es: "un poco ocupado/a" } },
+            { text: "ここに", sub: { ja: "ここに", en: "here", ko: "여기에", zh: "在这里", es: "aquí" } }
+          ]
         },
         en: {
           S: [
@@ -1108,35 +1146,6 @@ const DEFAULT_TABS = {
             { text: "aquí.", sub: { ja: "ここで", en: "here", ko: "여기", zh: "在这里", es: "aquí" } }
           ]
         },
-        ja: {
-  S: [
-    { text: "これは", sub: { ja: "これは", en: "This", ko: "이것은", zh: "这个", es: "Esto" } },
-    { text: "それは", sub: { ja: "それは", en: "That", ko: "그것은", zh: "那个", es: "Eso" } },
-    { text: "ここは", sub: { ja: "ここは", en: "Here", ko: "여기는", zh: "这里", es: "Aquí" } },
-    { text: "この料理は", sub: { ja: "この料理は", en: "This dish", ko: "이 요리는", zh: "这道菜", es: "Este plato" } },
-    { text: "私は", sub: { ja: "私は", en: "I", ko: "저는", zh: "我", es: "Yo" } }
-  ],
-  V: [
-    { text: "です。", sub: { ja: "〜です", en: "is / am / are (polite)", ko: "~이에요 / 예요", zh: "是", es: "es / soy" } },
-    { text: "があります。", sub: { ja: "〜があります（物・場所）", en: "there is / have (thing)", ko: "~있어요", zh: "有", es: "hay" } },
-    { text: "が好きです。", sub: { ja: "〜が好きです", en: "like", ko: "~좋아해요", zh: "喜欢", es: "me gusta" } },
-    { text: "と思います。", sub: { ja: "〜と思います", en: "I think", ko: "~생각해요", zh: "我觉得", es: "creo que" } },
-    { text: "に見えます。", sub: { ja: "〜に見えます", en: "seems / looks like", ko: "~처럼 보여요", zh: "看起来", es: "parece" } }
-  ],
-  O: [
-    { text: "日本食", sub: { ja: "日本食", en: "Japanese food", ko: "일식", zh: "日本菜", es: "comida japonesa" } },
-    { text: "この場所", sub: { ja: "この場所", en: "this place", ko: "이곳", zh: "这个地方", es: "este lugar" } },
-    { text: "質問", sub: { ja: "質問", en: "a question", ko: "질문", zh: "问题", es: "una pregunta" } },
-    { text: "時間", sub: { ja: "時間", en: "time", ko: "시간", zh: "时间", es: "tiempo" } }
-  ],
-  C: [
-    { text: "とてもおいしい", sub: { ja: "とてもおいしい", en: "very delicious", ko: "아주 맛있어요", zh: "很好吃", es: "muy rico" } },
-    { text: "とても便利", sub: { ja: "とても便利", en: "very convenient", ko: "아주 편리해요", zh: "非常方便", es: "muy conveniente" } },
-    { text: "おもしろい", sub: { ja: "おもしろい", en: "interesting / fun", ko: "재미있어요", zh: "很有趣", es: "interesante" } },
-    { text: "少し忙しい", sub: { ja: "少し忙しい", en: "a little busy", ko: "조금 바빠요", zh: "有点忙", es: "un poco ocupado/a" } },
-    { text: "ここに", sub: { ja: "ここに", en: "here", ko: "여기에", zh: "在这里", es: "aquí" } }
-  ]
-},
         ko: {
           S: [
             { text: "저는", sub: { ja: "私は", en: "I", ko: "저는", zh: "我", es: "Yo" } },
@@ -1178,6 +1187,32 @@ const DEFAULT_TABS = {
           ko: "만약 ~라면 (조건문)",
           zh: "如果…… (If / Si...)",
           es: "Condicionales (If / Si...)"
+        },
+        ja: {
+          S: [
+            { text: "もし時間が", sub: { ja: "もし時間が", en: "If time", ko: "만약 시간이", zh: "如果时间", es: "Si hay tiempo" } },
+            { text: "もしあなたが", sub: { ja: "もしあなたが", en: "If you", ko: "만약 당신이", zh: "如果你", es: "Si tú" } },
+            { text: "もし私たちが", sub: { ja: "もし私たちが", en: "If we", ko: "만약 우리가", zh: "如果我们", es: "Si nosotros/as" } },
+            { text: "都合が", sub: { ja: "都合が", en: "If schedule / convenience", ko: "형편이", zh: "如果方便", es: "Si es conveniente" } }
+          ],
+          V: [
+            { text: "あれば、", sub: { ja: "あれば、", en: "is available,", ko: "있다면,", zh: "有的话，", es: "hay," } },
+            { text: "必要なら、", sub: { ja: "必要なら、", en: "is needed,", ko: "필요하다면,", zh: "需要的话，", es: "es necesario," } },
+            { text: "行きたいなら、", sub: { ja: "行きたいなら、", en: "want to go,", ko: "가고 싶다면,", zh: "想去的话，", es: "quieres ir," } },
+            { text: "よければ、", sub: { ja: "よければ、", en: "is okay,", ko: "괜찮다면,", zh: "可以的话，", es: "está bien," } }
+          ],
+          O: [
+            { text: "質問を", sub: { ja: "質問を", en: "a question", ko: "질문을", zh: "问题", es: "una pregunta" } },
+            { text: "助けが", sub: { ja: "助けが", en: "help", ko: "도움이", zh: "帮助", es: "ayuda" } },
+            { text: "その店に", sub: { ja: "その店に", en: "to that shop", ko: "그 가게에", zh: "去那家店", es: "a esa tienda" } },
+            { text: "余裕が", sub: { ja: "余裕が", en: "room / free time", ko: "여유가", zh: "时间/余地", es: "tiempo" } }
+          ],
+          C: [
+            { text: "教えてください。", sub: { ja: "教えてください。", en: "please tell me.", ko: "알려 주세요.", zh: "请告诉我。", es: "por favor, avísame." } },
+            { text: "一緒に行けます。", sub: { ja: "一緒に行けます。", en: "we can go together.", ko: "같이 갈 수 있어요.", zh: "可以一起去。", es: "podemos ir juntos/as." } },
+            { text: "手伝います。", sub: { ja: "手伝います。", en: "I will help.", ko: "도와줄게요.", zh: "我来帮忙。", es: "te ayudo." } },
+            { text: "連絡してください。", sub: { ja: "連絡してください。", en: "please contact me.", ko: "연락 주세요.", zh: "请联系我。", es: "contáctame, por favor." } }
+          ]
         },
         en: {
           S: [
@@ -1250,32 +1285,6 @@ const DEFAULT_TABS = {
             { text: "te ayudo.", sub: { ja: "私が手伝います", en: "I'll help you", ko: "내가 도와줄게요.", zh: "我来帮你", es: "te ayudo" } }
           ]
         },
-        ja: {
-  S: [
-    { text: "もし時間が", sub: { ja: "もし時間が", en: "If time", ko: "만약 시간이", zh: "如果时间", es: "Si hay tiempo" } },
-    { text: "もしあなたが", sub: { ja: "もしあなたが", en: "If you", ko: "만약 당신이", zh: "如果你", es: "Si tú" } },
-    { text: "もし私たちが", sub: { ja: "もし私たちが", en: "If we", ko: "만약 우리가", zh: "如果我们", es: "Si nosotros/as" } },
-    { text: "都合が", sub: { ja: "都合が", en: "If schedule / convenience", ko: "형편이", zh: "如果方便", es: "Si es conveniente" } }
-  ],
-  V: [
-    { text: "あれば、", sub: { ja: "あれば、", en: "is available,", ko: "있다면,", zh: "有的话，", es: "hay," } },
-    { text: "必要なら、", sub: { ja: "必要なら、", en: "is needed,", ko: "필요하다면,", zh: "需要的话，", es: "es necesario," } },
-    { text: "行きたいなら、", sub: { ja: "行きたいなら、", en: "want to go,", ko: "가고 싶다면,", zh: "想去的话，", es: "quieres ir," } },
-    { text: "よければ、", sub: { ja: "よければ、", en: "is okay,", ko: "괜찮다면,", zh: "可以的话，", es: "está bien," } }
-  ],
-  O: [
-    { text: "質問を", sub: { ja: "質問を", en: "a question", ko: "질문을", zh: "问题", es: "una pregunta" } },
-    { text: "助けが", sub: { ja: "助けが", en: "help", ko: "도움이", zh: "帮助", es: "ayuda" } },
-    { text: "その店に", sub: { ja: "その店に", en: "to that shop", ko: "그 가게에", zh: "去那家店", es: "a esa tienda" } },
-    { text: "余裕が", sub: { ja: "余裕が", en: "room / free time", ko: "여유가", zh: "时间/余地", es: "tiempo" } }
-  ],
-  C: [
-    { text: "教えてください。", sub: { ja: "教えてください。", en: "please tell me.", ko: "알려 주세요.", zh: "请告诉我。", es: "por favor, avísame." } },
-    { text: "一緒に行けます。", sub: { ja: "一緒に行けます。", en: "we can go together.", ko: "같이 갈 수 있어요.", zh: "可以一起去。", es: "podemos ir juntos/as." } },
-    { text: "手伝います。", sub: { ja: "手伝います。", en: "I will help.", ko: "도와줄게요.", zh: "我来帮忙。", es: "te ayudo." } },
-    { text: "連絡してください。", sub: { ja: "連絡してください。", en: "please contact me.", ko: "연락 주세요.", zh: "请联系我。", es: "contáctame, por favor." } }
-  ]
-},
         ko: {
           S: [
             { text: "만약 시간이", sub: { ja: "もし時間が", en: "If time", ko: "만약 시간이", zh: "如果时间", es: "Si hay tiempo" } },
@@ -1310,6 +1319,33 @@ const DEFAULT_TABS = {
           ko: "부탁·허락 (~할 수 있나요?)",
           zh: "请求与许可 (Can / ¿Puedes...)",
           es: "Peticiones y Permiso (Can / ¿Puedes...)"
+        },
+        ja: {
+          S: [
+            { text: "すみませんが、", sub: { ja: "すみませんが、", en: "Excuse me, but", ko: "죄송하지만,", zh: "不好意思，", es: "Disculpa, pero" } },
+            { text: "ちょっと", sub: { ja: "ちょっと", en: "Just a moment / a little", ko: "잠깐", zh: "稍微 / 一下", es: "Un momento" } },
+            { text: "私は", sub: { ja: "私は", en: "I", ko: "저는", zh: "我", es: "Yo" } },
+            { text: "あなたが", sub: { ja: "あなたが", en: "You", ko: "당신이", zh: "你", es: "Tú" } }
+          ],
+          V: [
+            { text: "もらえますか？", sub: { ja: "もらえますか？", en: "Can I have/get...?", ko: "받을 수 있을까요?", zh: "可以给我……吗？", es: "¿Puedo tener...?" } },
+            { text: "教えていただけますか？", sub: { ja: "教えていただけますか？", en: "Could you tell me...?", ko: "알려 주실 수 있나요?", zh: "可以告诉我……吗？", es: "¿Podrías decirme...?" } },
+            { text: "見せていただけますか？", sub: { ja: "見せていただけますか？", en: "Could you show me...?", ko: "보여 주실 수 있나요?", zh: "可以给我看看……吗？", es: "¿Podrías mostrarme...?" } },
+            { text: "撮っていただけますか？", sub: { ja: "撮っていただけますか？", en: "Could you take a photo...?", ko: "찍어 주실 수 있어요?", zh: "可以帮我拍……吗？", es: "¿Puedes tomar...?" } }
+          ],
+          O: [
+            { text: "メニューを", sub: { ja: "メニューを", en: "the menu", ko: "메뉴판을", zh: "菜单", es: "el menú" } },
+            { text: "お水を", sub: { ja: "お水を", en: "water", ko: "물을", zh: "水", es: "agua" } },
+            { text: "お会計を", sub: { ja: "お会計を", en: "the bill / check", ko: "계산을", zh: "结账", es: "la cuenta" } },
+            { text: "Wi-Fiのパスワードを", sub: { ja: "Wi-Fiのパスワードを", en: "the Wi-Fi password", ko: "와이파이 비밀번호를", zh: "Wi-Fi密码", es: "la contraseña del Wi-Fi" } },
+            { text: "写真を", sub: { ja: "写真を", en: "a photo", ko: "사진을", zh: "照片", es: "una foto" } }
+          ],
+          C: [
+            { text: "今すぐ", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로", zh: "现在马上", es: "ahora mismo" } },
+            { text: "店内で食べます。", sub: { ja: "店内で食べます。", en: "I'll eat here.", ko: "매장에서 먹을게요.", zh: "在店里吃。", es: "Como aquí." } },
+            { text: "持ち帰りでお願いします。", sub: { ja: "持ち帰りでお願いします。", en: "To go, please.", ko: "포장해 주세요.", zh: "请打包。", es: "Para llevar, por favor." } },
+            { text: "お願いします。", sub: { ja: "お願いします。", en: "Please.", ko: "부탁드립니다.", zh: "拜托了。", es: "Por favor." } }
+          ]
         },
         en: {
           S: [
@@ -1387,33 +1423,6 @@ const DEFAULT_TABS = {
             { text: "para llevar?", sub: { ja: "持ち帰りで？", en: "to go?", ko: "포장으로?", zh: "打包带走", es: "¿para llevar?" } }
           ]
         },
-        ja: {
-  S: [
-    { text: "すみませんが、", sub: { ja: "すみませんが、", en: "Excuse me, but", ko: "죄송하지만,", zh: "不好意思，", es: "Disculpa, pero" } },
-    { text: "ちょっと", sub: { ja: "ちょっと", en: "Just a moment / a little", ko: "잠깐", zh: "稍微 / 一下", es: "Un momento" } },
-    { text: "私は", sub: { ja: "私は", en: "I", ko: "저는", zh: "我", es: "Yo" } },
-    { text: "あなたが", sub: { ja: "あなたが", en: "You", ko: "당신이", zh: "你", es: "Tú" } }
-  ],
-  V: [
-    { text: "もらえますか？", sub: { ja: "もらえますか？", en: "Can I have/get...?", ko: "받을 수 있을까요?", zh: "可以给我……吗？", es: "¿Puedo tener...?" } },
-    { text: "教えていただけますか？", sub: { ja: "教えていただけますか？", en: "Could you tell me...?", ko: "알려 주실 수 있나요?", zh: "可以告诉我……吗？", es: "¿Podrías decirme...?" } },
-    { text: "見せていただけますか？", sub: { ja: "見せていただけますか？", en: "Could you show me...?", ko: "보여 주실 수 있나요?", zh: "可以给我看看……吗？", es: "¿Podrías mostrarme...?" } },
-    { text: "撮っていただけますか？", sub: { ja: "撮っていただけますか？", en: "Could you take a photo...?", ko: "찍어 주실 수 있어요?", zh: "可以帮我拍……吗？", es: "¿Puedes tomar...?" } }
-  ],
-  O: [
-    { text: "メニューを", sub: { ja: "メニューを", en: "the menu", ko: "메뉴판을", zh: "菜单", es: "el menú" } },
-    { text: "お水を", sub: { ja: "お水を", en: "water", ko: "물을", zh: "水", es: "agua" } },
-    { text: "お会計を", sub: { ja: "お会計を", en: "the bill / check", ko: "계산을", zh: "结账", es: "la cuenta" } },
-    { text: "Wi-Fiのパスワードを", sub: { ja: "Wi-Fiのパスワードを", en: "the Wi-Fi password", ko: "와이파이 비밀번호를", zh: "Wi-Fi密码", es: "la contraseña del Wi-Fi" } },
-    { text: "写真を", sub: { ja: "写真を", en: "a photo", ko: "사진을", zh: "照片", es: "una foto" } }
-  ],
-  C: [
-    { text: "今すぐ", sub: { ja: "今すぐ", en: "right now", ko: "지금 바로", zh: "现在马上", es: "ahora mismo" } },
-    { text: "店内で食べます。", sub: { ja: "店内で食べます。", en: "I'll eat here.", ko: "매장에서 먹을게요.", zh: "在店里吃。", es: "Como aquí." } },
-    { text: "持ち帰りでお願いします。", sub: { ja: "持ち帰りでお願いします。", en: "To go, please.", ko: "포장해 주세요.", zh: "请打包。", es: "Para llevar, por favor." } },
-    { text: "お願いします。", sub: { ja: "お願いします。", en: "Please.", ko: "부탁드립니다.", zh: "拜托了。", es: "Por favor." } }
-  ]
-},
         ko: {
           S: [
             { text: "제가", sub: { ja: "私が", en: "I", ko: "제가", zh: "我", es: "Yo" } },
@@ -1449,6 +1458,32 @@ const DEFAULT_TABS = {
           ko: "질문·장소 (어디/어떻게...)",
           zh: "提问与地点 (Where / ¿Dónde...)",
           es: "Preguntas y Lugares (Where / ¿Dónde...)"
+        },
+        ja: {
+          S: [
+            { text: "一番近い駅は", sub: { ja: "一番近い駅は", en: "The nearest station", ko: "가장 가까운 역은", zh: "最近的车站", es: "La estación más cercana" } },
+            { text: "お手洗いは", sub: { ja: "お手洗いは", en: "The restroom", ko: "화장실은", zh: "洗手间", es: "El baño" } },
+            { text: "この切符は", sub: { ja: "この切符は", en: "This ticket", ko: "이 표는", zh: "这张票", es: "Este boleto" } },
+            { text: "あの電車は", sub: { ja: "あの電車は", en: "That train", ko: "그 전철은", zh: "那趟电车", es: "Ese tren" } }
+          ],
+          V: [
+            { text: "どこにありますか？", sub: { ja: "どこにありますか？", en: "Where is it?", ko: "어디에 있어요?", zh: "在哪里？", es: "¿Dónde está?" } },
+            { text: "どうやって行きますか？", sub: { ja: "どうやって行きますか？", en: "How do I get there?", ko: "어떻게 가요?", zh: "怎么去？", es: "¿Cómo se va?" } },
+            { text: "いくらですか？", sub: { ja: "いくらですか？", en: "How much is it?", ko: "얼마예요?", zh: "多少钱？", es: "¿Cuánto cuesta?" } },
+            { text: "何時に出発しますか？", sub: { ja: "何時に出発しますか？", en: "What time does it leave?", ko: "몇 시에 출발해요?", zh: "几点出发？", es: "¿A qué hora sale?" } }
+          ],
+          O: [
+            { text: "どこへ", sub: { ja: "どこへ", en: "where to", ko: "어디로", zh: "去哪里", es: "a dónde" } },
+            { text: "どのように", sub: { ja: "どのように", en: "how", ko: "어떻게", zh: "怎么", es: "cómo" } },
+            { text: "どれくらい", sub: { ja: "どれくらい", en: "how much / long", ko: "얼마나", zh: "多少/多久", es: "cuánto" } },
+            { text: "何時に", sub: { ja: "何時に", en: "what time", ko: "몇 시에", zh: "几点", es: "a qué hora" } }
+          ],
+          C: [
+            { text: "ここから", sub: { ja: "ここから", en: "from here", ko: "여기서부터", zh: "从这里", es: "desde aquí" } },
+            { text: "今", sub: { ja: "今", en: "now", ko: "지금", zh: "现在", es: "ahora" } },
+            { text: "今日", sub: { ja: "今日", en: "today", ko: "오늘", zh: "今天", es: "hoy" } },
+            { text: "営業していますか？", sub: { ja: "営業していますか？", en: "Is it open?", ko: "영업하나요?", zh: "营业吗？", es: "¿Está abierto?" } }
+          ]
         },
         en: {
           S: [
@@ -1525,32 +1560,6 @@ const DEFAULT_TABS = {
             { text: "hoy?", sub: { ja: "今日？", en: "today?", ko: "오늘?", zh: "今天？", es: "¿hoy?" } }
           ]
         },
-        ja: {
-  S: [
-    { text: "一番近い駅は", sub: { ja: "一番近い駅は", en: "The nearest station", ko: "가장 가까운 역은", zh: "最近的车站", es: "La estación más cercana" } },
-    { text: "お手洗いは", sub: { ja: "お手洗いは", en: "The restroom", ko: "화장실은", zh: "洗手间", es: "El baño" } },
-    { text: "この切符は", sub: { ja: "この切符は", en: "This ticket", ko: "이 표는", zh: "这张票", es: "Este boleto" } },
-    { text: "あの電車は", sub: { ja: "あの電車は", en: "That train", ko: "그 전철은", zh: "那趟电车", es: "Ese tren" } }
-  ],
-  V: [
-    { text: "どこにありますか？", sub: { ja: "どこにありますか？", en: "Where is it?", ko: "어디에 있어요?", zh: "在哪里？", es: "¿Dónde está?" } },
-    { text: "どうやって行きますか？", sub: { ja: "どうやって行きますか？", en: "How do I get there?", ko: "어떻게 가요?", zh: "怎么去？", es: "¿Cómo se va?" } },
-    { text: "いくらですか？", sub: { ja: "いくらですか？", en: "How much is it?", ko: "얼마예요?", zh: "多少钱？", es: "¿Cuánto cuesta?" } },
-    { text: "何時に出発しますか？", sub: { ja: "何時に出発しますか？", en: "What time does it leave?", ko: "몇 시에 출발해요?", zh: "几点出发？", es: "¿A qué hora sale?" } }
-  ],
-  O: [
-    { text: "どこへ", sub: { ja: "どこへ", en: "where to", ko: "어디로", zh: "去哪里", es: "a dónde" } },
-    { text: "どのように", sub: { ja: "どのように", en: "how", ko: "어떻게", zh: "怎么", es: "cómo" } },
-    { text: "どれくらい", sub: { ja: "どれくらい", en: "how much / long", ko: "얼마나", zh: "多少/多久", es: "cuánto" } },
-    { text: "何時に", sub: { ja: "何時に", en: "what time", ko: "몇 시에", zh: "几点", es: "a qué hora" } }
-  ],
-  C: [
-    { text: "ここから", sub: { ja: "ここから", en: "from here", ko: "여기서부터", zh: "从这里", es: "desde aquí" } },
-    { text: "今", sub: { ja: "今", en: "now", ko: "지금", zh: "现在", es: "ahora" } },
-    { text: "今日", sub: { ja: "今日", en: "today", ko: "오늘", zh: "今天", es: "hoy" } },
-    { text: "営業していますか？", sub: { ja: "営業していますか？", en: "Is it open?", ko: "영업하나요?", zh: "营业吗？", es: "¿Está abierto?" } }
-  ]
-},
         ko: {
           S: [
             { text: "가장 가까운 지하철역이", sub: { ja: "一番近い地下鉄駅が", en: "The nearest subway station", ko: "가장 가까운 지하철역이", zh: "最近的地铁站", es: "La estación de metro más cercana" } },
@@ -1674,8 +1683,30 @@ const DEFAULT_TABS = {
     }
 
     // ==========================================
-    // 4.5 Apply Guide Language to UI
+    // 4.5 Legend Bar & Guide Language Application
     // ==========================================
+    function renderLegendBar() {
+      const t = tUi();
+      const bar = document.getElementById('legend-bar');
+      if (!bar) return;
+      bar.replaceChildren();
+
+      getOrderedCols(currentLang).forEach(col => {
+        const span = document.createElement('span');
+        span.className = 'flex items-center gap-1';
+
+        const dot = document.createElement('span');
+        dot.className = `w-2 h-2 rounded-full ${col.dotClass}`;
+
+        const bold = document.createElement('b');
+        bold.textContent = t[col.legendKey] || col.key;
+
+        span.appendChild(dot);
+        span.appendChild(bold);
+        bar.appendChild(span);
+      });
+    }
+
     function applyUiLanguage(nextGuideLang) {
       uiLang = UI_I18N[nextGuideLang] ? nextGuideLang : 'ja';
       localStorage.setItem('cb_ui_lang', uiLang);
@@ -1727,19 +1758,17 @@ const DEFAULT_TABS = {
       document.getElementById('slot-example-hint').textContent = t.slotExampleHint;
       document.getElementById('jp-slot-input').placeholder = t.slotPlaceholder;
       document.getElementById('translate-btn').textContent = t.translateBtn;
-      document.getElementById('quick-cand-label').textContent = t.quickCandLabel;
+
+      const qLabel = document.getElementById('quick-cand-label');
+      if (qLabel) qLabel.textContent = t.quickCandLabel;
 
       document.getElementById('sec2-title').textContent = t.sec2Title;
       document.getElementById('sec2-hint').textContent = t.sec2Hint;
-      document.getElementById('legend-s').textContent = t.legendS;
-      document.getElementById('legend-v').textContent = t.legendV;
-      document.getElementById('legend-o').textContent = t.legendO;
-      document.getElementById('legend-c').textContent = t.legendC;
 
       const statusEl = document.getElementById('conv-status-badge');
       if (convActive) {
         statusEl.textContent = t.statusActive;
-      } else if (statusEl.textContent === '完了' || statusEl.textContent === 'Done' || statusEl.textContent === '완료') {
+      } else if (['完了', 'Done', '완료', '已完成', 'Completado'].includes(statusEl.textContent)) {
         statusEl.textContent = t.statusDone;
       } else {
         statusEl.textContent = t.statusIdle;
@@ -1747,6 +1776,7 @@ const DEFAULT_TABS = {
 
       updateConvProgressUI();
       updateConvTimerUI();
+      renderLegendBar();
       renderTabs();
       renderFourColGrid();
       renderSentenceBoard();
@@ -1909,36 +1939,37 @@ Return JSON only:
     }
 
     // ==========================================
-    // 7. Rendering Tabs & S / V / O / C Grid
+    // 7. Rendering Tabs & Word-Order 4-Col Grid
     // ==========================================
-function setLanguage(lang) {
-  if (currentLang === lang) return;
-  currentLang = lang;
-  sentenceChunks = [];
-  document.getElementById('ai-feedback-box').classList.add('hidden');
-  document.getElementById('ai-reply-box').classList.add('hidden');
-  document.getElementById('svoc-decompose-box').classList.add('hidden');
+    function setLanguage(lang) {
+      if (currentLang === lang) return;
+      currentLang = lang;
+      sentenceChunks = [];
+      document.getElementById('ai-feedback-box').classList.add('hidden');
+      document.getElementById('ai-reply-box').classList.add('hidden');
+      document.getElementById('svoc-decompose-box').classList.add('hidden');
 
-  const btnJa = document.getElementById('lang-ja');
-  const btnEn = document.getElementById('lang-en');
-  const btnZh = document.getElementById('lang-zh');
-  const btnEs = document.getElementById('lang-es');
-  const btnKo = document.getElementById('lang-ko');
+      const btnJa = document.getElementById('lang-ja');
+      const btnEn = document.getElementById('lang-en');
+      const btnZh = document.getElementById('lang-zh');
+      const btnEs = document.getElementById('lang-es');
+      const btnKo = document.getElementById('lang-ko');
 
-  const inactive = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
-  btnJa.className = lang === 'ja' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-amber-700 shadow-xs' : inactive;
-  btnEn.className = lang === 'en' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-700 shadow-xs' : inactive;
-  btnZh.className = lang === 'zh' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-rose-600 shadow-xs' : inactive;
-  btnEs.className = lang === 'es' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-emerald-700 shadow-xs' : inactive;
-  btnKo.className = lang === 'ko' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-indigo-700 shadow-xs' : inactive;
+      const inactive = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+      btnJa.className = lang === 'ja' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-amber-700 shadow-xs' : inactive;
+      btnEn.className = lang === 'en' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-700 shadow-xs' : inactive;
+      btnZh.className = lang === 'zh' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-rose-600 shadow-xs' : inactive;
+      btnEs.className = lang === 'es' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-emerald-700 shadow-xs' : inactive;
+      btnKo.className = lang === 'ko' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-indigo-700 shadow-xs' : inactive;
 
-  renderTabs();
-  renderFourColGrid();
-  renderSentenceBoard();
-  if (appMode === 'conversation') {
-    resetConversation();
-  }
-}
+      renderLegendBar();
+      renderTabs();
+      renderFourColGrid();
+      renderSentenceBoard();
+      if (appMode === 'conversation') {
+        resetConversation();
+      }
+    }
 
     function selectTab(tabKey) {
       currentTab = tabKey;
@@ -2046,7 +2077,7 @@ function setLanguage(lang) {
       grid.replaceChildren();
       const tabData = DEFAULT_TABS[currentTab]?.[currentLang] || { S: [], V: [], O: [], C: [] };
 
-      COLS_META.forEach(col => {
+      getOrderedCols(currentLang).forEach(col => {
         const colHeaderLabel = t.colHeaders[col.key] || col.key;
         const colBox = document.createElement('div');
         colBox.className = `rounded-2xl border ${col.headerBg} p-3 space-y-2.5`;
@@ -2153,16 +2184,16 @@ function setLanguage(lang) {
       }
     }
 
-function buildFullText() {
-  if (sentenceChunks.length === 0) return '';
-  if (currentLang === 'zh' || currentLang === 'ja') {
-    return sentenceChunks.map(c => c.text).join('');
-  }
-  return sentenceChunks
-    .map(c => c.text.trim())
-    .join(' ')
-    .replace(/\s+([,.?!])/g, '$1');
-}
+    function buildFullText() {
+      if (sentenceChunks.length === 0) return '';
+      if (currentLang === 'zh' || currentLang === 'ja') {
+        return sentenceChunks.map(c => c.text).join('');
+      }
+      return sentenceChunks
+        .map(c => c.text.trim())
+        .join(' ')
+        .replace(/\s+([,.?!])/g, '$1');
+    }
 
     function renderSentenceBoard() {
       const t = tUi();
@@ -3182,11 +3213,11 @@ Return JSON only:
       document.getElementById('mode-builder').addEventListener('click', () => setAppMode('builder'));
       document.getElementById('mode-conversation').addEventListener('click', () => setAppMode('conversation'));
 
+      document.getElementById('lang-ja').addEventListener('click', () => setLanguage('ja'));
       document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
       document.getElementById('lang-zh').addEventListener('click', () => setLanguage('zh'));
       document.getElementById('lang-es').addEventListener('click', () => setLanguage('es'));
       document.getElementById('lang-ko').addEventListener('click', () => setLanguage('ko'));
-      document.getElementById('lang-ja').addEventListener('click', () => setLanguage('ja'));
 
       document.getElementById('open-phrasebook-btn').addEventListener('click', openPhrasebookModal);
       document.getElementById('close-phrasebook-btn').addEventListener('click', closePhrasebookModal);
