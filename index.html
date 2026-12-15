@@ -1672,7 +1672,7 @@
       }, 2400);
     }
 
-    function speakText(text, lang = currentLang, rate = 1.0) {
+function speakText(text, lang = currentLang, rate = 1.0) {
       const cleaned = String(text || '').trim();
       if (!cleaned || !('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
@@ -1680,6 +1680,36 @@
       u.lang = LANG_META[lang]?.speechLang || 'en-US';
       u.rate = rate;
       window.speechSynthesis.speak(u);
+    }
+
+    function speakTextAsync(text, lang = currentLang, rate = 1.0) {
+      const cleaned = String(text || '').trim();
+      if (!cleaned || !('speechSynthesis' in window)) {
+        return Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(cleaned);
+        u.lang = LANG_META[lang]?.speechLang || 'en-US';
+        u.rate = rate;
+
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(fallbackTimer);
+          resolve();
+        };
+
+        u.onend = done;
+        u.onerror = done;
+
+        // 一部ブラウザで onend が発火しないケース向けの安全タイマー
+        const estimatedMs = Math.max(2500, cleaned.length * 220 + 1500);
+        const fallbackTimer = setTimeout(done, estimatedMs);
+
+        window.speechSynthesis.speak(u);
+      });
     }
 
     // ==========================================
@@ -2417,10 +2447,10 @@ Return JSON only:
       } else {
         convAwaitingReply = false;
         updateConvTimerUI();
-        const ok = await requestAiLine(null, true);
+        const res = await requestAiLine(null, true, true);
         if (convActive) {
           convAwaitingReply = true;
-          if (ok) startConvTimer();
+          if (res.ok) startConvTimer();
         }
       }
     }
@@ -2439,7 +2469,7 @@ Return JSON only:
       document.getElementById('conv-typing')?.remove();
     }
 
-    async function requestAiLine(historyText, isOpening = false) {
+async function requestAiLine(historyText, isOpening = false, autoSpeak = true) {
       const sendBtn = document.getElementById('conv-send-btn');
       sendBtn.disabled = true;
       appendTypingIndicator('🤖 AI...');
@@ -2481,8 +2511,10 @@ Return JSON only:
           isError: false
         });
         renderConvLogs();
-        speakText(aiText, currentLang);
-        return true;
+        if (autoSpeak) {
+          speakText(aiText, currentLang);
+        }
+        return { ok: true, text: aiText };
       } catch (e) {
         removeTypingIndicator();
         convLogs.push({
@@ -2495,13 +2527,13 @@ Return JSON only:
         });
         renderConvLogs();
         showToast(e.message);
-        return false;
+        return { ok: false, text: '' };
       } finally {
         sendBtn.disabled = false;
       }
     }
 
-    async function submitConversationTurn() {
+async function submitConversationTurn() {
       if (!convActive || !convAwaitingReply) return;
 
       const directVal = document.getElementById('conv-direct-input').value.trim();
@@ -2532,14 +2564,23 @@ Return JSON only:
       document.getElementById('conv-direct-input').value = '';
       document.getElementById('conv-timeout-notice').classList.add('hidden');
       renderConvLogs();
-      speakText(userText, currentLang);
 
       const historyText = convLogs
         .filter(m => !m.isError)
         .map(m => `${m.speaker === 'ai' ? 'AI' : 'User'}: ${m.text}`)
         .join('\n');
 
-      const aiOk = await requestAiLine(historyText, false);
+      // 1. プレイヤーの音声再生（完了待機）と AI の返答取得を同時に開始
+      const userSpeechPromise = speakTextAsync(userText, currentLang);
+      const aiRes = await requestAiLine(historyText, false, false);
+
+      // 2. プレイヤーの言葉を読み終わるまで必ず待つ
+      await userSpeechPromise;
+
+      // 3. プレイヤーの読み上げが終わってから、AIの言葉を読み上げる
+      if (aiRes.ok && aiRes.text) {
+        await speakTextAsync(aiRes.text, currentLang);
+      }
 
       if (isFinalTurn) {
         finishConversation();
@@ -2549,7 +2590,7 @@ Return JSON only:
       convCurrentTurn += 1;
       updateConvProgressUI();
       convAwaitingReply = true;
-      if (aiOk) startConvTimer();
+      if (aiRes.ok) startConvTimer();
     }
 
     function finishConversation() {
