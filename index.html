@@ -2393,7 +2393,29 @@ function renderFourColGrid() {
         }
       }, 1000);
     }
+// 9. Conversation Mode Logic の中にある updateConvTimerUI() の直前あたり
+    function syncConvSettingsPanel() {
+      const panel = document.getElementById('conv-settings-panel');
+      const liveMeta = document.getElementById('conv-live-meta');
+      const inlineReset = document.getElementById('conv-inline-reset-btn');
+      if (!panel) return;
 
+      panel.classList.toggle('hidden', convActive);
+      liveMeta?.classList.toggle('hidden', !convActive);
+      inlineReset?.classList.toggle('hidden', !convActive);
+      updateConvLiveMeta();
+    }
+
+    function updateConvLiveMeta() {
+      const liveMeta = document.getElementById('conv-live-meta');
+      if (!liveMeta || !convActive) return;
+      const t = tUi();
+      const timerTxt = convAwaitingReply
+        ? `${t.timerRemainingPrefix} ${Math.max(0, convRemainingSec)}${t.timerSecUnit}`
+        : `${t.timerLimitPrefix} ${convTimeLimit}${t.timerSecUnit}`;
+      liveMeta.textContent = `${convCurrentTurn}/${convMaxTurns} · ${timerTxt}`;
+    }
+    
     function updateConvTimerUI() {
       const t = tUi();
       const el = document.getElementById('conv-timer-display');
@@ -2410,6 +2432,7 @@ function renderFourColGrid() {
       } else {
         el.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs';
       }
+      if (convActive) updateConvLiveMeta();
     }
 
     function updateConvProgressUI() {
@@ -2437,6 +2460,7 @@ function renderFourColGrid() {
       renderConvLogs();
       updateConvProgressUI();
       updateConvTimerUI();
+      syncConvSettingsPanel();
     }
 
     async function startConversation() {
@@ -2460,6 +2484,7 @@ function renderFourColGrid() {
       document.getElementById('conv-status-badge').className = 'px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold';
       updateConvProgressUI();
       renderConvLogs();
+      syncConvSettingsPanel();
 
       if (convOrder === 'first') {
         convAwaitingReply = true;
@@ -2475,28 +2500,6 @@ function renderFourColGrid() {
       }
     }
     
-    function syncConvSettingsPanel() {
-      const panel = document.getElementById('conv-settings-panel');
-      const liveMeta = document.getElementById('conv-live-meta');
-      const inlineReset = document.getElementById('conv-inline-reset-btn');
-      if (!panel) return;
-
-      panel.classList.toggle('hidden', convActive);
-      liveMeta?.classList.toggle('hidden', !convActive);
-      inlineReset?.classList.toggle('hidden', !convActive);
-      updateConvLiveMeta();
-    }
-
-    function updateConvLiveMeta() {
-      const liveMeta = document.getElementById('conv-live-meta');
-      if (!liveMeta || !convActive) return;
-      const t = tUi();
-      const timerTxt = convAwaitingReply
-        ? `${t.timerRemainingPrefix} ${Math.max(0, convRemainingSec)}${t.timerSecUnit}`
-        : `${t.timerLimitPrefix} ${convTimeLimit}${t.timerSecUnit}`;
-      liveMeta.textContent = `${convCurrentTurn}/${convMaxTurns} · ${timerTxt}`;
-    }
-
     function appendTypingIndicator(labelText) {
       const logBox = document.getElementById('conv-log');
       const typing = document.createElement('div');
@@ -2675,6 +2678,7 @@ async function submitConversationTurn() {
       wrap.appendChild(info);
       wrap.appendChild(retryBtn);
       sumBox.appendChild(wrap);
+      syncConvSettingsPanel();
     }
 
     function renderConvLogs() {
@@ -3309,7 +3313,7 @@ Return JSON only:
       document.getElementById('order-second').addEventListener('click', () => setConvOrder('second'));
       document.getElementById('conv-start-btn').addEventListener('click', startConversation);
       document.getElementById('conv-reset-btn').addEventListener('click', resetConversation);
-      document.getElementById('conv-send-btn').addEventListener('click', submitConversationTurn);
+      document.getElementById('conv-inline-reset-btn').addEventListener('click', resetConversation);
 
       document.getElementById('conv-direct-input').addEventListener('keydown', (event) => {
         if (event.key === 'Enter' && !event.shiftKey) {
