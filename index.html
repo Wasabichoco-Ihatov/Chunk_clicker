@@ -2866,11 +2866,15 @@ Ensure "next10Phrases" has exactly 10 practical phrases for the next step.`;
       });
     }
 
-    function openConvHistoryModal() {
+function openConvHistoryModal(focusSessionId = null) {
       renderConvHistoryModal();
       const m = document.getElementById('conv-history-modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
+      if (focusSessionId) {
+        const list = document.getElementById('conv-history-list');
+        if (list) list.scrollTop = 0;
+      }
     }
 
     function closeConvHistoryModal() {
