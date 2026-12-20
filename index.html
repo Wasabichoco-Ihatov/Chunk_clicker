@@ -95,7 +95,8 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 space-y-5">
+<main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 space-y-5">
+  <div id="workspace-grid" class="space-y-5">
 
     <!-- ========================================== -->
     <!-- CONVERSATION MODE PANEL                    -->
@@ -192,6 +193,7 @@
       </div>
     </section>
 
+    <div id="builder-pane" class="space-y-5 min-w-0">
     <!-- ① 組み立てた文 -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -317,6 +319,8 @@
         </div>
         <div id="legend-bar" class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600"></div>
       </div>
+      </div>
+  </div>
 
       <!-- Case Tabs -->
       <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -1816,13 +1820,16 @@ function speakText(text, lang = currentLang, rate = 1.0) {
     // ==========================================
     // 5. Mode Switching (Builder vs Conversation)
     // ==========================================
-    function setAppMode(mode) {
+function setAppMode(mode) {
       if (appMode === mode) return;
       appMode = mode;
 
       const btnBuilder = document.getElementById('mode-builder');
       const btnConv = document.getElementById('mode-conversation');
+      const mainEl = document.getElementById('app-main');
+      const gridEl = document.getElementById('workspace-grid');
       const convSec = document.getElementById('conversation-section');
+      const fourColGrid = document.getElementById('four-col-grid');
       const jpSlot = document.getElementById('jp-translation-slot');
       const noAiNotice = document.getElementById('conv-no-ai-notice');
       const manualWrap = document.getElementById('conv-manual-input-wrap');
@@ -1835,7 +1842,16 @@ function speakText(text, lang = currentLang, rate = 1.0) {
       if (mode === 'conversation') {
         btnConv.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs';
         btnBuilder.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
-        convSec.classList.remove('hidden');
+
+        // 横幅を広げて、PCでは 左=会話 / 右=入力・チャンク の2カラムに
+        mainEl.className = 'flex-1 max-w-[1440px] w-full mx-auto px-4 pt-5 space-y-5';
+        gridEl.className = 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-start';
+        convSec.className = 'lg:col-span-5 lg:sticky lg:top-20 space-y-4 animate-fade-in';
+        document.getElementById('builder-pane').className = 'lg:col-span-7 space-y-5 min-w-0';
+
+        // 右カラム内でチャンクが見やすいように PC は 2列×2段 に調整（スマホは横スクロール）
+        fourColGrid.className = 'flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none gap-3 sm:gap-4 pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar sm:grid-cols-2 items-start';
+
         jpSlot.classList.add('hidden');
         noAiNotice.classList.remove('hidden');
         manualWrap.classList.remove('hidden');
@@ -1845,7 +1861,14 @@ function speakText(text, lang = currentLang, rate = 1.0) {
         stopConvTimer();
         btnBuilder.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-xs';
         btnConv.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
-        convSec.classList.add('hidden');
+
+        // 文構築モードは従来の1カラム（横4列グリッド）に戻す
+        mainEl.className = 'flex-1 max-w-6xl w-full mx-auto px-4 pt-5 space-y-5';
+        gridEl.className = 'space-y-5';
+        convSec.className = 'hidden space-y-4 animate-fade-in';
+        document.getElementById('builder-pane').className = 'space-y-5 min-w-0';
+        fourColGrid.className = 'flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none gap-3 sm:gap-4 pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar sm:grid-cols-2 lg:grid-cols-4 items-start';
+
         jpSlot.classList.remove('hidden');
         noAiNotice.classList.add('hidden');
         manualWrap.classList.add('hidden');
