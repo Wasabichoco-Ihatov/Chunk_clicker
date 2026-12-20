@@ -28,6 +28,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in { animation: fadeIn 0.18s ease-out forwards; }
+    #conv-settings-panel.hidden { display: none !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-16">
@@ -2464,15 +2465,18 @@ function renderFourColGrid() {
     }
 // 9. Conversation Mode Logic の中にある updateConvTimerUI() の直前あたり
 function syncConvSettingsPanel() {
-      const panel = document.getElementById('conv-settings-panel');
-      const liveMeta = document.getElementById('conv-live-meta');
-      const inlineReset = document.getElementById('conv-inline-reset-btn');
-      if (!panel) return;
-      panel.classList.toggle('hidden', convActive);
-      liveMeta?.classList.toggle('hidden', !convActive);
-      inlineReset?.classList.toggle('hidden', !convActive);
-      updateConvLiveMeta();
-    }
+  const panel = document.getElementById('conv-settings-panel');
+  const liveMeta = document.getElementById('conv-live-meta');
+  const inlineReset = document.getElementById('conv-inline-reset-btn');
+  if (!panel) return;
+
+  panel.classList.toggle('hidden', convActive);
+  panel.style.display = convActive ? 'none' : '';
+
+  liveMeta?.classList.toggle('hidden', !convActive);
+  inlineReset?.classList.toggle('hidden', !convActive);
+  updateConvLiveMeta();
+}
 
 function updateConvLiveMeta() {
       const liveMeta = document.getElementById('conv-live-meta');
