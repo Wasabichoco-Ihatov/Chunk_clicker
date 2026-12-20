@@ -2104,19 +2104,20 @@ Return JSON only:
       return btn;
     }
 
-    function renderFourColGrid() {
+function renderFourColGrid() {
       const t = tUi();
       const grid = document.getElementById('four-col-grid');
+      if (!grid) return;
       grid.replaceChildren();
       const tabData = DEFAULT_TABS[currentTab]?.[currentLang] || { S: [], V: [], O: [], C: [] };
 
       getOrderedCols(currentLang).forEach(col => {
-        const colHeaderLabel = t.colHeaders[col.key] || col.key;
+        const colHeaderLabel = t.colHeaders?.[col.key] || col.key;
         const colBox = document.createElement('div');
-        const convColCls = 'shrink-0 w-[82vw] sm:w-[300px] snap-start';
-        const builderColCls = 'shrink-0 w-[82vw] max-w-[340px] sm:w-auto sm:max-w-none snap-start';
-        colBox.className = `${appMode === 'conversation' ? convColCls : builderColCls} rounded-2xl border ${col.headerBg} p-3 space-y-2.5`;
-        colBox.className = `shrink-0 w-[82vw] max-w-[340px] sm:w-auto sm:max-w-none snap-start rounded-2xl border ${col.headerBg} p-3 space-y-2.5`;
+        const colLayoutCls = appMode === 'conversation'
+          ? 'shrink-0 w-[82vw] sm:w-[300px] snap-start'
+          : 'shrink-0 w-[82vw] max-w-[340px] sm:w-auto sm:max-w-none snap-start';
+        colBox.className = `${colLayoutCls} rounded-2xl border ${col.headerBg} p-3 space-y-2.5`;
 
         const header = document.createElement('div');
         header.className = 'flex items-center justify-between gap-1 px-0.5';
