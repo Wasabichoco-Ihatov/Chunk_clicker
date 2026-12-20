@@ -98,92 +98,117 @@
 <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 space-y-5">
   <div id="workspace-grid" class="space-y-5">
 
-    <!-- ========================================== -->
+<!-- ========================================== -->
     <!-- CONVERSATION MODE PANEL                    -->
     <!-- ========================================== -->
-<section id="conversation-section" class="hidden space-y-3 animate-fade-in">
-  <!-- 待機中・完了時のみ表示（ゲーム中は完全非表示） -->
-  <div id="conv-settings-panel" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span id="conv-badge-title" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">🗣️ 会話モード設定</span>
-        <span id="conv-sub-hint" class="text-xs text-slate-500">AI翻訳は使用不可。下のチャンク選択または直接入力で返答してください</span>
-      </div>
-      <div id="conv-status-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
-        待機中
-      </div>
-    </div>
+    <section id="conversation-section" class="hidden space-y-3 animate-fade-in">
+      <!-- 待機中・完了時のみ表示（ゲーム中は完全非表示） -->
+      <div id="conv-settings-panel" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="conv-badge-title" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">🗣️ 会話モード設定</span>
+            <span id="conv-sub-hint" class="text-xs text-slate-500">AI翻訳は使用不可。下のチャンク選択または直接入力で返答してください</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="open-conv-history-btn" type="button" class="px-2.5 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 text-xs font-bold transition">
+              📊 履歴・分析
+            </button>
+            <div id="conv-status-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+              待機中
+            </div>
+          </div>
+        </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-        <div id="conv-order-label" class="font-bold text-slate-700">① 順番（先攻 / 後攻）</div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button id="order-first" type="button" class="py-2 px-2.5 rounded-lg font-bold border transition bg-blue-600 text-white border-blue-600">
-            先攻（自分から）
-          </button>
-          <button id="order-second" type="button" class="py-2 px-2.5 rounded-lg font-bold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">
-            後攻（AIから）
-          </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <!-- ⓪ 会話テーマ（10テーマ） -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 sm:col-span-2">
+            <label for="conv-theme-select" class="block font-bold text-slate-700">🎭 会話テーマ（10テーマ）</label>
+            <select id="conv-theme-select" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="business">ビジネス（会議・報告・商談）</option>
+              <option value="restaurant">レストラン（注文・アレルギー・会計）</option>
+              <option value="travel" selected>旅行中（道案内・観光・移動）</option>
+              <option value="hotel">ホテル（チェックイン・要望）</option>
+              <option value="shopping">買い物（サイズ・値段・返品/免税）</option>
+              <option value="cafe">カフェ・日常雑談（おすすめ・週末）</option>
+              <option value="airport">空港・交通機関（搭乗口・遅延・切符）</option>
+              <option value="hospital">病院・体調不良（症状・薬・予約）</option>
+              <option value="friend">友人との雑談（趣味・映画・近況）</option>
+              <option value="interview">面接・自己紹介（経歴・強み）</option>
+            </select>
+          </div>
+
+          <!-- ① 先攻・後攻 -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 sm:col-span-2">
+            <div id="conv-order-label" class="font-bold text-slate-700">① 順番（先攻 / 後攻）</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="order-first" type="button" class="py-2 px-2.5 rounded-lg font-bold border transition bg-blue-600 text-white border-blue-600">
+                先攻（自分から）
+              </button>
+              <button id="order-second" type="button" class="py-2 px-2.5 rounded-lg font-bold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">
+                後攻（AIから）
+              </button>
+            </div>
+          </div>
+
+          <!-- ② ターン数 -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label id="conv-turns-label" for="conv-max-turns" class="block font-bold text-slate-700">② 会話のターン数（1〜10ターン）</label>
+            <div class="flex items-center gap-2">
+              <input id="conv-max-turns" type="number" min="1" max="10" value="4" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <span id="conv-turns-unit" class="text-slate-500 font-semibold shrink-0">ターン</span>
+            </div>
+          </div>
+
+          <!-- ③ 返答制限時間（秒） -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label id="conv-time-label" for="conv-time-limit" class="block font-bold text-slate-700">③ 返答制限時間（秒）</label>
+            <div class="flex items-center gap-2">
+              <input id="conv-time-limit" type="number" min="5" max="300" value="30" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <span id="conv-time-unit" class="text-slate-500 font-semibold shrink-0">秒</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex-1 min-w-[200px] space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span id="conv-turn-label" class="text-slate-700">ターン進行：0 / 4</span>
+              <span id="conv-timer-display" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs">制限 30 秒</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div id="conv-progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="conv-start-btn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition">
+              ▶ 会話を開始
+            </button>
+            <button id="conv-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+              ↺ リセット
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-        <label id="conv-turns-label" for="conv-max-turns" class="block font-bold text-slate-700">② 会話のターン数（1〜10ターン）</label>
-        <div class="flex items-center gap-2">
-          <input id="conv-max-turns" type="number" min="1" max="10" value="4" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <span id="conv-turns-unit" class="text-slate-500 font-semibold shrink-0">ターン</span>
+      <!-- 会話ログ（ゲーム中はここを広く使える） -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h3 id="conv-log-title" class="text-sm font-bold text-slate-800">💬 会話ログ</h3>
+            <span id="conv-live-meta" class="hidden text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="conv-log-hint" class="text-[11px] text-slate-400">🔊 で各セリフを再生できます</span>
+            <button id="conv-inline-reset-btn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
+              ↺ リセット
+            </button>
+          </div>
         </div>
+        <div id="conv-log" class="min-h-[260px] max-h-[600px] overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs"></div>
+        <div id="conv-summary-box" class="hidden animate-fade-in"></div>
       </div>
-
-      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-        <label id="conv-time-label" for="conv-time-limit" class="block font-bold text-slate-700">③ 返答制限時間（秒）</label>
-        <div class="flex items-center gap-2">
-          <input id="conv-time-limit" type="number" min="5" max="300" value="30" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <span id="conv-time-unit" class="text-slate-500 font-semibold shrink-0">秒</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-      <div class="flex-1 min-w-[200px] space-y-1">
-        <div class="flex items-center justify-between text-xs font-bold">
-          <span id="conv-turn-label" class="text-slate-700">ターン進行：0 / 4</span>
-          <span id="conv-timer-display" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs">制限 30 秒</span>
-        </div>
-        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-          <div id="conv-progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="conv-start-btn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition">
-          ▶ 会話を開始
-        </button>
-        <button id="conv-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-          ↺ リセット
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 会話ログ（ゲーム中はここを広く使える） -->
-  <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <h3 id="conv-log-title" class="text-sm font-bold text-slate-800">💬 会話ログ</h3>
-        <span id="conv-live-meta" class="hidden text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full"></span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span id="conv-log-hint" class="text-[11px] text-slate-400">🔊 で各セリフを再生できます</span>
-        <button id="conv-inline-reset-btn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
-          ↺ リセット
-        </button>
-      </div>
-    </div>
-    <div id="conv-log" class="min-h-[260px] max-h-[600px] overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs"></div>
-    <div id="conv-summary-box" class="hidden animate-fade-in"></div>
-  </div>
-</section>
+    </section>
 
     <div id="builder-pane" class="space-y-5 min-w-0">
     <!-- ① 組み立てた文 -->
@@ -384,7 +409,18 @@
       <div id="phrasebook-modal-list" class="flex-1 overflow-y-auto space-y-2 text-xs"></div>
     </div>
   </div>
-
+  
+<!-- Conversation History & Analysis Modal -->
+  <div id="conv-history-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col p-5 shadow-xl space-y-3 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">📊 会話履歴・口癖＆10フレーズ分析</h3>
+        <button id="close-conv-history-btn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      </div>
+      <div id="conv-history-list" class="flex-1 overflow-y-auto space-y-3 text-xs"></div>
+    </div>
+  </div>
+  
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity z-50"></div>
 
@@ -2394,19 +2430,18 @@ function renderFourColGrid() {
       }, 1000);
     }
 // 9. Conversation Mode Logic の中にある updateConvTimerUI() の直前あたり
-    function syncConvSettingsPanel() {
+function syncConvSettingsPanel() {
       const panel = document.getElementById('conv-settings-panel');
       const liveMeta = document.getElementById('conv-live-meta');
       const inlineReset = document.getElementById('conv-inline-reset-btn');
       if (!panel) return;
-
       panel.classList.toggle('hidden', convActive);
       liveMeta?.classList.toggle('hidden', !convActive);
       inlineReset?.classList.toggle('hidden', !convActive);
       updateConvLiveMeta();
     }
 
-    function updateConvLiveMeta() {
+function updateConvLiveMeta() {
       const liveMeta = document.getElementById('conv-live-meta');
       if (!liveMeta || !convActive) return;
       const t = tUi();
@@ -2522,15 +2557,21 @@ async function requestAiLine(historyText, isOpening = false, autoSpeak = true) {
       try {
         const langLabel = LANG_META[currentLang].label;
         const guideLang = getPromptGuideLang();
+        const themeMeta = CONV_THEMES[convTheme] || CONV_THEMES.travel;
+
         const prompt = isOpening
-          ? `As a conversation partner in a language learning app, write a short opening line in ${langLabel} for everyday chat (cafe, travel, weekend plans). Keep it simple and easy to reply to.
+          ? `As a conversation partner in a language learning app, write a short opening line in ${langLabel}.
+Theme: ${themeMeta.prompt}.
+Keep it simple, natural, and easy to reply to.
 Return JSON only:
 {
   "sentence": "opening line",
   "pinyin": "pinyin if Chinese, otherwise empty string",
   "guide_meaning": "meaning in ${guideLang}"
 }`
-          : `As a conversation partner in a language learning app, write a short, natural reply in ${langLabel} based on this conversation history:
+          : `As a conversation partner in a language learning app, write a short, natural reply in ${langLabel}.
+Theme: ${themeMeta.prompt}.
+Conversation history:
 ${historyText}
 
 Return JSON only:
@@ -2543,9 +2584,7 @@ Return JSON only:
         const r = await callGemini(prompt);
         removeTypingIndicator();
         const aiText = String(r.sentence || '').trim();
-        if (!aiText) {
-          throw new Error('Empty AI reply');
-        }
+        if (!aiText) throw new Error('Empty AI reply');
 
         convLogs.push({
           speaker: 'ai',
@@ -2556,26 +2595,35 @@ Return JSON only:
           isError: false
         });
         renderConvLogs();
-        if (autoSpeak) {
-          speakText(aiText, currentLang);
-        }
+        if (autoSpeak) speakText(aiText, currentLang);
         return { ok: true, text: aiText };
       } catch (e) {
         removeTypingIndicator();
-        convLogs.push({
-          speaker: 'ai',
-          text: `⚠️ ${e.message}`,
-          pinyin: '',
-          jp: '',
-          timedOut: false,
-          isError: true
-        });
+        convLogs.push({ speaker: 'ai', text: `⚠️ ${e.message}`, pinyin: '', jp: '', timedOut: false, isError: true });
         renderConvLogs();
         showToast(e.message);
         return { ok: false, text: '' };
       } finally {
         sendBtn.disabled = false;
       }
+    }
+
+    function saveConvSessionToHistory() {
+      const cleanLogs = convLogs.filter(m => !m.isError);
+      if (cleanLogs.length === 0) return null;
+      const session = {
+        id: Date.now(),
+        savedAt: new Date().toLocaleString('ja-JP'),
+        lang: currentLang,
+        theme: convTheme,
+        turns: convMaxTurns,
+        logs: cleanLogs,
+        analysis: null
+      };
+      convHistorySessions.unshift(session);
+      convHistorySessions = convHistorySessions.slice(0, 50);
+      localStorage.setItem('cb_conv_history_sessions', JSON.stringify(convHistorySessions));
+      return session;
     }
 
 async function submitConversationTurn() {
@@ -2638,14 +2686,17 @@ async function submitConversationTurn() {
       if (aiRes.ok) startConvTimer();
     }
 
-    function finishConversation() {
+function finishConversation() {
       const t = tUi();
       stopConvTimer();
       convActive = false;
       convAwaitingReply = false;
       updateConvTimerUI();
+      syncConvSettingsPanel();
       document.getElementById('conv-status-badge').textContent = t.statusDone;
       document.getElementById('conv-status-badge').className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold';
+
+      const savedSession = saveConvSessionToHistory();
 
       const sumBox = document.getElementById('conv-summary-box');
       sumBox.replaceChildren();
@@ -2658,27 +2709,141 @@ async function submitConversationTurn() {
       wrap.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs';
 
       const info = document.createElement('div');
-      const title = document.createElement('div');
-      title.className = 'font-bold text-emerald-950';
-      title.textContent = `🎉 ${convMaxTurns} / ${convMaxTurns}`;
+      info.innerHTML = `<div class="font-bold text-emerald-950">🎉 ${convMaxTurns} / ${convMaxTurns} 完了（履歴に保存済み）</div>
+                        <div class="text-emerald-800 mt-0.5">発言 ${userCount}回 / 時間超過 ${timeoutCount}回</div>`;
 
-      const detail = document.createElement('div');
-      detail.className = 'text-emerald-800 mt-0.5';
-      detail.textContent = `${userCount} / ${timeoutCount}`;
+      const actions = document.createElement('div');
+      actions.className = 'flex items-center gap-2';
 
-      info.appendChild(title);
-      info.appendChild(detail);
+      if (savedSession) {
+        const analyzeBtn = document.createElement('button');
+        analyzeBtn.type = 'button';
+        analyzeBtn.className = 'px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold transition';
+        analyzeBtn.textContent = '📊 口癖・10フレーズ分析';
+        analyzeBtn.addEventListener('click', () => openConvHistoryModal(savedSession.id));
+        actions.appendChild(analyzeBtn);
+      }
 
       const retryBtn = document.createElement('button');
       retryBtn.type = 'button';
       retryBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition';
       retryBtn.textContent = t.convStart;
       retryBtn.addEventListener('click', startConversation);
+      actions.appendChild(retryBtn);
 
       wrap.appendChild(info);
-      wrap.appendChild(retryBtn);
+      wrap.appendChild(actions);
       sumBox.appendChild(wrap);
-      syncConvSettingsPanel();
+    }
+
+    async function analyzeConvSession(sessionId, cardBody) {
+      const session = convHistorySessions.find(s => s.id === sessionId);
+      if (!session) return;
+      cardBody.innerHTML = '<div class="text-violet-700 font-bold py-2">✨ ログを解析中（口癖・丁寧言い換え・10フレーズ）...</div>';
+
+      try {
+        const userLines = session.logs.filter(m => m.speaker === 'user').map((m, i) => `${i + 1}. ${m.text}`).join('\n');
+        const langLabel = LANG_META[session.lang]?.label || session.lang;
+        const themeLabel = CONV_THEMES[session.theme]?.label || session.theme;
+        const guideLang = getPromptGuideLang();
+
+        const prompt = `Analyze the user's ${langLabel} lines in a "${themeLabel}" conversation.
+User lines:
+${userLines || '(none)'}
+
+Return JSON only:
+{
+  "habits": "summary of user habits, repeated words, or tone tendencies in ${guideLang}",
+  "rewrites": [
+    { "original": "user phrase", "polite": "more polite / natural rewrite", "reason": "short reason in ${guideLang}" }
+  ],
+  "next10Phrases": [
+    { "phrase": "recommended phrase in ${langLabel}", "pinyin": "pinyin if Chinese else empty", "meaning": "meaning in ${guideLang}" }
+  ]
+}
+Ensure "next10Phrases" has exactly 10 practical phrases for the next step.`;
+
+        const res = await callGemini(prompt);
+        session.analysis = res;
+        localStorage.setItem('cb_conv_history_sessions', JSON.stringify(convHistorySessions));
+        renderConvHistoryModal();
+      } catch (e) {
+        cardBody.innerHTML = `<div class="text-rose-600 font-bold py-2">エラー: ${e.message}</div>`;
+      }
+    }
+
+    function renderConvHistoryModal() {
+      const list = document.getElementById('conv-history-list');
+      if (!list) return;
+      list.replaceChildren();
+
+      if (convHistorySessions.length === 0) {
+        list.innerHTML = '<div class="text-slate-400 text-center py-8">保存された会話履歴はまだありません。</div>';
+        return;
+      }
+
+      convHistorySessions.forEach(session => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5';
+        const themeLabel = CONV_THEMES[session.theme]?.label || session.theme;
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2';
+        header.innerHTML = `<div><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold mr-1.5">${session.lang.toUpperCase()}</span>
+                            <span class="font-bold text-slate-900">${themeLabel}</span>
+                            <span class="text-slate-400 ml-2">${session.savedAt}</span></div>`;
+
+        const analyzeBtn = document.createElement('button');
+        analyzeBtn.type = 'button';
+        analyzeBtn.className = 'px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold transition';
+        analyzeBtn.textContent = session.analysis ? '↻ 再分析' : '✨ AIで分析';
+        header.appendChild(analyzeBtn);
+
+        const body = document.createElement('div');
+        body.className = 'space-y-2';
+        analyzeBtn.addEventListener('click', () => analyzeConvSession(session.id, body));
+
+        if (session.analysis) {
+          const a = session.analysis;
+          const habitsDiv = document.createElement('div');
+          habitsDiv.className = 'p-2.5 rounded-lg bg-white border border-slate-200';
+          habitsDiv.innerHTML = `<div class="font-bold text-slate-800 mb-1">🔍 口癖・傾向</div><div class="text-slate-700">${a.habits || ''}</div>`;
+          body.appendChild(habitsDiv);
+
+          if (Array.isArray(a.rewrites) && a.rewrites.length > 0) {
+            const rwDiv = document.createElement('div');
+            rwDiv.className = 'p-2.5 rounded-lg bg-white border border-emerald-200 space-y-1';
+            rwDiv.innerHTML = `<div class="font-bold text-emerald-900">💡 丁寧に言い直せる部分</div>` +
+              a.rewrites.map(r => `<div class="pt-1 border-t border-emerald-100"><span class="line-through text-slate-400">${r.original}</span> → <b class="text-emerald-800">${r.polite}</b><div class="text-slate-500 text-[11px]">${r.reason}</div></div>`).join('');
+            body.appendChild(rwDiv);
+          }
+
+          if (Array.isArray(a.next10Phrases) && a.next10Phrases.length > 0) {
+            const pDiv = document.createElement('div');
+            pDiv.className = 'p-2.5 rounded-lg bg-white border border-violet-200 space-y-1';
+            pDiv.innerHTML = `<div class="font-bold text-violet-900">🚀 次のステップで覚える10フレーズ</div>` +
+              a.next10Phrases.map((p, idx) => `<div class="pt-1 border-t border-violet-100"><b>${idx + 1}. ${p.phrase}</b> ${p.pinyin ? `<span class="text-rose-500 text-[11px]">(${p.pinyin})</span>` : ''} — <span class="text-slate-600">${p.meaning}</span></div>`).join('');
+            body.appendChild(pDiv);
+          }
+        }
+
+        card.appendChild(header);
+        card.appendChild(body);
+        list.appendChild(card);
+      });
+    }
+
+    function openConvHistoryModal() {
+      renderConvHistoryModal();
+      const m = document.getElementById('conv-history-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeConvHistoryModal() {
+      const m = document.getElementById('conv-history-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
     function renderConvLogs() {
@@ -3295,6 +3460,17 @@ Return JSON only:
     // 12. Event Listeners Registration
     // ==========================================
     (function bindEvents() {
+      const themeSel = document.getElementById('conv-theme-select');
+      if (themeSel) {
+        themeSel.value = convTheme;
+        themeSel.addEventListener('change', (e) => {
+          convTheme = e.target.value;
+          localStorage.setItem('cb_conv_theme', convTheme);
+        });
+      }
+      document.getElementById('conv-inline-reset-btn')?.addEventListener('click', resetConversation);
+      document.getElementById('open-conv-history-btn')?.addEventListener('click', openConvHistoryModal);
+      document.getElementById('close-conv-history-btn')?.addEventListener('click', closeConvHistoryModal);
       document.getElementById('ui-lang-select').addEventListener('change', (e) => applyUiLanguage(e.target.value));
 
       document.getElementById('mode-builder').addEventListener('click', () => setAppMode('builder'));
