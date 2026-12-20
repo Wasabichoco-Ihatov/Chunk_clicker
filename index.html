@@ -307,7 +307,7 @@
       </div>
     </section>
 
-    <!-- ② チャンク（一句）を選んでクリック：S / V / O / C -->
+<!-- ② チャンク（一句）を選んでクリック：S / V / O / C -->
     <section class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -319,17 +319,16 @@
         </div>
         <div id="legend-bar" class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600"></div>
       </div>
-      </div>
-  </div>
 
       <!-- Case Tabs -->
       <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <!-- 変更後（携帯：横スクロール / PC：4列グリッド） -->
+      <!-- 携帯：横スクロール / PC：会話モードは横スクロール、文構築モードは4列グリッド -->
       <div id="four-col-grid" class="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none gap-3 sm:gap-4 pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar sm:grid-cols-2 lg:grid-cols-4 items-start"></div>
     </section>
-
-  </main>
+    </div><!-- /#builder-pane -->
+  </div><!-- /#workspace-grid -->
+</main>
 
   <!-- Custom Chunk Modal -->
   <div id="custom-chunk-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
@@ -1820,7 +1819,27 @@ function speakText(text, lang = currentLang, rate = 1.0) {
     // ==========================================
     // 5. Mode Switching (Builder vs Conversation)
     // ==========================================
-if (mode === 'conversation') {
+function setAppMode(mode) {
+      if (appMode === mode && document.getElementById('four-col-grid')?.children.length > 0) return;
+      appMode = mode;
+
+      const btnBuilder = document.getElementById('mode-builder');
+      const btnConv = document.getElementById('mode-conversation');
+      const mainEl = document.getElementById('app-main');
+      const gridEl = document.getElementById('workspace-grid');
+      const convSec = document.getElementById('conversation-section');
+      const builderPane = document.getElementById('builder-pane');
+      const fourColGrid = document.getElementById('four-col-grid');
+      const jpSlot = document.getElementById('jp-translation-slot');
+      const noAiNotice = document.getElementById('conv-no-ai-notice');
+      const manualWrap = document.getElementById('conv-manual-input-wrap');
+      const builderBtns = document.getElementById('builder-action-buttons');
+
+      document.getElementById('ai-feedback-box').classList.add('hidden');
+      document.getElementById('ai-reply-box').classList.add('hidden');
+      document.getElementById('svoc-decompose-box').classList.add('hidden');
+
+      if (mode === 'conversation') {
         btnConv.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs';
         btnBuilder.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
 
@@ -1828,7 +1847,7 @@ if (mode === 'conversation') {
         mainEl.className = 'flex-1 max-w-[1440px] w-full mx-auto px-4 pt-5 space-y-5';
         gridEl.className = 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-start';
         convSec.className = 'lg:col-span-5 lg:sticky lg:top-20 space-y-4 animate-fade-in min-w-0';
-        document.getElementById('builder-pane').className = 'lg:col-span-7 space-y-5 min-w-0 overflow-hidden';
+        builderPane.className = 'lg:col-span-7 space-y-5 min-w-0 overflow-hidden';
 
         // 会話モードでもチャンクは左右スクロールで選択
         fourColGrid.className = 'flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar items-start w-full';
@@ -1847,7 +1866,7 @@ if (mode === 'conversation') {
         mainEl.className = 'flex-1 max-w-6xl w-full mx-auto px-4 pt-5 space-y-5';
         gridEl.className = 'space-y-5';
         convSec.className = 'hidden space-y-4 animate-fade-in';
-        document.getElementById('builder-pane').className = 'space-y-5 min-w-0';
+        builderPane.className = 'space-y-5 min-w-0';
         fourColGrid.className = 'flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none gap-3 sm:gap-4 pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar sm:grid-cols-2 lg:grid-cols-4 items-start';
 
         jpSlot.classList.remove('hidden');
@@ -1856,6 +1875,8 @@ if (mode === 'conversation') {
         builderBtns.classList.remove('hidden');
       }
 
+      renderFourColGrid();
+    }
     // ==========================================
     // 6. Custom Chunk Modal & Worker Proxy Call
     // ==========================================
