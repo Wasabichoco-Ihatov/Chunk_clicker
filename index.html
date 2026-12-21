@@ -2627,12 +2627,13 @@ Return JSON only:
   "pinyin": "pinyin if Chinese, otherwise empty string",
   "guide_meaning": "meaning in ${guideLang}"
 }`;
-```
-
-<ElicitationsGroup message="修正後も表示されない場合は、次を確認してください：">
-  <Elicitation label="別のSyntaxErrorが出る" query="重複部分を消したら別のSyntaxErrorが出ました。Consoleのエラー行を貼るので原因を教えてください。"/>
-  <Elicitation label="会話モードだけ空になる" query="文構築モードではチャンクが出ますが、会話モードに切り替えると消えます。どこを直すべきですか？"/>
-</ElicitationsGroup>
+```javascript
+Return JSON only:
+{
+  "sentence": "AI reply",
+  "pinyin": "pinyin if Chinese, otherwise empty string",
+  "guide_meaning": "meaning in ${guideLang}"
+}`;
 
         const r = await callGemini(prompt);
         removeTypingIndicator();
