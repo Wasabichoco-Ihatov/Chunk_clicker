@@ -2599,7 +2599,7 @@ async function requestAiLine(historyText, isOpening = false, autoSpeak = true) {
         const themeMeta = CONV_THEMES[convTheme];
         const themeLine = themeMeta?.prompt ? `Theme: ${themeMeta.prompt}.\n` : '';
 
-        const prompt = isOpening
+const prompt = isOpening
           ? `As a conversation partner in a language learning app, write a short opening line in ${langLabel}.
 ${themeLine}Keep it simple, natural, and easy to reply to.
 Return JSON only:
@@ -2618,17 +2618,12 @@ Return JSON only:
   "pinyin": "pinyin if Chinese, otherwise empty string",
   "guide_meaning": "meaning in ${guideLang}"
 }`;
-          : `As a conversation partner in a language learning app, write a short, natural reply in ${langLabel}.
-Theme: ${themeMeta.prompt}.
-Conversation history:
-${historyText}
+```
 
-Return JSON only:
-{
-  "sentence": "AI reply",
-  "pinyin": "pinyin if Chinese, otherwise empty string",
-  "guide_meaning": "meaning in ${guideLang}"
-}`;
+<ElicitationsGroup message="修正後も表示されない場合は、次を確認してください：">
+  <Elicitation label="別のSyntaxErrorが出る" query="重複部分を消したら別のSyntaxErrorが出ました。Consoleのエラー行を貼るので原因を教えてください。"/>
+  <Elicitation label="会話モードだけ空になる" query="文構築モードではチャンクが出ますが、会話モードに切り替えると消えます。どこを直すべきですか？"/>
+</ElicitationsGroup>
 
         const r = await callGemini(prompt);
         removeTypingIndicator();
