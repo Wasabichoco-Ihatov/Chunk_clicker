@@ -2608,9 +2608,18 @@ Return JSON only:
   "pinyin": "pinyin if Chinese, otherwise empty string",
   "guide_meaning": "meaning in ${guideLang}"
 }`
-          : `As a conversation partner in a language learning app, write a short, natural reply in ${langLabel}.
+: `As a conversation partner in a language learning app, write a short, natural reply in ${langLabel}.
 ${themeLine}Conversation history:
 ${historyText}
+
+Return JSON only:
+{
+  "sentence": "AI reply",
+  "pinyin": "pinyin if Chinese, otherwise empty string",
+  "guide_meaning": "meaning in ${guideLang}"
+}`;
+
+        const r = await callGemini(prompt);
 
 Return JSON only:
 {
