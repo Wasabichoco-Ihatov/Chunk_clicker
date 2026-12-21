@@ -125,6 +125,7 @@
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 sm:col-span-2">
             <label for="conv-theme-select" class="block font-bold text-slate-700">🎭 会話テーマ（10テーマ）</label>
             <select id="conv-theme-select" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="free">フリーモード（テーマ指定なし）</option>
               <option value="business">ビジネス（会議・報告・商談）</option>
               <option value="restaurant">レストラン（注文・アレルギー・会計）</option>
               <option value="travel" selected>旅行中（道案内・観光・移動）</option>
@@ -1845,6 +1846,7 @@ function speakText(text, lang = currentLang, rate = 1.0) {
       renderConvLogs();
     }
 const CONV_THEMES = {
+      free:       { label: 'フリーモード', prompt: '' },
       business:   { label: 'ビジネス', prompt: 'business meetings, schedules, and polite workplace communication' },
       restaurant: { label: 'レストラン', prompt: 'ordering food, dietary requests, and paying the bill at a restaurant' },
       travel:     { label: '旅行中', prompt: 'sightseeing, asking for directions, and local travel tips' },
@@ -2594,18 +2596,28 @@ async function requestAiLine(historyText, isOpening = false, autoSpeak = true) {
       try {
         const langLabel = LANG_META[currentLang].label;
         const guideLang = getPromptGuideLang();
-        const themeMeta = CONV_THEMES[convTheme] || CONV_THEMES.travel;
+        const themeMeta = CONV_THEMES[convTheme];
+        const themeLine = themeMeta?.prompt ? `Theme: ${themeMeta.prompt}.\n` : '';
 
         const prompt = isOpening
           ? `As a conversation partner in a language learning app, write a short opening line in ${langLabel}.
-Theme: ${themeMeta.prompt}.
-Keep it simple, natural, and easy to reply to.
+${themeLine}Keep it simple, natural, and easy to reply to.
 Return JSON only:
 {
   "sentence": "opening line",
   "pinyin": "pinyin if Chinese, otherwise empty string",
   "guide_meaning": "meaning in ${guideLang}"
 }`
+          : `As a conversation partner in a language learning app, write a short, natural reply in ${langLabel}.
+${themeLine}Conversation history:
+${historyText}
+
+Return JSON only:
+{
+  "sentence": "AI reply",
+  "pinyin": "pinyin if Chinese, otherwise empty string",
+  "guide_meaning": "meaning in ${guideLang}"
+}`;
           : `As a conversation partner in a language learning app, write a short, natural reply in ${langLabel}.
 Theme: ${themeMeta.prompt}.
 Conversation history:
@@ -2663,6 +2675,29 @@ Return JSON only:
       return session;
     }
 
+    async function translateUserLogGuideMeaning(logIndex, userText) {
+      const target = convLogs[logIndex];
+      if (!target || target.speaker !== 'user' || !userText) return;
+
+      try {
+        const langLabel = LANG_META[currentLang]?.label || currentLang;
+        const guideLang = getPromptGuideLang();
+        const prompt = `Translate this ${langLabel} user message into natural ${guideLang} for a conversation log.
+Text: "${userText}"
+Return JSON only:
+{
+  "guide_meaning": "meaning in ${guideLang}"
+}`;
+        const r = await callGemini(prompt);
+        const meaning = String(r?.guide_meaning || '').trim();
+        if (!meaning || !convLogs[logIndex]) return;
+        convLogs[logIndex].jp = meaning;
+        renderConvLogs();
+      } catch (_) {
+        // 翻訳失敗時はログ表示を壊さず黙ってスキップ
+      }
+    }
+    
 async function submitConversationTurn() {
       if (!convActive || !convAwaitingReply) return;
 
@@ -2679,12 +2714,12 @@ async function submitConversationTurn() {
 
       const guideHint = sentenceChunks.length > 0 ? sentenceChunks.map(c => resolveSub(c.sub)).filter(Boolean).join(' / ') : '';
       const pyHint = currentLang === 'zh' ? sentenceChunks.map(c => c.pinyin || '').filter(Boolean).join(' ') : '';
-
+      const userLogIndex = convLogs.length;
       convLogs.push({
         speaker: 'user',
         text: userText,
         pinyin: pyHint,
-        jp: guideHint,
+        jp: guideHint || '...',
         timedOut,
         isError: false
       });
@@ -2695,6 +2730,9 @@ async function submitConversationTurn() {
       document.getElementById('conv-timeout-notice').classList.add('hidden');
       renderConvLogs();
 
+      if (!guideHint) {
+        translateUserLogGuideMeaning(userLogIndex, userText);
+      }
       const historyText = convLogs
         .filter(m => !m.isError)
         .map(m => `${m.speaker === 'ai' ? 'AI' : 'User'}: ${m.text}`)
